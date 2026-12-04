@@ -17,6 +17,24 @@ const marqueeItems = [
   'START FOCUSED · SCALE WITH CLARITY',
 ];
 
+const differentiatingPillars = [
+  {
+    num: '01',
+    title: 'Single-Thread Accountability',
+    detail: 'Operations, talent acquisition, data engineering, and automation governed by one cohesive team.',
+  },
+  {
+    num: '02',
+    title: 'Built Around Real Workflows',
+    detail: 'Operating pods, dashboards, and AI pipelines shaped around how your organization actually runs.',
+  },
+  {
+    num: '03',
+    title: 'Start Focused, Scale Cleanly',
+    detail: 'Launch with one priority function or analytics sprint, validate impact, and expand on your terms.',
+  },
+];
+
 function useCountUp(target, duration = 1100) {
   const [value, setValue] = useState(0);
   const ref = useRef(null);
@@ -132,23 +150,37 @@ export default function AboutMetricsSection() {
           <div className="lg:col-span-6" data-reveal="left">
             <div className="ei8-eyebrow mb-5">
               <span className="ei8-eyebrow-dot" />
-              <span>01 / WHO WE ARE</span>
+              <span>01 / ABOUT EI8</span>
             </div>
 
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl lg:text-[3.35rem]">
               Make complexity useful.{' '}
-              <span className="text-[#22586d]">One partner, built to scale.</span>
+              <span className="text-[#22586d]">Where talent, operations, and intelligence converge.</span>
             </h2>
 
             <div className="mt-7 space-y-5 text-base leading-[1.78] text-[#516873] sm:text-lg">
               <p>
-                Modern enterprises generate more operational, financial, and customer data than ever — yet fragmented
-                systems, disconnected vendors, and stretched internal teams keep real performance locked away.
+                Ambitious businesses rarely stall from a lack of tools or ambition — they stall in the friction between
+                disconnected vendors, manual spreadsheet handoffs, and stretched internal teams.
               </p>
               <p>
-                Ei8 closes that execution gap. We bring managed offshore teams, talent acquisition, data engineering,
-                predictive analytics, and practical AI together under a single accountable operating structure.
+                Ei8 closes that execution gap. We unite managed offshore operations, specialist recruitment, workforce
+                training, data engineering, and practical AI under one accountable operating model — giving leadership
+                both the capacity to execute and the intelligence to steer with confidence.
               </p>
+            </div>
+
+            {/* Hairline Operating Principles */}
+            <div className="mt-8 divide-y divide-[#e2eae8] border-y border-[#e2eae8]">
+              {differentiatingPillars.map((item) => (
+                <div key={item.num} className="grid gap-1.5 py-4 sm:grid-cols-[0.42fr_0.58fr] sm:gap-5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-mono text-xs font-bold text-[#097c5c]">{item.num}</span>
+                    <span className="text-sm font-bold text-[#0b222d]">{item.title}</span>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#516873] pl-6 sm:pl-0">{item.detail}</p>
+                </div>
+              ))}
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -163,7 +195,7 @@ export default function AboutMetricsSection() {
           </div>
 
           <div className="lg:col-span-6" data-reveal="right">
-            <div className="relative overflow-hidden rounded-2xl bg-[#f5f9f8]">
+            <div className="relative overflow-hidden rounded-2xl border border-[#e2eae8] bg-white">
               <img
                 src={aboutArchitectureImg}
                 alt="Minimalist international consulting studio architecture"
@@ -173,10 +205,10 @@ export default function AboutMetricsSection() {
               <div className="border-t border-[#e2eae8] bg-white px-6 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
                 <div>
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#097c5c]">
-                    INTEGRATED DELIVERY MODEL
+                    INDIA · GLOBAL DELIVERY
                   </span>
                   <p className="mt-1 text-sm font-semibold text-[#0b222d]">
-                    People, workflows, and intelligence operating in lockstep.
+                    Cross-border execution engineered for operational continuity and visibility.
                   </p>
                 </div>
                 <Link

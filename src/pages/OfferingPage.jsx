@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import teamOperationsImg from '../assets/team-operations.jpg';
+import techEnvironmentImg from '../assets/tech-environment.jpg';
 import aboutArchitectureImg from '../assets/about-architecture.jpg';
 
 const offers = {
@@ -15,11 +16,31 @@ const offers = {
     image: teamOperationsImg,
     imageAlt: 'Managed offshore operations team collaborating',
     points: [
-      ['Accounting operations', 'Bookkeeping, reconciliations, accounts payable and receivable, and regular reporting support.'],
-      ['Compliance support', 'Structured process administration, documentation and coordination aligned to your requirements.'],
-      ['Technology support', 'Help desk, user support and routine technology operations that keep teams moving.'],
-      ['Customer support', 'Flexible customer care coverage across the channels and hours your customers need.'],
-      ['HR & administration', 'Hiring coordination, onboarding administration and day-to-day people support.'],
+      {
+        title: 'Accounting operations',
+        text: 'Bookkeeping, reconciliations, accounts payable and receivable, and regular reporting support.',
+        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80',
+      },
+      {
+        title: 'Compliance support',
+        text: 'Structured process administration, documentation and coordination aligned to your requirements.',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
+      },
+      {
+        title: 'Technology support',
+        text: 'Help desk, user support and routine technology operations that keep teams moving.',
+        image: techEnvironmentImg,
+      },
+      {
+        title: 'Customer support',
+        text: 'Flexible customer care coverage across the channels and hours your customers need.',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+      },
+      {
+        title: 'HR & administration',
+        text: 'Hiring coordination, onboarding administration and day-to-day people support.',
+        image: aboutArchitectureImg,
+      },
     ],
     close:
       'A practical cost comparison starts with the roles, location, team size, hours and service levels you need. EI8 can help scope a model and compare its total operating cost with your current approach.',
@@ -34,11 +55,31 @@ const offers = {
     image: aboutArchitectureImg,
     imageAlt: 'Contemporary recruitment and consulting environment',
     points: [
-      ['Define the role', 'Align on outcomes, skills, location and the working model before sourcing begins.'],
-      ['Source & select', 'Build a relevant candidate pipeline and support screening and interview coordination.'],
-      ['Onboard with care', 'Coordinate documentation, joining steps and role-specific orientation.'],
-      ['Support compliance', 'Manage agreed employment and process documentation with clear ownership.'],
-      ['Develop capability', 'Connect recruitment to training, performance feedback and ongoing workforce needs.'],
+      {
+        title: 'Define the role',
+        text: 'Align on outcomes, skills, location and the working model before sourcing begins.',
+        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',
+      },
+      {
+        title: 'Source & select',
+        text: 'Build a relevant candidate pipeline and support screening and interview coordination.',
+        image: teamOperationsImg,
+      },
+      {
+        title: 'Onboard with care',
+        text: 'Coordinate documentation, joining steps and role-specific orientation.',
+        image: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?w=900&q=80',
+      },
+      {
+        title: 'Support compliance',
+        text: 'Manage agreed employment and process documentation with clear ownership.',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
+      },
+      {
+        title: 'Develop capability',
+        text: 'Connect recruitment to training, performance feedback and ongoing workforce needs.',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
+      },
     ],
     close:
       'Whether you need one specialist or a growing team, we shape the process around your roles and operating context.',
@@ -53,11 +94,31 @@ const offers = {
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=80',
     imageAlt: 'Workforce upskilling workshop',
     points: [
-      ['Role-based learning', 'Training tailored to the work, systems and standards each team needs to follow.'],
-      ['Workforce upskilling', 'Build capability across customer service, operations, technology and business functions.'],
-      ['AI & digital enablement', 'Help teams apply new tools responsibly in real workflows.'],
-      ['Onboarding programmes', 'Give new starters a consistent, useful path into the role and the wider team.'],
-      ['Measure and refine', 'Use learner feedback and operating signals to improve learning over time.'],
+      {
+        title: 'Role-based learning',
+        text: 'Training tailored to the work, systems and standards each team needs to follow.',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
+      },
+      {
+        title: 'Workforce upskilling',
+        text: 'Build capability across customer service, operations, technology and business functions.',
+        image: teamOperationsImg,
+      },
+      {
+        title: 'AI & digital enablement',
+        text: 'Help teams apply new tools responsibly in real workflows.',
+        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
+      },
+      {
+        title: 'Onboarding programmes',
+        text: 'Give new starters a consistent, useful path into the role and the wider team.',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+      },
+      {
+        title: 'Measure and refine',
+        text: 'Use learner feedback and operating signals to improve learning over time.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
+      },
     ],
     close:
       'Start with a capability gap or a team goal. We’ll help turn it into a focused programme that works for your people and schedule.',
@@ -109,33 +170,61 @@ export default function OfferingPage() {
         </div>
       </section>
 
-      {/* Pure White Hairline Scope Breakdown (No Repetitive Cards) */}
+      {/* Photo Cards Breakdown Inside Each Service */}
       <section className="bg-white py-20 lg:py-28">
-        <div className="ei8-shell grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
+        <div className="ei8-shell">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#e2eae8] pb-10 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
               <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#097c5c]">
                 DELIVERY SCOPE
               </span>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0b222d] sm:text-4xl">
                 A connected way to get work done.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#516873]">
-                Every function is structured with clear SLAs, documented workflows, and direct leadership oversight.
-              </p>
             </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#516873]">
+              Every function is structured with clear SLAs, documented workflows, and direct leadership oversight.
+            </p>
           </div>
 
-          <div className="divide-y divide-[#e2eae8] border-y border-[#e2eae8] lg:col-span-8">
-            {data.points.map(([title, text], i) => (
-              <div key={title} className="grid gap-4 py-7 sm:grid-cols-[0.45fr_0.55fr] sm:items-start sm:gap-8">
-                <div className="flex items-center gap-3.5">
-                  <span className="font-mono text-xs font-bold text-[#22586d]">0{i + 1}</span>
-                  <CheckCircle2 size={18} className="text-[#0e9f77] shrink-0" />
-                  <h3 className="font-display text-xl font-bold text-[#0b222d]">{title}</h3>
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {data.points.map((item, i) => (
+              <article
+                key={item.title}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#dce6e4] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e9f77] hover:shadow-[0_20px_48px_rgba(11,34,45,0.09)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#0b222d]">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#071821]/70 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-[#071821]/80 px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-[#72d6b8] backdrop-blur-sm">
+                    0{i + 1}
+                  </span>
                 </div>
-                <p className="text-sm leading-relaxed text-[#516873] sm:text-base">{text}</p>
-              </div>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display text-xl font-bold text-[#0b222d] group-hover:text-[#0e9f77] transition">
+                      {item.title}
+                    </h3>
+                    <CheckCircle2 size={18} className="mt-1 shrink-0 text-[#0e9f77]" />
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#516873] flex-1">{item.text}</p>
+                  <Link
+                    to={`/contact?service=${encodeURIComponent(data.serviceParam)}`}
+                    className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]"
+                  >
+                    Scope {item.title} <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>

@@ -27,10 +27,30 @@ const CAPABILITY_CHAPTERS = [
     captionTitle: 'Managed Delivery Functions',
     captionNote: 'Accounting · Compliance · Tech Support · Customer Care · HR & Admin',
     deliverables: [
-      ['Accounting & Finance', 'Bookkeeping, reconciliations, AP/AR, and scheduled financial reporting'],
-      ['Compliance & Governance', 'Structured process administration and audit-ready documentation'],
-      ['Technology & Customer Care', 'Service desk operations and responsive multi-channel support'],
-      ['Flexible Scaling', 'Start with a single core function and expand as your operation grows'],
+      {
+        title: 'Accounting & Finance',
+        detail: 'Bookkeeping, reconciliations, AP/AR, and scheduled financial reporting.',
+        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80',
+        link: '/services/managed-operations',
+      },
+      {
+        title: 'Compliance & Governance',
+        detail: 'Structured process administration and audit-ready documentation.',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
+        link: '/services/managed-operations',
+      },
+      {
+        title: 'Technology & Service Desk',
+        detail: 'Dedicated IT help desk, user support, and routine infrastructure operations.',
+        image: techEnvironmentImg,
+        link: '/services/managed-operations',
+      },
+      {
+        title: 'Customer Care & HR Admin',
+        detail: 'Multi-channel customer support, onboarding coordination, and people ops.',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+        link: '/services/managed-operations',
+      },
     ],
     ctaLabel: 'Explore offshore operations',
     ctaTo: '/services/managed-operations',
@@ -50,10 +70,30 @@ const CAPABILITY_CHAPTERS = [
     captionTitle: '6 Specialized Data & AI Practices',
     captionNote: 'Data Engineering · BI · Predictive Analytics · RPA · Custom Software · GenAI',
     deliverables: [
-      ['Data Engineering & ETL', 'Unified cloud warehouses and governed pipelines across enterprise tools'],
-      ['Executive Business Intelligence', 'Real-time Power BI, Tableau, and self-service KPI visibility'],
-      ['Predictive & Margin Analytics', 'Demand forecasting, credit risk modeling, and price optimization'],
-      ['Process Automation & GenAI', 'RPA workflows, document processing, and responsible AI enablement'],
+      {
+        title: 'Data Engineering & ETL',
+        detail: 'Unified cloud warehouses and governed pipelines across enterprise tools.',
+        image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&w=900',
+        link: '/capabilities/data-engineering',
+      },
+      {
+        title: 'Executive Business Intelligence',
+        detail: 'Real-time Power BI, Tableau, and self-service KPI visibility.',
+        image: 'https://images.pexels.com/photos/669616/pexels-photo-669616.jpeg?auto=compress&w=900',
+        link: '/capabilities/business-intelligence',
+      },
+      {
+        title: 'Predictive & Margin Analytics',
+        detail: 'Demand forecasting, credit risk modeling, and price optimization.',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
+        link: '/capabilities/advanced-analytics',
+      },
+      {
+        title: 'Process Automation & GenAI',
+        detail: 'RPA workflows, document processing, and responsible AI enablement.',
+        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
+        link: '/capabilities/process-automation',
+      },
     ],
     ctaLabel: 'Explore data & AI capabilities',
     ctaTo: '/capabilities',
@@ -73,10 +113,30 @@ const CAPABILITY_CHAPTERS = [
     captionTitle: 'Connected Talent Lifecycle',
     captionNote: 'Role Scoping · Candidate Pipeline · Structured Selection · Compliance',
     deliverables: [
-      ['Role Outcome Definition', 'Align on exact skills, working model, and location before sourcing starts'],
-      ['Targeted Screening', 'Curated candidate pipelines with structured technical and domain vetting'],
-      ['Guided Onboarding', 'Documentation, joining logistics, and day-one role orientation'],
-      ['Workforce Administration', 'Ongoing employment compliance and HR coordination under one roof'],
+      {
+        title: 'Role Outcome Definition',
+        detail: 'Align on exact skills, working model, and location before sourcing starts.',
+        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',
+        link: '/services/recruitment',
+      },
+      {
+        title: 'Targeted Screening',
+        detail: 'Curated candidate pipelines with structured technical and domain vetting.',
+        image: teamOperationsImg,
+        link: '/services/recruitment',
+      },
+      {
+        title: 'Guided Onboarding',
+        detail: 'Documentation, joining logistics, and day-one role orientation.',
+        image: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?w=900&q=80',
+        link: '/services/recruitment',
+      },
+      {
+        title: 'Workforce Administration',
+        detail: 'Ongoing employment compliance and HR coordination under one roof.',
+        image: aboutArchitectureImg,
+        link: '/services/recruitment',
+      },
     ],
     ctaLabel: 'Explore recruitment solutions',
     ctaTo: '/services/recruitment',
@@ -96,10 +156,30 @@ const CAPABILITY_CHAPTERS = [
     captionTitle: 'Applied Workforce Enablement',
     captionNote: 'Role Pathways · GenAI Workshops · Systems Onboarding · Quality Signals',
     deliverables: [
-      ['Role-Based Curricula', 'Training built around the exact SOPs and software your teams use'],
-      ['Generative AI Enablement', 'Practical prompt engineering, governance, and daily AI adoption'],
-      ['Consistent Onboarding Tracks', 'Structured ramp-up pathways for newly hired domestic & offshore staff'],
-      ['Outcome Tracking', 'Measure learning effectiveness directly against operating KPIs'],
+      {
+        title: 'Role-Based Curricula',
+        detail: 'Training built around the exact SOPs and software your teams use.',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
+        link: '/services/training',
+      },
+      {
+        title: 'Generative AI Enablement',
+        detail: 'Practical prompt engineering, governance, and daily AI adoption.',
+        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
+        link: '/services/training',
+      },
+      {
+        title: 'Consistent Onboarding Tracks',
+        detail: 'Structured ramp-up pathways for newly hired domestic & offshore staff.',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+        link: '/services/training',
+      },
+      {
+        title: 'Outcome Tracking',
+        detail: 'Measure learning effectiveness directly against operating KPIs.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
+        link: '/services/training',
+      },
     ],
     ctaLabel: 'Explore training programmes',
     ctaTo: '/services/training',
@@ -121,7 +201,7 @@ export default function CapabilitiesStageSection() {
           <div className="max-w-2xl">
             <div className="ei8-eyebrow mb-4">
               <span className="ei8-eyebrow-dot" />
-              <span>02 / CAPABILITIES</span>
+              <span>02 / CAPABILITIES &amp; SERVICES</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
               Four integrated pillars.{' '}
@@ -129,8 +209,8 @@ export default function CapabilitiesStageSection() {
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-[#516873]">
-            Select a capability below to inspect how Ei8 structures delivery across operations, data intelligence,
-            hiring, and workforce enablement.
+            Select a service pillar below to explore the specialized functions, delivery pods, and visuals inside each
+            capability.
           </p>
         </div>
 
@@ -177,40 +257,27 @@ export default function CapabilitiesStageSection() {
           })}
         </div>
 
-        {/* Split Asymmetric Editorial Stage */}
+        {/* Active Service Intro + Photo Cards Inside Each Service */}
         <div
           key={current.id}
           role="tabpanel"
-          className="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16 animate-[ei8-page-enter_0.4s_ease_both]"
+          className="mt-12 animate-[ei8-page-enter_0.4s_ease_both]"
         >
-          {/* Left: Narrative + Hairline Deliverable Rows */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#097c5c]">
-              <ActiveIcon size={15} />
-              <span>{current.eyebrow}</span>
+          {/* Top Summary Split */}
+          <div className="grid items-end gap-8 pb-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#097c5c]">
+                <ActiveIcon size={15} />
+                <span>{current.eyebrow}</span>
+              </div>
+              <h3 className="mt-3 font-display text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
+                {current.headline}
+              </h3>
+              <p className="mt-3 max-w-2xl text-base leading-[1.75] text-[#516873]">{current.description}</p>
             </div>
 
-            <h3 className="mt-4 font-display text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
-              {current.headline}
-            </h3>
-
-            <p className="mt-4 text-base leading-[1.75] text-[#516873]">{current.description}</p>
-
-            {/* Hairline Deliverable Index — No Card Grid */}
-            <div className="mt-8 divide-y divide-[#e2eae8] border-y border-[#e2eae8]">
-              {current.deliverables.map(([title, detail]) => (
-                <div key={title} className="grid gap-1 py-4 sm:grid-cols-[0.44fr_0.56fr] sm:gap-6">
-                  <div className="flex items-center gap-2.5 font-semibold text-sm text-[#0b222d]">
-                    <Check size={15} className="shrink-0 text-[#0e9f77]" />
-                    <span>{title}</span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-[#516873] pl-6 sm:pl-0">{detail}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link to={current.ctaTo} className="ei8-btn ei8-btn-dark">
+            <div className="flex flex-wrap items-center gap-4 lg:col-span-5 lg:justify-end">
+              <Link to={current.ctaTo} className="ei8-btn ei8-btn-dark text-sm">
                 {current.ctaLabel}
                 <ArrowRight size={16} />
               </Link>
@@ -224,25 +291,44 @@ export default function CapabilitiesStageSection() {
             </div>
           </div>
 
-          {/* Right: Editorial Visual Showcase */}
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-2xl bg-[#0b222d]">
-              <img
-                src={current.image}
-                alt={current.imageAlt}
-                className="aspect-[16/11] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#071821]/85 via-[#071821]/15 to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#72d6b8]">
-                  {current.index} · {current.captionTitle}
-                </span>
-                <p className="mt-1.5 text-sm font-medium text-white/90 sm:text-base">{current.captionNote}</p>
-              </div>
-            </div>
+          {/* Photo Cards Grid Inside the Selected Service */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {current.deliverables.map((card, idx) => (
+              <Link
+                key={card.title}
+                to={card.link}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#dce6e4] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e9f77] hover:shadow-[0_20px_48px_rgba(11,34,45,0.09)]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#0b222d]">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#071821]/75 via-transparent to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-[#071821]/80 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-[#72d6b8] backdrop-blur-sm">
+                    {current.index}.{idx + 1}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h4 className="font-display text-lg font-bold text-[#0b222d] group-hover:text-[#0e9f77] transition">
+                      {card.title}
+                    </h4>
+                    <Check size={16} className="mt-1 shrink-0 text-[#0e9f77]" />
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#516873] flex-1">{card.detail}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]">
+                    Explore <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </div>
