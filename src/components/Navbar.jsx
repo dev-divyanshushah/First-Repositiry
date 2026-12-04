@@ -1,14 +1,44 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  ChevronDown,
+  GraduationCap,
+  Menu,
+  Users,
+  Workflow,
+  X,
+} from 'lucide-react';
 import logo from '../assets/logo.png';
 
 const serviceLinks = [
-  { to: '/capabilities', label: 'Data, analytics & technology', note: 'Insights, AI and automation' },
-  { to: '/services/managed-operations', label: 'Managed offshore operations', note: 'Accounting, support and operations' },
-  { to: '/services/recruitment', label: 'Recruitment', note: 'Domestic and offshore hiring' },
-  { to: '/services/training', label: 'Training & development', note: 'Build confident teams' },
+  {
+    to: '/capabilities',
+    label: 'Data, analytics & technology',
+    note: 'Data engineering, BI, AI & automation',
+    icon: BarChart3,
+  },
+  {
+    to: '/services/managed-operations',
+    label: 'Managed offshore operations',
+    note: 'Accounting, compliance, tech & care',
+    icon: Workflow,
+  },
+  {
+    to: '/services/recruitment',
+    label: 'Recruitment',
+    note: 'Domestic & offshore hiring under one roof',
+    icon: Users,
+  },
+  {
+    to: '/services/training',
+    label: 'Training & development',
+    note: 'Workforce upskilling & AI enablement',
+    icon: GraduationCap,
+  },
 ];
+
 const navLinks = [
   { to: '/products', label: 'Products' },
   { to: '/industries', label: 'Industries' },
@@ -21,7 +51,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   const location = useLocation();
   const activeLink = ({ isActive }) => `ei8-nav-link${isActive ? ' is-active' : ''}`;
-  const isService = location.pathname.startsWith('/capabilities') || location.pathname.startsWith('/services');
+  const isService =
+    location.pathname.startsWith('/capabilities') || location.pathname.startsWith('/services');
 
   useEffect(() => {
     setOpen(false);
@@ -40,6 +71,7 @@ export default function Navbar() {
           <Link to="/" className="ei8-brand" onClick={() => setOpen(false)} aria-label="EI8 home">
             <img src={logo} alt="EI8" />
           </Link>
+
           <div className="ei8-nav-desktop">
             <NavLink to="/" end className={activeLink}>
               Home
@@ -56,16 +88,30 @@ export default function Navbar() {
                     <br />
                     and technology.
                   </strong>
-                  <p>Find the right place to start.</p>
+                  <p>Integrated capabilities built to run and scale modern operations.</p>
+                  <Link
+                    to="/contact"
+                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#72d6b8] hover:text-white transition"
+                  >
+                    Scope your needs <ArrowRight size={12} />
+                  </Link>
                 </div>
                 <div className="ei8-dropdown-links">
-                  {serviceLinks.map((item) => (
-                    <NavLink key={item.to} to={item.to} className="ei8-dropdown-item">
-                      <span>{item.label}</span>
-                      <small>{item.note}</small>
-                      <ArrowRight size={15} />
-                    </NavLink>
-                  ))}
+                  {serviceLinks.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <NavLink key={item.to} to={item.to} className="ei8-dropdown-item">
+                        <span className="ei8-dropdown-item-icon">
+                          <Icon size={16} />
+                        </span>
+                        <div className="ei8-dropdown-item-copy">
+                          <span>{item.label}</span>
+                          <small>{item.note}</small>
+                        </div>
+                        <ArrowRight size={15} className="ei8-dropdown-arrow" />
+                      </NavLink>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -75,10 +121,12 @@ export default function Navbar() {
               </NavLink>
             ))}
           </div>
+
           <Link to="/contact" className="ei8-nav-cta">
             Let’s talk
             <ArrowRight size={14} />
           </Link>
+
           <button
             type="button"
             className="ei8-menu-toggle"
@@ -89,6 +137,7 @@ export default function Navbar() {
             {open ? <X /> : <Menu />}
           </button>
         </div>
+
         {open && (
           <div className="ei8-mobile-panel">
             <p className="ei8-mobile-label">Explore EI8</p>

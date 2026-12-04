@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { services } from '../data/Capabilities';
 
 const CapabilityDetail = () => {
@@ -9,94 +9,109 @@ const CapabilityDetail = () => {
   if (!capability) return <Navigate to="/capabilities" replace />;
 
   return (
-    <div className="bg-white">
-      {/* Hero */}
-      <section
-        className="relative bg-cover bg-center text-white py-24"
-        style={{ backgroundImage: `url(${capability.image})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/85 via-blue-900/75 to-slate-900/85" />
-        <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-          <Link
-            to="/capabilities"
-            data-testid="back-to-capabilities-link"
-            className="inline-flex items-center text-blue-200 hover:text-white mb-6"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" /> Back to Capabilities
-          </Link>
-          <h1
-            data-testid="capability-detail-title"
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg"
-          >
-            {capability.title}
-          </h1>
-          <p className="text-lg md:text-xl text-blue-100 italic max-w-3xl mx-auto drop-shadow mb-2">
-            {capability.short}
-          </p>
-          <p className="text-xl text-blue-50 max-w-3xl mx-auto drop-shadow">
-            {capability.hero}
-          </p>
+    <div className="bg-white text-[#0b222d]">
+      {/* Architectural Split Hero */}
+      <section className="relative overflow-hidden bg-[#071821] py-20 text-white lg:py-24">
+        <div className="ei8-shell grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Link
+              to="/capabilities"
+              data-testid="back-to-capabilities-link"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-[#72d6b8] hover:text-white mb-6"
+            >
+              <ArrowLeft size={14} /> Back to Capabilities
+            </Link>
+            <h1
+              data-testid="capability-detail-title"
+              className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-6xl"
+            >
+              {capability.title}
+            </h1>
+            <p className="mt-4 text-lg font-medium text-[#72d6b8]">{capability.short}</p>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#bdd2d9] sm:text-lg">
+              {capability.hero}
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-white/10">
+              <img
+                src={capability.image}
+                alt={capability.title}
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Overview + sidebar */}
-      <section className="py-16">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12">
-          <div className="md:col-span-2">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Overview</h2>
+      {/* Editorial Overview + Sticky Outcome Brief */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="ei8-shell grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-8">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+              PRACTICE OVERVIEW
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-[#0b222d]">
+              Architecture &amp; Execution
+            </h2>
             <p
               data-testid="capability-detail-description"
-              className="text-slate-600 text-lg leading-relaxed mb-10 whitespace-pre-line"
+              className="mt-5 text-base leading-[1.8] text-[#516873] sm:text-lg whitespace-pre-line"
             >
               {capability.description}
             </p>
 
             {capability.businessInAction && (
-              <div className="relative bg-gradient-to-br from-blue-50 to-slate-50 border-l-4 border-blue-600 rounded-2xl p-8 mb-10">
-                <div className="flex items-center mb-3">
-                  <Sparkles className="w-5 h-5 text-blue-600 mr-2" />
-                  <h3 className="text-xl font-bold text-slate-900">Business in Action</h3>
+              <div className="mt-12 border-l-2 border-[#0e9f77] bg-[#f8fbfa] p-7 sm:p-9 rounded-r-2xl">
+                <div className="flex items-center gap-2 text-[#097c5c]">
+                  <Sparkles size={17} />
+                  <h3 className="font-display text-xl font-bold text-[#0b222d]">Business in Action</h3>
                 </div>
                 <p
                   data-testid="capability-detail-business-in-action"
-                  className="text-slate-700 leading-relaxed"
+                  className="mt-3 text-base leading-relaxed text-[#294552]"
                 >
                   {capability.businessInAction}
                 </p>
               </div>
             )}
 
-            <h3 className="text-2xl font-bold text-slate-900 mb-4">Core Focus</h3>
-            <ul className="space-y-3 mb-10">
-              {capability.features.map((f) => (
-                <li key={f} className="flex items-start">
-                  <CheckCircle2 className="w-5 h-5 text-blue-600 mt-1 mr-3 flex-shrink-0" />
-                  <span className="text-slate-700">{f}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12">
+              <h3 className="font-display text-2xl font-bold text-[#0b222d] mb-5">Core Focus Areas</h3>
+              <div className="divide-y divide-[#e2eae8] border-y border-[#e2eae8]">
+                {capability.features.map((f, idx) => (
+                  <div key={f} className="flex items-center gap-4 py-4">
+                    <span className="font-mono text-xs font-bold text-[#22586d]">0{idx + 1}</span>
+                    <CheckCircle2 size={18} className="text-[#0e9f77] shrink-0" />
+                    <span className="text-base font-semibold text-[#0b222d]">{f}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <aside className="bg-slate-50 rounded-2xl p-8 h-fit sticky top-24">
-            <div className="text-xs font-semibold text-emerald-600 uppercase tracking-wide mb-2">
-              Business Impact
+          <aside className="lg:col-span-4">
+            <div className="sticky top-24 rounded-2xl border border-[#dce6e4] bg-[#f8fbfa] p-8">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+                BUSINESS IMPACT
+              </span>
+              <h3 className="mt-2 font-display text-2xl font-bold text-[#0b222d]">Expected Outcomes</h3>
+              <ul className="mt-6 space-y-4 border-b border-[#dce6e4] pb-6">
+                {capability.benefits.map((b) => (
+                  <li key={b} className="flex items-start gap-3 text-sm font-semibold text-[#0b222d]">
+                    <CheckCircle2 size={17} className="text-[#0e9f77] mt-0.5 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={`/contact?service=${encodeURIComponent('Data, Analytics & AI')}`}
+                data-testid="talk-to-expert-cta"
+                className="ei8-btn ei8-btn-dark mt-6 w-full justify-center text-sm"
+              >
+                Talk to an expert <ArrowRight size={15} />
+              </Link>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-4">Business outcomes</h3>
-            <ul className="space-y-3 mb-6">
-              {capability.benefits.map((b) => (
-                <li key={b} className="flex items-start text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-1 mr-2 flex-shrink-0" />
-                  <span className="font-medium">{b}</span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              to="/contact"
-              data-testid="talk-to-expert-cta"
-              className="inline-flex items-center justify-center w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition"
-            >
-              Talk to an expert <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
           </aside>
         </div>
       </section>

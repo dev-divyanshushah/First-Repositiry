@@ -2,19 +2,27 @@ import React from 'react';
 import ContactSection from '../components/ContactSection';
 
 const Contact = () => (
-  <div className="bg-white">
-    <section
-      className="relative bg-cover bg-center text-white py-24"
-      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80)' }}
-    >
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900/85 via-blue-900/75 to-slate-900/85" />
-      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 drop-shadow-lg">Contact Us</h1>
-        <p className="text-xl text-blue-100 max-w-2xl mx-auto drop-shadow">
-          Let's talk about turning your data into outcomes.
+  <div className="bg-white text-[#0b222d]">
+    <section className="relative overflow-hidden bg-[#071821] py-20 text-white lg:py-24">
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 h-[440px] w-[440px] rounded-full bg-[#0e9f77]/20 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div className="ei8-shell relative z-10 max-w-4xl">
+        <div className="ei8-eyebrow ei8-eyebrow-light mb-5">
+          <span className="ei8-eyebrow-dot" />
+          <span>EI8 · CONTACT US</span>
+        </div>
+        <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] sm:text-6xl">
+          Let&apos;s build something <span className="text-[#72d6b8]">better together.</span>
+        </h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#b2cad2] sm:text-lg">
+          Whether you&apos;re exploring managed offshore operations, data and AI systems, recruitment, training, or
+          our Insigrow and Shifts products, connect with our team to find a practical starting point.
         </p>
       </div>
     </section>
+
     <ContactSection />
   </div>
 );

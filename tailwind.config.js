@@ -4,12 +4,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Outfit"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Manrope"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"Outfit"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        // Brand Steel-Teal (matches the "E" in the Ei8 logo)
         blue: {
           50: '#eef5f7',
           100: '#d7e7ec',
@@ -22,14 +21,13 @@ module.exports = {
           800: '#153847',
           900: '#0b222d',
         },
-        // Ei8 Logo Triad: Steel-Teal ("E"), Seafoam Mint ("i"), Emerald Jade ("8")
         brand: {
           steel: '#22586d',
           mint: '#72d6b8',
           emerald: '#0e9f77',
           accent: '#72d6b8',
           'accent-2': '#0e9f77',
-          paper: '#f6f6f0',
+          paper: '#ffffff',
           dark: '#0b222d',
         },
       },

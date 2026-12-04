@@ -1,44 +1,173 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Compass, Target, Sparkles, ArrowRight, BarChart3, BrainCircuit, Workflow } from 'lucide-react';
+import { ArrowRight, BarChart3, BrainCircuit, Compass, Target, Workflow } from 'lucide-react';
+import aboutArchitectureImg from '../assets/about-architecture.jpg';
+import teamOperationsImg from '../assets/team-operations.jpg';
 
 const pillars = [
-  { title: 'Data', icon: BarChart3 },
-  { title: 'Analytics', icon: BarChart3 },
-  { title: 'Artificial Intelligence', icon: BrainCircuit },
-  { title: 'Automation', icon: Workflow },
-  { title: 'Technology Consulting', icon: Compass },
+  { title: 'Data Foundations', desc: 'Clean, governed pipelines across ERP, finance, and operational databases.', icon: BarChart3 },
+  { title: 'Executive Analytics', desc: 'Real-time KPI clarity replacing static spreadsheet reconciliations.', icon: BarChart3 },
+  { title: 'Artificial Intelligence', desc: 'Predictive forecasting, anomaly detection, and practical GenAI adoption.', icon: BrainCircuit },
+  { title: 'Process Automation', desc: 'Intelligent workflow orchestration eliminating repetitive manual friction.', icon: Workflow },
+  { title: 'Technology & Talent', desc: 'Dedicated domestic and offshore specialists aligned to business outcomes.', icon: Compass },
 ];
 
-const About = () => <div className="ei8-editorial-page ei8-about-page bg-white">
-  <section className="ei8-editorial-hero ei8-about-hero relative bg-cover bg-center text-white py-24" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1576267423048-15c0040fec78?w=1920&q=80)' }}>
-    <div className="absolute inset-0 bg-gradient-to-br from-slate-900/85 via-blue-900/75 to-slate-900/85" />
-    <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
-      <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-emerald-200">EI8 · WHO WE ARE</span>
-      <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 drop-shadow-lg">About Ei8</h1>
-      <p className="text-xl text-blue-100 max-w-2xl mx-auto drop-shadow">Your Data Holds More Potential Than You Think.</p>
-    </div>
-  </section>
+export default function About() {
+  return (
+    <div className="bg-white text-[#0b222d]">
+      {/* Architectural Header */}
+      <section className="relative overflow-hidden bg-[#071821] py-20 text-white lg:py-28">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#0e9f77]/20 blur-[130px]"
+          aria-hidden="true"
+        />
+        <div className="ei8-shell relative z-10 grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <div className="ei8-eyebrow ei8-eyebrow-light mb-5">
+              <span className="ei8-eyebrow-dot" />
+              <span>EI8 · WHO WE ARE</span>
+            </div>
+            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
+              Your business holds more potential{' '}
+              <span className="text-[#72d6b8]">than fragmented systems allow.</span>
+            </h1>
+          </div>
+          <p className="text-base leading-relaxed text-[#b2cad2] lg:col-span-4">
+            We exist to make operational complexity useful — uniting people, process, and technology under one
+            accountable partner.
+          </p>
+        </div>
+      </section>
 
-  <section className="bg-[#f4f3ec] py-16 lg:py-24">
-    <div className="mx-auto grid max-w-[1320px] gap-10 px-6 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:px-12">
-      <div className="lg:sticky lg:top-32 lg:self-start"><p className="text-xs font-extrabold uppercase tracking-[.18em] text-emerald-700">Our point of view</p><h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl">Make complexity useful.</h2><div className="mt-8 flex items-center gap-4 rounded-2xl bg-[#123742] p-5 text-white"><div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#c5f079] text-[#163b44]"><Sparkles size={22}/></div><div><p className="font-bold">Data to decisions</p><p className="mt-1 text-sm text-white/65">Technology with a business purpose</p></div></div></div>
-      <div className="space-y-6 text-lg leading-8 text-slate-600"><p>Businesses today generate more information than ever before, yet much of it remains fragmented, underutilized, or difficult to interpret. Without the right strategy, valuable opportunities stay hidden, decisions take longer, and growth becomes harder to sustain.</p><p>Ei8 bridges this gap by combining data analytics, artificial intelligence, automation, and business intelligence into practical solutions that solve real business challenges. We don't just implement technology, we create systems that enable better decisions, greater efficiency, and measurable business outcomes.</p><p>Whether you're optimizing operations, improving customer experiences, forecasting future trends, or building an AI-first organization, we become your long-term partner in transforming data into sustainable competitive advantage.</p></div>
-    </div>
-  </section>
+      {/* Pure White Editorial Story + Architectural Studio Photography */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="ei8-shell grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5 lg:sticky lg:top-28" data-reveal="left">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+              OUR POINT OF VIEW
+            </span>
+            <h2 className="mt-3 font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
+              Make complexity useful.
+            </h2>
+            <p className="mt-4 text-sm font-medium text-[#22586d]">
+              Technology with a clear operational purpose.
+            </p>
+            <div className="mt-8 overflow-hidden rounded-2xl">
+              <img
+                src={aboutArchitectureImg}
+                alt="Ei8 contemporary studio architecture"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+          </div>
 
-  <section className="relative overflow-hidden bg-[#102f38] py-20 text-white lg:py-28">
-    <div className="pointer-events-none absolute -right-24 -top-28 h-[32rem] w-[32rem] rounded-full bg-emerald-400/10 blur-3xl"/><div className="pointer-events-none absolute -bottom-44 -left-24 h-[30rem] w-[30rem] rounded-full bg-cyan-400/10 blur-3xl"/>
-    <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12">
-      <div className="mb-12 grid gap-6 lg:grid-cols-[.8fr_1.2fr] lg:items-end"><div><span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[.16em] text-[#c5f079]"><Sparkles size={14}/> WHAT DRIVES US</span><h2 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">Our Vision &amp; Mission</h2></div><p className="max-w-2xl text-lg leading-7 text-[#b9ccca] lg:justify-self-end">Two ideas that shape every engagement, every dashboard, and every line of code we ship.</p></div>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <article className="group relative min-h-[390px] overflow-hidden rounded-[1.7rem] border border-white/10 bg-gradient-to-br from-[#1e5960] via-[#173f48] to-[#102f38] p-7 sm:p-10"><Compass className="absolute -bottom-8 -right-7 h-56 w-56 rotate-[-14deg] text-white/[.045] transition duration-700 group-hover:rotate-0"/><div className="relative"><div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#c5f079] text-[#163b44]"><Compass size={27}/></div><p className="mt-8 text-xs font-extrabold uppercase tracking-[.18em] text-[#c5f079]">Our Vision</p><h3 className="mt-3 max-w-lg text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Your one-stop technology partner</h3><p className="mt-5 max-w-xl leading-7 text-white/80">To become a trusted technology consulting partner for businesses — bringing together the right technology, expertise, and solutions to make business simpler, smarter, and more efficient.</p><p className="mt-4 max-w-xl leading-7 text-white/60">We envision Ei8 as a one-stop technology partner where businesses can find the technical expertise and solutions they need to solve challenges, improve operations, make better decisions, and grow with confidence.</p></div></article>
-        <article className="group relative min-h-[390px] overflow-hidden rounded-[1.7rem] bg-[#c5f079] p-7 text-[#163b44] sm:p-10"><Target className="absolute -bottom-8 -right-7 h-56 w-56 rotate-[-14deg] text-[#163b44]/[.055] transition duration-700 group-hover:rotate-0"/><div className="relative"><div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#163b44] text-[#c5f079]"><Target size={27}/></div><p className="mt-8 text-xs font-extrabold uppercase tracking-[.18em] text-emerald-900">Our Mission</p><h3 className="mt-3 max-w-lg text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Technology, minus the complexity</h3><p className="mt-5 max-w-xl leading-7 text-[#294b45]">To simplify technology for businesses by understanding their challenges and delivering practical, scalable solutions across data, analytics, AI, automation, and technology consulting.</p><p className="mt-4 max-w-xl leading-7 text-[#3a5a53]">We aim to take the complexity out of technology — helping businesses identify what they actually need, implement the right solution, and turn technology into a meaningful business advantage.</p></div></article>
-      </div>
-      <div className="mt-8 flex flex-wrap gap-2.5">{pillars.map(({title,icon:Icon})=><span key={title} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:border-[#c5f079]/50 hover:bg-white/10"><Icon size={15} className="text-[#c5f079]"/>{title}</span>)}</div>
-      <div className="mt-12 flex flex-col justify-between gap-5 rounded-[1.4rem] border border-white/10 bg-white/[.045] p-6 sm:flex-row sm:items-center sm:p-8"><div><p className="text-xl font-bold">Let’s make the next step clearer.</p><p className="mt-1 text-sm text-white/65">Talk to EI8 about the challenge your team is working through.</p></div><Link to="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c5f079] px-5 py-3 font-bold text-[#163b44] transition hover:bg-white">Start a conversation <ArrowRight size={16}/></Link></div>
-    </div>
-  </section>
-</div>;
+          <div className="space-y-6 text-base leading-[1.8] text-[#516873] sm:text-lg lg:col-span-7" data-reveal="right">
+            <p>
+              Businesses today generate more information than ever before, yet much of it remains fragmented,
+              underutilized, or difficult to interpret. Without the right operational structure, valuable opportunities
+              stay hidden, decisions take longer, and growth becomes harder to sustain.
+            </p>
+            <p>
+              Ei8 bridges this gap by combining managed offshore operations, talent acquisition, data analytics,
+              artificial intelligence, automation, and business intelligence into practical systems that solve real
+              business challenges. We do not simply implement software — we build operating models that enable better
+              decisions, greater efficiency, and measurable outcomes.
+            </p>
+            <p>
+              Whether you are scaling offshore capacity, improving customer experiences, forecasting demand, or
+              equipping your workforce for the AI era, we operate as your long-term partner in turning execution into a
+              durable competitive advantage.
+            </p>
 
-export default About;
+            <div className="pt-6">
+              <img
+                src={teamOperationsImg}
+                alt="Ei8 executive collaboration"
+                className="aspect-[16/9] w-full rounded-2xl object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Deep Navy Contrast Band: Vision & Mission (Asymmetric Typographic Split — No Cards) */}
+      <section className="bg-[#071821] py-20 text-white lg:py-28">
+        <div className="ei8-shell">
+          <div className="border-b border-white/15 pb-10">
+            <div className="ei8-eyebrow ei8-eyebrow-light mb-4">
+              <span className="ei8-eyebrow-dot" />
+              <span>WHAT DRIVES US</span>
+            </div>
+            <h2 className="font-display text-4xl font-bold tracking-[-0.03em] sm:text-5xl">
+              Vision &amp; Mission
+            </h2>
+          </div>
+
+          <div className="grid divide-y divide-white/15 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+            <div className="py-10 lg:py-14 lg:pr-14">
+              <div className="inline-flex items-center gap-2.5 text-[#72d6b8]">
+                <Compass size={20} />
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">OUR VISION</span>
+              </div>
+              <h3 className="mt-5 font-display text-3xl font-bold leading-tight text-white">
+                Your one-stop technology and operations partner
+              </h3>
+              <p className="mt-5 text-base leading-relaxed text-[#b2cad2]">
+                To become a trusted consulting and operational partner for ambitious enterprises — bringing together the
+                right technology, specialist talent, and managed delivery to make business simpler, smarter, and more
+                resilient.
+              </p>
+            </div>
+
+            <div className="py-10 lg:py-14 lg:pl-14">
+              <div className="inline-flex items-center gap-2.5 text-[#72d6b8]">
+                <Target size={20} />
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">OUR MISSION</span>
+              </div>
+              <h3 className="mt-5 font-display text-3xl font-bold leading-tight text-white">
+                Technology and scale, minus the complexity
+              </h3>
+              <p className="mt-5 text-base leading-relaxed text-[#b2cad2]">
+                To simplify enterprise technology and distributed operations by understanding real workflows first,
+                deploying practical scalable systems across data, AI, and automation, and maintaining clear ownership
+                from day one.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pure White Core Pillars Index */}
+      <section className="bg-white py-20 lg:py-24">
+        <div className="ei8-shell">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#e2eae8] pb-10 lg:flex-row lg:items-end">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+                CORE DISCIPLINES
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-bold text-[#0b222d] sm:text-4xl">
+                Five disciplines connected under one roof.
+              </h2>
+            </div>
+            <Link to="/contact" className="ei8-btn ei8-btn-dark shrink-0 text-sm">
+              Start a conversation <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="divide-y divide-[#e2eae8] border-b border-[#e2eae8]">
+            {pillars.map(({ title, desc, icon: Icon }, idx) => (
+              <div key={title} className="grid items-center gap-4 py-6 sm:grid-cols-[0.45fr_0.55fr]">
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-xs font-bold text-[#22586d]">0{idx + 1}</span>
+                  <Icon size={18} className="text-[#0e9f77]" />
+                  <h3 className="font-display text-xl font-bold text-[#0b222d]">{title}</h3>
+                </div>
+                <p className="text-sm text-[#516873] sm:text-base">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,6 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
+import { ensureGsap, prefersReducedMotion } from '../lib/motion';
+
+function scrollImmediatelyToTop() {
+  const html = document.documentElement;
+  const prevBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+  html.scrollTop = 0;
+  document.body.scrollTop = 0;
+  html.style.scrollBehavior = prevBehavior;
+}
 
 export default function ScrollReveal() {
   const { pathname, hash } = useLocation();
@@ -9,23 +24,39 @@ export default function ScrollReveal() {
   const [showTop, setShowTop] = useState(false);
   const [routePulseKey, setRoutePulseKey] = useState(0);
 
-  // Trigger a crisp top-bar sweep animation every time the user switches tabs/routes
   useEffect(() => {
     setRoutePulseKey((k) => k + 1);
   }, [pathname]);
 
-  // Smooth rAF-throttled scroll progress + CSS parallax variable (--ei8-scroll-y)
+  // Always snap to the very top before paint when navigating to a new route without a hash
+  useLayoutEffect(() => {
+    if (navigationType === 'POP' && !hash) return undefined;
+
+    if (!hash) {
+      scrollImmediatelyToTop();
+      const raf = window.requestAnimationFrame(() => {
+        if (window.scrollY > 0) scrollImmediatelyToTop();
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return undefined;
+  }, [pathname, hash, navigationType]);
+
+  // Smooth scroll progress & back-to-top ring
   useEffect(() => {
     let rafId = 0;
 
     const updateScroll = () => {
       rafId = 0;
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const vh = window.innerHeight || 900;
+      const docHeight = document.documentElement.scrollHeight - vh;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-
-      document.documentElement.style.setProperty('--ei8-scroll-y', `${Math.min(scrollTop, 1400)}px`);
-      document.documentElement.style.setProperty('--ei8-scroll-deg', `${(scrollTop * 0.045).toFixed(2)}deg`);
 
       setProgress(ratio);
       setShowTop(scrollTop > 280);
@@ -46,83 +77,65 @@ export default function ScrollReveal() {
     };
   }, [pathname]);
 
-  // Directional scroll reveals across Home and all subpages
+  // Global GSAP reveal & parallax engine
   useEffect(() => {
-    if (navigationType !== 'POP' && !hash) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-    if (!('IntersectionObserver' in window)) return undefined;
+    if (prefersReducedMotion()) return undefined;
+    const motion = ensureGsap();
+    if (!motion) return undefined;
+    const { gsap, ScrollTrigger } = motion;
 
-    let observer = null;
-    let mountedTargets = [];
+    const ctx = gsap.context(() => {
+      const revealEls = gsap.utils.toArray('[data-reveal]');
+      revealEls.forEach((el) => {
+        const direction = el.getAttribute('data-reveal') || 'up';
+        const delay = parseFloat(el.getAttribute('data-delay') || '0');
+        const fromVars = {
+          opacity: 0,
+          duration: 0.85,
+          delay,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        };
+        if (direction === 'up') fromVars.y = 32;
+        if (direction === 'left') fromVars.x = -36;
+        if (direction === 'right') fromVars.x = 36;
+        if (direction === 'scale') fromVars.scale = 0.94;
 
-    const setupTimer = window.requestAnimationFrame(() => {
-      const revealSelectors = [
-        '.ei8-section-heading',
-        '.ei8-operations-copy',
-        '.ei8-operations-board',
-        '.ei8-industries-band > div:first-child',
-        '.ei8-sector-orbit',
-        '.ei8-contact-panel',
-        '.ei8-process-step',
-        '.ei8-capability-card',
-        '.ei8-board-row',
-        '.site-main section:not(:first-of-type)',
-        '.site-main article',
-        '.site-main a.group',
-      ];
-
-      const uniqueSet = new Set();
-      document.querySelectorAll(revealSelectors.join(', ')).forEach((el) => {
-        if (!el.closest('.ei8-home-hero') && !el.closest('.ei8-editorial-hero')) {
-          uniqueSet.add(el);
-        }
+        gsap.from(el, {
+          ...fromVars,
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+          },
+        });
       });
 
-      mountedTargets = Array.from(uniqueSet);
-
-      mountedTargets.forEach((element, index) => {
-        element.classList.add('ei8-scroll-reveal');
-
-        if (element.matches('.ei8-operations-copy, .ei8-industries-band > div:first-child')) {
-          element.classList.add('ei8-reveal-left');
-        } else if (element.matches('.ei8-operations-board, .ei8-sector-orbit, .ei8-contact-panel')) {
-          element.classList.add('ei8-reveal-scale');
-        }
-
-        if (
-          element.matches(
-            'article, a.group, .ei8-capability-card, .ei8-board-row, .ei8-process-step'
-          )
-        ) {
-          element.style.setProperty('--ei8-reveal-delay', `${Math.min(index % 6, 5) * 65}ms`);
-        }
+      const parallaxEls = gsap.utils.toArray('[data-parallax]');
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-parallax') || '-30');
+        gsap.to(el, {
+          y: speed,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
       });
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in-view');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-      );
-
-      mountedTargets.forEach((element) => observer.observe(element));
     });
 
+    const refreshId = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 120);
+
     return () => {
-      window.cancelAnimationFrame(setupTimer);
-      if (observer) observer.disconnect();
-      mountedTargets.forEach((element) => {
-        element.classList.remove('ei8-scroll-reveal', 'ei8-reveal-left', 'ei8-reveal-scale', 'is-in-view');
-        element.style.removeProperty('--ei8-reveal-delay');
-      });
+      window.clearTimeout(refreshId);
+      ctx.revert();
     };
-  }, [pathname, hash, navigationType]);
+  }, [pathname]);
 
   const circumference = 2 * Math.PI * 19;
   const strokeDashoffset = circumference * (1 - progress);
@@ -134,11 +147,7 @@ export default function ScrollReveal() {
         style={{ transform: `scaleX(${progress})` }}
         aria-hidden="true"
       />
-      <div
-        key={routePulseKey}
-        className="ei8-route-bar"
-        aria-hidden="true"
-      />
+      <div key={routePulseKey} className="ei8-route-bar" aria-hidden="true" />
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
