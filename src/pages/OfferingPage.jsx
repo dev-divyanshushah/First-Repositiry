@@ -1,9 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import teamOperationsImg from '../assets/team-operations.jpg';
-import techEnvironmentImg from '../assets/tech-environment.jpg';
-import aboutArchitectureImg from '../assets/about-architecture.jpg';
 
 const offers = {
   'managed-operations': {
@@ -13,33 +10,33 @@ const offers = {
     highlight: 'Your Business Needs.',
     intro:
       'EI8 helps you run essential business functions with a managed offshore team. Bring accounting, compliance, technology enablement, customer support, HR and administration together under one operating partner.',
-    image: teamOperationsImg,
+    image: '/assets/team-operations.jpg',
     imageAlt: 'Managed Global Operations team collaborating',
     points: [
       {
         title: 'Accounting Operations',
         text: 'Bookkeeping, reconciliations, accounts payable and receivable, and regular reporting support.',
-        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80',
+        image: '/assets/ops-accounting.jpg',
       },
       {
         title: 'Compliance & Process Governance',
         text: 'Structured compliance workflows, records, controls and coordination aligned to your requirements.',
-        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
+        image: '/assets/ops-compliance.jpg',
       },
       {
         title: 'Technology & Systems Enablement',
         text: 'Help desk, user support, systems administration and routine technology operations that keep teams moving.',
-        image: techEnvironmentImg,
+        image: '/assets/tech-environment.jpg',
       },
       {
         title: 'Customer Support',
         text: 'Flexible customer care coverage across the channels and hours your customers need.',
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+        image: '/assets/ops-customer-care.jpg',
       },
       {
         title: 'HR & Administration',
         text: 'Hiring coordination, onboarding administration and day-to-day people support.',
-        image: aboutArchitectureImg,
+        image: '/assets/about-studio.jpg',
       },
     ],
     close:
@@ -52,18 +49,18 @@ const offers = {
     highlight: 'Under One Roof.',
     intro:
       'Find the right people and get them ready to contribute. EI8 supports domestic and offshore recruitment with a connected process for sourcing, selection, onboarding and workforce administration.',
-    image: aboutArchitectureImg,
+    image: '/assets/about-studio.jpg',
     imageAlt: 'Contemporary recruitment and consulting environment',
     points: [
       {
         title: 'Define the Role',
         text: 'Align on outcomes, skills, location and the working model before sourcing begins.',
-        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',
+        image: '/assets/recruit-scoping.jpg',
       },
       {
         title: 'Source & Select',
         text: 'Build a relevant candidate pipeline and support screening and interview coordination.',
-        image: teamOperationsImg,
+        image: '/assets/team-operations.jpg',
       },
       {
         title: 'Onboard with Care',
@@ -73,12 +70,12 @@ const offers = {
       {
         title: 'Support Compliance',
         text: 'Manage agreed employment and process documentation with clear ownership.',
-        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
+        image: '/assets/ops-compliance.jpg',
       },
       {
         title: 'Develop Capability',
         text: 'Connect recruitment to training, performance feedback and ongoing workforce needs.',
-        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
+        image: '/assets/training-workshop.jpg',
       },
     ],
     close:
@@ -91,18 +88,18 @@ const offers = {
     highlight: 'in the Work.',
     intro:
       'Give domestic and offshore teams the practical skills to perform with confidence. EI8 creates learning that connects role expectations, business processes and the tools people use every day.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=80',
+    image: '/assets/training-workshop.jpg',
     imageAlt: 'Workforce upskilling workshop',
     points: [
       {
         title: 'Role-Based Learning',
         text: 'Training tailored to the work, systems and standards each team needs to follow.',
-        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
+        image: '/assets/training-workshop.jpg',
       },
       {
         title: 'Workforce Upskilling',
         text: 'Build capability across customer service, operations, technology and business functions.',
-        image: teamOperationsImg,
+        image: '/assets/team-operations.jpg',
       },
       {
         title: 'AI & Digital Enablement',
@@ -117,7 +114,7 @@ const offers = {
       {
         title: 'Measure and Refine',
         text: 'Use learner feedback and operating signals to improve learning over time.',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
+        image: '/assets/training-outcomes.jpg',
       },
     ],
     close:

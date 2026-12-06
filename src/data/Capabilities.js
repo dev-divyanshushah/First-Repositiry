@@ -30,7 +30,7 @@ export const services = [
     slug: 'business-intelligence',
     title: 'Business Intelligence & Dashboards',
     icon: 'BarChart3',
-    image: 'https://images.pexels.com/photos/669616/pexels-photo-669616.jpeg?auto=compress&w=1200',
+    image: '/assets/cap-business-intelligence.jpg',
     short: 'Turn Business Data into Actionable Intelligence',
     cardDescription:
       'Empower decision-makers with interactive dashboards and real-time reporting that transform complex business data into clear insights, enabling faster decisions and improved organizational performance.',
@@ -58,7 +58,7 @@ export const services = [
     title: 'Advanced Analytics',
     icon: 'TrendingUp',
     // Business analytics dashboard, charts, KPIs, reports
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80',
+    image: '/assets/cap-advanced-analytics.jpg',
     short: 'Transform Data into Strategic Foresight',
     cardDescription:
       'Go beyond historical reporting with advanced analytical models that help organizations predict trends, optimize decisions, reduce uncertainty, and uncover new opportunities for sustainable business growth.',

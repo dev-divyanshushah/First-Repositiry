@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { services as capabilityPractices } from '../../data/Capabilities';
 import { industries } from '../../data/industries';
-import aboutArchitectureImg from '../../assets/about-architecture.jpg';
 import { prefersReducedMotion } from '../../lib/motion';
 
 const marqueeItems = [
@@ -197,7 +196,7 @@ export default function AboutMetricsSection() {
           <div className="lg:col-span-6" data-reveal="right">
             <div className="relative overflow-hidden rounded-2xl border border-[#e2eae8] bg-white">
               <img
-                src={aboutArchitectureImg}
+                src="/assets/about-studio.jpg"
                 alt="Minimalist international consulting studio architecture"
                 className="aspect-[16/11] w-full object-cover"
                 data-parallax="-22"

@@ -11,8 +11,6 @@ import {
   Users,
   Workflow,
 } from 'lucide-react';
-import aboutArchitectureImg from '../assets/about-architecture.jpg';
-import teamOperationsImg from '../assets/team-operations.jpg';
 
 const operatingPrinciples = [
   {
@@ -133,7 +131,7 @@ export default function About() {
             </blockquote>
             <div className="mt-8 overflow-hidden rounded-2xl border border-[#e2eae8]">
               <img
-                src={aboutArchitectureImg}
+                src="/assets/about-studio.jpg"
                 alt="Ei8 contemporary studio architecture"
                 className="aspect-[16/10] w-full object-cover"
               />
@@ -165,7 +163,7 @@ export default function About() {
 
             <div className="pt-4">
               <img
-                src={teamOperationsImg}
+                src="/assets/team-operations.jpg"
                 alt="Ei8 executive collaboration"
                 className="aspect-[16/9] w-full rounded-2xl border border-[#e2eae8] object-cover"
               />

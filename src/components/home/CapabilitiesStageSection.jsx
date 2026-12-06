@@ -9,9 +9,6 @@ import {
   Users,
   Workflow,
 } from 'lucide-react';
-import teamOperationsImg from '../../assets/team-operations.jpg';
-import techEnvironmentImg from '../../assets/tech-environment.jpg';
-import aboutArchitectureImg from '../../assets/about-architecture.jpg';
 
 const CAPABILITY_CHAPTERS = [
   {
@@ -22,7 +19,7 @@ const CAPABILITY_CHAPTERS = [
     headline: 'A Dependable Offshore Extension Under Clear Ownership',
     description:
       'Build right-sized capacity across accounting, compliance, systems enablement, customer care, HR, and administration, managed day-to-day by Ei8 without carrying full in-house overhead.',
-    image: teamOperationsImg,
+    image: '/assets/team-operations.jpg',
     imageAlt: 'International operations team collaborating around a minimalist conference table',
     captionTitle: 'Managed Delivery Functions',
     captionNote: 'Accounting · Compliance · Tech Support · Customer Care · HR & Admin',
@@ -30,25 +27,25 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Accounting & Finance',
         detail: 'Bookkeeping, reconciliations, AP/AR, and scheduled financial reporting.',
-        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80',
+        image: '/assets/ops-accounting.jpg',
         link: '/services/managed-operations',
       },
       {
         title: 'Compliance & Governance',
         detail: 'Structured process administration and audit-ready documentation.',
-        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
+        image: '/assets/ops-compliance.jpg',
         link: '/services/managed-operations',
       },
       {
         title: 'Technology & Service Desk',
         detail: 'Dedicated IT help desk, user support, and routine infrastructure operations.',
-        image: techEnvironmentImg,
+        image: '/assets/tech-environment.jpg',
         link: '/services/managed-operations',
       },
       {
         title: 'Customer Care & HR Admin',
         detail: 'Multi-channel customer support, onboarding coordination, and people ops.',
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+        image: '/assets/ops-customer-care.jpg',
         link: '/services/managed-operations',
       },
     ],
@@ -65,7 +62,7 @@ const CAPABILITY_CHAPTERS = [
     headline: 'Turn Fragmented Business Data into Live Executive Decisions',
     description:
       'Connect siloed ERP, CRM, and operational databases into governed data platforms, real-time Power BI and Tableau dashboards, predictive forecasting models, and practical workflow automation.',
-    image: techEnvironmentImg,
+    image: '/assets/tech-environment.jpg',
     imageAlt: 'Senior engineers analyzing clean architectural diagrams in modern workspace',
     captionTitle: '6 Specialized Data & AI Practices',
     captionNote: 'Data Engineering · BI · Predictive Analytics · RPA · Custom Software · GenAI',
@@ -79,13 +76,13 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Executive Business Intelligence',
         detail: 'Real-time Power BI, Tableau, and self-service KPI visibility.',
-        image: 'https://images.pexels.com/photos/669616/pexels-photo-669616.jpeg?auto=compress&w=900',
+        image: '/assets/cap-business-intelligence.jpg',
         link: '/capabilities/business-intelligence',
       },
       {
         title: 'Predictive & Margin Analytics',
         detail: 'Demand forecasting, credit risk modeling, and price optimization.',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
+        image: '/assets/cap-advanced-analytics.jpg',
         link: '/capabilities/advanced-analytics',
       },
       {
@@ -108,7 +105,7 @@ const CAPABILITY_CHAPTERS = [
     headline: 'Domestic and Offshore Hiring, from Sourcing to Compliance',
     description:
       'Find, evaluate, and onboard specialist talent locally or offshore through one connected process covering role scoping, structured screening, joining coordination, and workforce compliance.',
-    image: aboutArchitectureImg,
+    image: '/assets/about-studio.jpg',
     imageAlt: 'Contemporary consulting office environment for global talent onboarding',
     captionTitle: 'Connected Talent Lifecycle',
     captionNote: 'Role Scoping · Candidate Pipeline · Structured Selection · Compliance',
@@ -116,13 +113,13 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Role Outcome Definition',
         detail: 'Align on exact skills, working model, and location before sourcing starts.',
-        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',
+        image: '/assets/recruit-scoping.jpg',
         link: '/services/recruitment',
       },
       {
         title: 'Targeted Screening',
         detail: 'Curated candidate pipelines with structured technical and domain vetting.',
-        image: teamOperationsImg,
+        image: '/assets/team-operations.jpg',
         link: '/services/recruitment',
       },
       {
@@ -134,7 +131,7 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Workforce Administration',
         detail: 'Ongoing employment compliance and HR coordination under one roof.',
-        image: aboutArchitectureImg,
+        image: '/assets/about-studio.jpg',
         link: '/services/recruitment',
       },
     ],
@@ -151,7 +148,7 @@ const CAPABILITY_CHAPTERS = [
     headline: 'Role-Specific Upskilling That Shows Up in Daily Work',
     description:
       'Equip domestic and offshore teams with the practical operational, technical, and Generative AI skills needed to execute consistently across your real tools and workflows.',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=80',
+    image: '/assets/training-workshop.jpg',
     imageAlt: 'Team workshop and structured workforce enablement session',
     captionTitle: 'Applied Workforce Enablement',
     captionNote: 'Role Pathways · GenAI Workshops · Systems Onboarding · Quality Signals',
@@ -159,7 +156,7 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Role-Based Curricula',
         detail: 'Training built around the exact SOPs and software your teams use.',
-        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
+        image: '/assets/training-workshop.jpg',
         link: '/services/training',
       },
       {
@@ -177,7 +174,7 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Outcome Tracking',
         detail: 'Measure learning effectiveness directly against operating KPIs.',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
+        image: '/assets/training-outcomes.jpg',
         link: '/services/training',
       },
     ],
