@@ -13,6 +13,7 @@ import UseCaseCaseDetail from './pages/UseCaseCaseDetail';
 import Insights from './pages/InsightsPage';
 import InsightDetail from './pages/InsightDetail';
 import About from './pages/AboutPage';
+import Philosophy from './pages/PhilosophyPage';
 import Contact from './pages/ContactPage';
 import Careers from './pages/Careers';
 import CareersApply from './pages/CareersApply';
@@ -41,6 +42,7 @@ function AnimatedRoutes() {
         <Route path="/insights" element={<Insights />} />
         <Route path="/insights/:slug" element={<InsightDetail />} />
         <Route path="/about" element={<About />} />
+        <Route path="/philosophy" element={<Philosophy />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/apply" element={<CareersApply />} />

@@ -19,7 +19,7 @@ const operatingPrinciples = [
     id: 'clarity',
     num: '01',
     title: 'Clarity Before Automation',
-    headline: 'We fix the workflow before writing a line of code.',
+    headline: 'We Fix the Workflow Before Writing a Line of Code.',
     body: 'Automating a broken process only accelerates confusion. Every Ei8 engagement begins by mapping operational handoffs, ownership boundaries, and decision bottlenecks so technology amplifies a sound operating model.',
     metricLabel: 'DIAGNOSTIC FIRST',
     metricValue: 'Process & data audit before build',
@@ -28,8 +28,8 @@ const operatingPrinciples = [
     id: 'convergence',
     num: '02',
     title: 'People & Systems Together',
-    headline: 'Talent and technology designed as one unit.',
-    body: 'Most vendors separate staffing from engineering — leaving clients to coordinate between disconnected teams. Ei8 pairs dedicated domestic and offshore specialists directly with the BI, automation, and software tools they run.',
+    headline: 'Talent and Technology Designed as One Unit.',
+    body: 'Most vendors separate staffing from engineering, leaving clients to coordinate between disconnected teams. Ei8 pairs dedicated domestic and offshore specialists directly with the BI, automation, and software tools they run.',
     metricLabel: 'UNIFIED MODEL',
     metricValue: 'Operations + engineering under one roof',
   },
@@ -37,7 +37,7 @@ const operatingPrinciples = [
     id: 'governance',
     num: '03',
     title: 'Transparent Governance',
-    headline: 'Visible delivery rhythms from day one.',
+    headline: 'Visible Delivery Rhythms from Day One.',
     body: 'Executive teams should never have to chase status updates. We establish clear service measures, documented SOPs, and live KPI reporting early so operational performance is observable at every level.',
     metricLabel: 'CLEAR OWNERSHIP',
     metricValue: 'Live KPI visibility & structured SLAs',
@@ -46,7 +46,7 @@ const operatingPrinciples = [
     id: 'compounding',
     num: '04',
     title: 'Outcomes Over Output',
-    headline: 'Measured by business impact, not hours logged.',
+    headline: 'Measured by Business Impact, Not Hours Logged.',
     body: 'Whether reducing month-end close cycles, eliminating stockouts, or scaling customer care capacity, our teams stay anchored to tangible operational improvements that compound quarter after quarter.',
     metricLabel: 'LONG-TERM PARTNER',
     metricValue: 'Continuous refinement on live data',
@@ -55,8 +55,8 @@ const operatingPrinciples = [
 
 const ecosystemLinks = [
   {
-    title: 'Managed Offshore Operations',
-    desc: 'Dedicated pods for accounting, compliance, technology support, customer care, and HR administration.',
+    title: 'Managed Global Operations',
+    desc: 'Dedicated pods for accounting, compliance, systems enablement, customer care, and HR administration.',
     to: '/services/managed-operations',
     icon: Workflow,
   },
@@ -106,12 +106,12 @@ export default function About() {
               <span>EI8 · WHO WE ARE</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-              The operating partner for businesses built to{' '}
-              <span className="text-[#72d6b8]">scale with clarity.</span>
+              The Operating Partner for Businesses Built to{' '}
+              <span className="text-[#72d6b8]">Scale with Clarity.</span>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-[#b2cad2] lg:col-span-4">
-            Ei8 brings operations, specialist talent, data intelligence, and practical AI together — so growing
+            Ei8 brings operations, specialist talent, data intelligence, and practical AI together, so growing
             organizations never have to stitch together fragmented partners.
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function About() {
               OUR THESIS
             </span>
             <h2 className="mt-3 font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
-              Software alone never fixed an operating model.
+              Software Alone Never Fixed an Operating Model.
             </h2>
             <blockquote className="mt-6 border-l-2 border-[#0e9f77] pl-5 text-base font-medium leading-relaxed text-[#22586d]">
               &ldquo;Tools do not create visibility on their own, and headcount alone does not create leverage. Durable
@@ -147,14 +147,14 @@ export default function About() {
               legacy software.
             </p>
             <p>
-              To solve that, companies traditionally hire multiple separate vendors — an outsourcing agency for
+              To solve that, companies traditionally hire multiple separate vendors, an outsourcing agency for
               back-office volume, a recruiter for local gaps, a BI consultancy for dashboards, and a software firm for
               automation. The result is more coordination overhead for leadership, not less.
             </p>
             <p>
               Ei8 was founded to replace that fragmentation with a unified model. From our delivery base in India, we
               partner with executive teams across manufacturing, financial services, retail, healthcare, logistics,
-              telecommunications, professional services, and the public sector — combining dedicated human capability
+              telecommunications, professional services, and the public sector, combining dedicated human capability
               with modern data engineering and AI.
             </p>
             <p>
@@ -187,8 +187,8 @@ export default function About() {
                 <span>HOW WE OPERATE</span>
               </div>
               <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
-                Four principles behind{' '}
-                <span className="text-[#22586d]">every engagement.</span>
+                Four Principles Behind{' '}
+                <span className="text-[#22586d]">Every Engagement.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#516873] sm:text-base">
@@ -283,10 +283,10 @@ export default function About() {
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">OUR VISION</span>
               </div>
               <h3 className="mt-5 font-display text-3xl font-bold leading-tight text-white">
-                Your one-stop technology and operations partner
+                Your One-Stop Technology and Operations Partner
               </h3>
               <p className="mt-5 text-base leading-relaxed text-[#b2cad2]">
-                To be the trusted operational and technology consulting partner that ambitious enterprises rely on —
+                To be the trusted operational and technology consulting partner that ambitious enterprises rely on, 
                 bringing together specialist talent, disciplined delivery, and modern intelligence so organizations
                 operate with greater speed, resilience, and confidence.
               </p>
@@ -298,7 +298,7 @@ export default function About() {
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">OUR MISSION</span>
               </div>
               <h3 className="mt-5 font-display text-3xl font-bold leading-tight text-white">
-                Enterprise scale and intelligence, minus the complexity
+                Enterprise Scale and Intelligence, Minus the Complexity
               </h3>
               <p className="mt-5 text-base leading-relaxed text-[#b2cad2]">
                 To strip unnecessary friction out of modern business operations by understanding real workflows first,
@@ -319,7 +319,7 @@ export default function About() {
                 CONNECTED ECOSYSTEM
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold text-[#0b222d] sm:text-4xl">
-                Five capabilities aligned under one roof.
+                Five Capabilities Aligned Under One Roof.
               </h2>
             </div>
             <div className="flex flex-wrap gap-3">

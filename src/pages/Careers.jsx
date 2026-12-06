@@ -1,469 +1,687 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  Compass,
+  Mail,
+  Share2,
+  Sparkles,
+  Users,
+} from 'lucide-react';
+import { ensureGsap, prefersReducedMotion } from '../lib/motion';
 
 /* =====================================================================
-   EDIT CONTENT HERE — everything on the page is driven by these arrays.
+   EDIT CONTENT HERE, everything on the page is driven by these arrays.
    ===================================================================== */
 
-// Current openings. Add a new object to add a role; remove one to remove it.
+const workPillars = [
+  {
+    num: '01',
+    title: 'Start with the Outcome',
+    text: 'The work matters because of what changes for a client. We keep that impact in view from the first question to the final handoff.',
+    icon: Compass,
+  },
+  {
+    num: '02',
+    title: 'Grow in the Open',
+    text: 'Mentorship, useful feedback and shared problem-solving are part of the work, not things you have to ask permission to get.',
+    icon: Users,
+  },
+  {
+    num: '03',
+    title: 'Own a Real Piece',
+    text: 'You get meaningful responsibility early, with the context and support to make thoughtful decisions.',
+    icon: Share2,
+  },
+];
+
+const growthStages = [
+  {
+    num: '01',
+    when: 'WEEK ONE',
+    title: 'Meet the Work',
+    text: 'Join a real team, learn the context and find a mentor who works alongside you.',
+  },
+  {
+    num: '02',
+    when: 'MONTH THREE',
+    title: 'Make It Yours',
+    text: 'Take a deliverable from question to outcome, and share the thinking behind it.',
+  },
+  {
+    num: '03',
+    when: 'YEAR ONE',
+    title: 'Change the Way',
+    text: 'Bring your perspective into how the team solves problems and supports clients.',
+  },
+];
+
 const openRoles = [
   {
+    num: '01',
     title: 'Marketing Intern',
     type: 'Internship',
-    team: 'Marketing',
-    text: 'Help shape how Ei8 tells its story. Support content, social, campaigns and go-to-market projects while working directly with our leadership team.',
-  },
-];
-
-// How the culture reads on the page.
-const principles = [
-  {
-    title: 'Outcomes over output',
-    text: "We're measured by the impact we deliver for clients, not the hours we log.",
-  },
-  {
-    title: 'Mentorship that is built in',
-    text: "Senior engineers and data scientists actively coach the team. You're never left to work it out alone.",
-  },
-  {
-    title: 'Ownership from day one',
-    text: 'Whether you are starting out or experienced, you get a real piece of an engagement and the trust to run with it.',
-  },
-  {
-    title: 'Learn by shipping',
-    text: 'Our best training is real client problems, with room to try new tools, models and methods.',
-  },
-  {
-    title: 'Direct line to leadership',
-    text: 'Small teams mean your ideas reach the people who make decisions, and your work gets seen.',
-  },
-  {
-    title: 'Honest, regular feedback',
-    text: 'Clear, kind and specific, so you always know where you stand and what to grow into next.',
-  },
-];
-
-// The three dots on the growth curve in the hero.
-const milestones = [
-  {
-    when: 'Week one',
-    text: 'You join a real client workstream, with a mentor to learn alongside.',
-  },
-  {
-    when: 'Month three',
-    text: 'You own a deliverable end to end and present it to the client.',
-  },
-  {
-    when: 'Year one',
-    text: "You're coaching newer teammates and shaping how we work.",
-  },
-];
-
-// TODO: replace these with real quotes from Ei8 team members before launch.
-const testimonials = [
-  {
-    quote:
-      'I was in client conversations in my first month. Nobody waited for me to feel ready. They made sure I had what I needed to be ready.',
-    name: 'Data Analyst',
-    detail: 'Joined as a graduate hire',
-    initials: 'DA',
-  },
-  {
-    quote:
-      'My mentor reviews my work like it matters, because it does. I learn something from every review.',
-    name: 'Data Engineer',
-    detail: 'Analytics & AI team',
-    initials: 'DE',
-  },
-  {
-    quote:
-      "We're judged on what the client does with our work, not on how busy we looked. That changes how you think about every task.",
-    name: 'BI Consultant',
-    detail: 'Client delivery',
-    initials: 'BC',
+    team: 'Brand & Growth',
+    location: 'On-site · India',
+    text: 'Help shape how Ei8 tells its story. Work across content, social, campaigns and go-to-market projects with direct access to the people building the business.',
+    tags: ['Writing', 'Curiosity', 'Making things'],
   },
 ];
 
 const hiringSteps = [
-  { title: 'Apply', text: 'Tell us about yourself and what you have built or want to build.' },
-  { title: 'Conversation', text: 'Meet the people you would actually work with.' },
-  { title: 'Working session', text: 'Think through a data problem together, the way we do on engagements.' },
-  { title: 'Decision', text: 'We follow up with every applicant, whatever the outcome.' },
+  {
+    num: '01',
+    title: 'Apply',
+    text: 'Tell us about yourself and what you have built or want to explore next.',
+  },
+  {
+    num: '02',
+    title: 'Conversation',
+    text: 'Meet the people you would actually work with—no generic screening scripts.',
+  },
+  {
+    num: '03',
+    title: 'Working Session',
+    text: 'Think through a real problem together, the same way we collaborate on engagements.',
+  },
+  {
+    num: '04',
+    title: 'Decision',
+    text: 'We follow up personally with every applicant, whatever the outcome.',
+  },
 ];
 
-/* ===================== growth curve (hero graphic) ===================== */
+export default function Careers() {
+  const pageRef = useRef(null);
 
-const W = 560;
-const H = 320;
-const PX = 20;
-const BASE = 290;
-const TOP = 34;
-const K = 3.4;
-const curveY = (t) => BASE - (BASE - TOP) * ((Math.exp(K * t) - 1) / (Math.exp(K) - 1));
-const point = (t) => ({ x: PX + t * (W - 2 * PX), y: curveY(t) });
+  useEffect(() => {
+    if (prefersReducedMotion() || !pageRef.current) return undefined;
+    const motion = ensureGsap();
+    if (!motion) return undefined;
+    const { gsap } = motion;
 
-const STEPS = 60;
-const curvePath = Array.from({ length: STEPS + 1 }, (_, i) => {
-  const { x, y } = point(i / STEPS);
-  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-}).join(' ');
-const areaPath = `${curvePath} L${W - PX} ${BASE} L${PX} ${BASE} Z`;
-const linearEnd = { x: W - PX, y: BASE - (BASE - TOP) * 0.3 };
-const dotTimes = [0.1, 0.55, 0.92];
-const DRAW_SECONDS = 2.4;
-const DRAW_DELAY = 0.3;
+    const ctx = gsap.context(() => {
+      gsap.from('.ei8-careers-hero-stagger', {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
 
-const GrowthCurve = () => (
-  <svg
-    viewBox={`0 0 ${W} ${H}`}
-    role="img"
-    aria-label="A chart comparing a typical linear career path with a compounding career path at Ei8, with three milestones: week one, month three and year one."
-    className="w-full h-auto"
-  >
-    {[0.25, 0.5, 0.75].map((g) => (
-      <line
-        key={g}
-        x1={PX}
-        x2={W - PX}
-        y1={BASE - (BASE - TOP) * g}
-        y2={BASE - (BASE - TOP) * g}
-        stroke="#fff"
-        strokeOpacity="0.07"
-      />
-    ))}
-    <line x1={PX} x2={W - PX} y1={BASE} y2={BASE} stroke="#fff" strokeOpacity="0.25" />
+      gsap.from('.ei8-careers-orbital', {
+        scale: 0.92,
+        opacity: 0,
+        duration: 1,
+        delay: 0.18,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
 
-    {/* typical, linear path */}
-    <line
-      x1={PX}
-      y1={BASE}
-      x2={linearEnd.x}
-      y2={linearEnd.y}
-      stroke="#94a3b8"
-      strokeWidth="2"
-      strokeDasharray="6 7"
-      strokeLinecap="round"
-    />
+      gsap.from('.ei8-timeline-spine', {
+        scaleY: 0,
+        transformOrigin: 'top center',
+        duration: 1.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.ei8-timeline-wrap',
+          start: 'top 80%',
+          once: true,
+        },
+      });
+    }, pageRef);
 
-    {/* compounding path */}
-    <path d={areaPath} fill="#29CC83" fillOpacity="0.1" className="ei8-fade" style={{ animationDelay: '1.6s' }} />
-    <path
-      d={curvePath}
-      pathLength="1"
-      fill="none"
-      stroke="#29CC83"
-      strokeWidth="4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="ei8-draw"
-    />
+    return () => ctx.revert();
+  }, []);
 
-    {dotTimes.map((t, i) => {
-      const { x, y } = point(t);
-      return (
-        <g
-          key={t}
-          className="ei8-pop"
-          style={{ animationDelay: `${(DRAW_DELAY + t * DRAW_SECONDS).toFixed(2)}s` }}
-        >
-          <circle cx={x} cy={y} r="17" fill="#0F2A33" stroke="#29CC83" strokeWidth="3" />
-          <text
-            x={x}
-            y={y + 6}
-            textAnchor="middle"
-            fontSize="17"
-            fontWeight="700"
-            fill="#fff"
-            style={{ fontFamily: 'inherit' }}
-          >
-            {i + 1}
-          </text>
-        </g>
-      );
-    })}
-  </svg>
-);
+  return (
+    <div ref={pageRef} className="bg-white text-[#0b222d]">
+      {/* ============================================================
+          HERO SECTION
+          ============================================================ */}
+      <section className="relative isolate flex min-h-[calc(100vh-78px)] flex-col justify-between overflow-hidden bg-[#071821] text-white">
+        {/* Architectural grid & radial glow */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              'linear-gradient(#72d6b8 1px, transparent 1px), linear-gradient(90deg, #72d6b8 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 top-10 h-[560px] w-[560px] rounded-full bg-[#0e9f77]/20 blur-[140px]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-32 left-[-8%] h-[440px] w-[440px] rounded-full bg-[#22586d]/30 blur-[120px]"
+          aria-hidden="true"
+        />
 
-/* ============================== page ============================== */
-
-const focus =
-  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent';
-
-const Careers = () => (
-  <div className="bg-white">
-    {/* ---------- Hero ---------- */}
-    <section className="relative bg-brand-dark text-white overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-      />
-      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div className="lg:col-span-6">
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.03] tracking-tight mb-6">
-            Do the best work of your career
-          </h1>
-          <p className="text-lg lg:text-xl text-blue-100 max-w-xl leading-relaxed mb-10">
-            Join a team of builders turning data into measurable outcomes for the world's most ambitious enterprises, and grow faster than you thought possible.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#openings"
-              className={`inline-flex items-center bg-brand-accent text-brand-dark hover:bg-brand-mint px-7 py-4 rounded-lg font-semibold transition ${focus}`}
-            >
-              See open roles
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </a>
-            <Link
-              to="/careers/apply"
-              className={`inline-flex items-center px-7 py-4 rounded-lg font-semibold border border-white/30 hover:bg-white/10 transition ${focus}`}
-            >
-              Apply now
-            </Link>
-          </div>
-          <p className="text-sm text-blue-200 mt-6">
-            {openRoles.length} open {openRoles.length === 1 ? 'role' : 'roles'} right now. Open applications always welcome.
-          </p>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
-            <p className="text-sm text-blue-200 mb-2">How growth looks at Ei8</p>
-            <GrowthCurve />
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-blue-100 mt-3 mb-6">
-              <span className="inline-flex items-center gap-2">
-                <svg width="26" height="4" aria-hidden="true">
-                  <line x1="1" y1="2" x2="25" y2="2" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 5" strokeLinecap="round" />
-                </svg>
-                A typical role: steady, linear
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <svg width="26" height="4" aria-hidden="true">
-                  <line x1="1" y1="2" x2="25" y2="2" stroke="#29CC83" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-                At Ei8: compounding
-              </span>
+        <div className="ei8-shell relative z-10 my-auto grid items-center gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
+          {/* Left Copy */}
+          <div className="lg:col-span-6">
+            <div className="ei8-careers-hero-stagger ei8-eyebrow ei8-eyebrow-light mb-7">
+              <span className="ei8-eyebrow-dot" />
+              <span>WORK THAT MOVES PEOPLE FORWARD</span>
             </div>
-            <ol className="grid sm:grid-cols-3 gap-5 border-t border-white/10 pt-5">
-              {milestones.map((m, i) => (
-                <li key={m.when} className="flex sm:block gap-3">
-                  <span className="inline-flex sm:flex w-7 h-7 flex-shrink-0 items-center justify-center rounded-full border-2 border-brand-accent text-sm font-bold sm:mb-2">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-display font-semibold mb-1">{m.when}</h3>
-                    <p className="text-sm text-blue-100 leading-relaxed">{m.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    {/* ---------- Why Ei8 ---------- */}
-    <section className="py-20 lg:py-28 bg-white">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="max-w-4xl">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 leading-tight tracking-tight mb-8">
-            Build the technology that real businesses run on.
-          </h2>
-          <p className="text-xl text-slate-600 leading-relaxed max-w-2xl">
-            Every engagement is real ownership, real impact and real growth from day one. That's what we mean by a career that compounds: every project makes you better at the next one.
-          </p>
-        </div>
-      </div>
-    </section>
+            <h1 className="ei8-careers-hero-stagger font-display text-[clamp(3rem,6vw,5.25rem)] font-bold leading-[1.01] tracking-[-0.035em] text-white">
+              Make Your
+              <br />
+              Next Move
+              <br />
+              <span className="text-[#72d6b8]">Matter.</span>
+            </h1>
 
-    {/* ---------- Culture ---------- */}
-    <section className="py-20 lg:py-28 bg-blue-50">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 grid lg:grid-cols-12 gap-12 lg:gap-16">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <h2 className="font-display text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight mb-5">
-              How we work
-            </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Six habits that shape every engagement and every team. They're also what you can expect from us.
+            <p className="ei8-careers-hero-stagger mt-7 max-w-xl text-base leading-[1.75] text-[#bdd2d9] sm:text-lg">
+              Build useful things with people who care about the outcome. At Ei8, operations, data and technology meet
+              real business problems, and your work has room to make a difference.
             </p>
-          </div>
-        </div>
 
-        <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-12 gap-y-10">
-          {principles.map((p) => (
-            <div key={p.title} className="border-t-2 border-blue-600 pt-5">
-              <h3 className="font-display text-xl font-semibold text-slate-900 mb-2">{p.title}</h3>
-              <p className="text-slate-600 leading-relaxed">{p.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* ---------- Open positions ---------- */}
-    <section id="openings" className="py-20 lg:py-28 bg-white scroll-mt-20">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <h2 className="font-display text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight mb-5">
-              Current openings
-            </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Pick a role to apply directly. Applications go straight to our careers team.
-            </p>
-          </div>
-
-          <div className="lg:col-span-8">
-            <ul className="border-b border-slate-200">
-              {openRoles.map((role) => (
-                <li key={role.title} className="border-t border-slate-200">
-                  <div className="py-8 grid md:grid-cols-[1fr_auto] gap-6 md:items-center">
-                    <div>
-                      <div className="flex flex-wrap gap-2 mb-3">
-                        <span className="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">
-                          {role.type}
-                        </span>
-                        <span className="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full">
-                          {role.team}
-                        </span>
-                      </div>
-                      <h3 className="font-display text-2xl font-semibold text-slate-900 mb-2">{role.title}</h3>
-                      <p className="text-slate-600 leading-relaxed max-w-xl">{role.text}</p>
-                    </div>
-                    <Link
-                      to={`/careers/apply?role=${encodeURIComponent(role.title)}`}
-                      className={`inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold whitespace-nowrap transition ${focus}`}
-                    >
-                      Apply for this role
-                    </Link>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div>
-                <h3 className="font-display text-xl font-semibold text-slate-900 mb-1">Don't see your role?</h3>
-                <p className="text-slate-600">
-                  We're always meeting strong data, analytics and AI people. Tell us what you'd like to build.
-                </p>
-              </div>
-              <Link
-                to="/careers/apply"
-                className={`inline-flex items-center justify-center border border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white px-6 py-3 rounded-lg font-semibold whitespace-nowrap transition ${focus}`}
+            <div className="ei8-careers-hero-stagger mt-9 flex flex-wrap items-center gap-6">
+              <a
+                href="#openings"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[#d9f58c] px-6 py-3.5 text-sm font-bold text-[#071821] shadow-[0_12px_30px_rgba(217,245,140,0.2)] transition hover:-translate-y-0.5 hover:bg-white"
               >
-                Send an open application
+                Explore open roles
+                <ArrowRight size={16} />
+              </a>
+              <a
+                href="#careers-context"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#c5dce2] transition hover:text-[#72d6b8]"
+              >
+                What working here means
+                <ArrowDown size={15} />
+              </a>
+            </div>
+
+            <div className="ei8-careers-hero-stagger mt-11 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/10 pt-6 text-xs text-[#96b5bf]">
+              <span className="inline-flex items-center gap-2">
+                <Check size={13} className="text-[#72d6b8]" /> Real client work
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Check size={13} className="text-[#72d6b8]" /> Mentorship built in
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Check size={13} className="text-[#72d6b8]" /> Room to own outcomes
+              </span>
+            </div>
+          </div>
+
+          {/* Right Orbital Core Visual */}
+          <div className="ei8-careers-orbital relative mx-auto flex aspect-square w-full max-w-[490px] items-center justify-center lg:col-span-6">
+            {/* Rotating SVG Orbital Rings */}
+            <svg
+              className="h-full w-full"
+              viewBox="0 0 480 480"
+              fill="none"
+              aria-label="Ei8 People and Possibility orbital diagram"
+            >
+              <g className="ei8-orbit-cw">
+                <ellipse
+                  cx="240"
+                  cy="240"
+                  rx="185"
+                  ry="102"
+                  transform="rotate(-24 240 240)"
+                  stroke="rgba(114, 214, 184, 0.22)"
+                  strokeWidth="1.2"
+                />
+                <circle cx="94" cy="145" r="4.5" fill="#9be7cf" />
+                <circle cx="94" cy="145" r="10" fill="#9be7cf" fillOpacity="0.16" />
+              </g>
+              <g className="ei8-orbit-ccw">
+                <ellipse
+                  cx="240"
+                  cy="240"
+                  rx="178"
+                  ry="114"
+                  transform="rotate(34 240 240)"
+                  stroke="rgba(217, 245, 140, 0.2)"
+                  strokeWidth="1.2"
+                />
+                <circle cx="386" cy="158" r="4" fill="#d9f58c" />
+                <circle cx="386" cy="158" r="9" fill="#d9f58c" fillOpacity="0.18" />
+                <circle cx="352" cy="368" r="4.5" fill="#72d6b8" />
+                <circle cx="352" cy="368" r="10" fill="#72d6b8" fillOpacity="0.18" />
+              </g>
+              <circle
+                cx="240"
+                cy="240"
+                r="142"
+                stroke="rgba(255, 255, 255, 0.08)"
+                strokeDasharray="4 7"
+              />
+            </svg>
+
+            {/* Floating Orbital Labels */}
+            <span className="pointer-events-none absolute right-[12%] top-[14%] font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8db2bd]">
+              YOUR CRAFT
+            </span>
+            <span className="pointer-events-none absolute bottom-[22%] left-[8%] font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8db2bd]">
+              REAL WORK
+            </span>
+
+            {/* Center Glowing EI8 Badge */}
+            <div className="ei8-float-slow absolute flex h-32 w-32 -rotate-6 flex-col items-center justify-center rounded-[1.6rem] bg-gradient-to-br from-[#d9f58c] via-[#9be7cf] to-[#72d6b8] text-[#071821] shadow-[0_24px_70px_rgba(114,214,184,0.3)]">
+              <span className="font-display text-3xl font-extrabold tracking-tight">EI8</span>
+              <span className="mt-1 text-center font-mono text-[8px] font-bold uppercase leading-tight tracking-[0.16em] text-[#123740]">
+                PEOPLE
+                <br />+ POSSIBILITY
+              </span>
+            </div>
+
+            {/* Bottom-right Floating Callout Card */}
+            <div className="ei8-float-slow absolute bottom-4 right-0 hidden sm:flex items-center gap-3 rounded-xl border border-white/15 bg-[#0b222d]/90 px-4 py-3 backdrop-blur-md shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
+              <Sparkles size={16} className="shrink-0 text-[#d9f58c]" />
+              <div className="text-left">
+                <span className="block text-[11px] text-[#97b6c0]">Bring your point of view</span>
+                <span className="block text-xs font-bold text-white">Help make the next one.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="relative z-10 flex justify-center pb-6">
+          <a
+            href="#careers-context"
+            className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#85a5b0] transition hover:text-[#72d6b8]"
+          >
+            <span>SCROLL TO EXPLORE</span>
+            <span className="h-px w-6 bg-current" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      {/* ============================================================
+          THE EI8 WAY DIVIDER STRIP
+          ============================================================ */}
+      <div className="border-b border-[#e2eae8] bg-white py-4">
+        <div className="ei8-shell flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#516873]">
+          <span>THE EI8 WAY</span>
+          <span className="hidden h-px flex-1 bg-[#e2eae8] sm:block" aria-hidden="true" />
+          <div className="flex items-center gap-4 sm:gap-7">
+            <span>PEOPLE</span>
+            <span className="h-1 w-1 rounded-full bg-[#0e9f77]" aria-hidden="true" />
+            <span>PROCESS</span>
+            <span className="h-1 w-1 rounded-full bg-[#0e9f77]" aria-hidden="true" />
+            <span>TECHNOLOGY</span>
+          </div>
+          <span className="hidden h-px flex-1 bg-[#e2eae8] sm:block" aria-hidden="true" />
+          <span>BUILT TOGETHER</span>
+        </div>
+      </div>
+
+      {/* ============================================================
+          01 / A CAREER WITH CONTEXT
+          ============================================================ */}
+      <section id="careers-context" className="scroll-mt-20 bg-white py-20 lg:py-28">
+        <div className="ei8-shell grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5" data-reveal="left">
+            <div className="mb-4 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+              <span>A CAREER WITH CONTEXT</span>
+              <span className="text-[#8aa2ac]">01</span>
+            </div>
+            <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
+              Real Work Is the Best Place to <span className="text-[#22586d]">Grow.</span>
+            </h2>
+          </div>
+
+          <div className="space-y-5 lg:col-span-7" data-reveal="right">
+            <p className="font-display text-xl font-bold leading-snug text-[#0b222d] sm:text-2xl">
+              Your best learning happens when you can see where your work goes, who it helps, and what it makes
+              possible next.
+            </p>
+            <p className="text-base leading-[1.8] text-[#516873]">
+              Ei8 brings managed global operations, specialist talent, data intelligence and practical automation
+              together for ambitious businesses. That means our teams get to solve connected problems, learn across
+              disciplines and see the effect of good work in the real world.
+            </p>
+            <p className="text-base leading-[1.8] text-[#516873]">
+              We make room for people who ask thoughtful questions, keep learning and care about making the complicated
+              feel clearer.
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#097c5c] transition hover:text-[#0b222d]"
+              >
+                Get to know Ei8 <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* ---------- Testimonials ---------- */}
-    {/* Placeholder quotes: swap in real ones in the `testimonials` array above. */}
-    <section className="py-20 lg:py-28 bg-slate-50">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <h2 className="font-display text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight mb-14 max-w-2xl">
-          In their words
-        </h2>
+      {/* ============================================================
+          02 / HOW WE WORK
+          ============================================================ */}
+      <section className="border-y border-[#e2eae8] bg-[#f4f9f7] py-20 lg:py-28">
+        <div className="ei8-shell">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal="up">
+            <div>
+              <div className="mb-4 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+                <span>HOW WE WORK</span>
+                <span className="text-[#8aa2ac]">02</span>
+              </div>
+              <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
+                Good Work Has a <span className="text-[#22586d]">Good Way.</span>
+              </h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-[#516873]">
+              What you can expect from us, and what we ask of each other.
+            </p>
+          </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-          <figure className="lg:col-span-7 self-start border-l-4 border-brand-accent pl-6 lg:pl-10">
-            <blockquote className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-slate-900 leading-snug tracking-tight">
-              &ldquo;{testimonials[0].quote}&rdquo;
-            </blockquote>
-            <figcaption className="flex items-center gap-4 mt-8">
-              <span className="w-12 h-12 rounded-full bg-blue-600 text-white font-semibold flex items-center justify-center">
-                {testimonials[0].initials}
-              </span>
-              <span>
-                <span className="block font-semibold text-slate-900">{testimonials[0].name}</span>
-                <span className="block text-sm text-slate-500">{testimonials[0].detail}</span>
-              </span>
-            </figcaption>
-          </figure>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {workPillars.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <article
+                  key={item.num}
+                  data-reveal="up"
+                  data-delay={String(idx * 0.08)}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#dce6e4] bg-white p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0e9f77] hover:shadow-[0_20px_48px_rgba(11,34,45,0.08)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#516873]">{item.num}</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f7f4] text-[#097c5c] transition group-hover:bg-[#0b222d] group-hover:text-[#72d6b8]">
+                      <Icon size={17} />
+                    </span>
+                  </div>
 
-          <div className="lg:col-span-5 space-y-10">
-            {testimonials.slice(1).map((t) => (
-              <figure key={t.name} className="border-t border-slate-300 pt-8">
-                <blockquote className="text-lg text-slate-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption className="flex items-center gap-3 mt-5">
-                  <span className="w-10 h-10 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold flex items-center justify-center">
-                    {t.initials}
+                  <div className="mt-14">
+                    <h3 className="font-display text-xl font-bold text-[#0b222d] group-hover:text-[#0e9f77] transition">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#516873]">{item.text}</p>
+                    <div
+                      className="mt-6 h-[2px] w-12 rounded-full bg-[#72d6b8] transition-all duration-300 group-hover:w-24 group-hover:bg-[#0e9f77]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          03 / ROOM TO BECOME
+          ============================================================ */}
+      <section className="bg-[#071821] py-20 text-white lg:py-28">
+        <div className="ei8-shell grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5" data-reveal="left">
+            <div className="mb-4 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#72d6b8]">
+              <span>ROOM TO BECOME</span>
+              <span className="text-[#6c8f9c]">03</span>
+            </div>
+            <h2 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl">
+              Progress Isn&apos;t a Ladder. It&apos;s a{' '}
+              <span className="text-[#72d6b8]">Practice.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[#a9c4cd]">
+              There&apos;s no single shape a career has to take. Here&apos;s how we make space for your contribution to
+              grow.
+            </p>
+            <div className="mt-8">
+              <Link
+                to="/careers/apply"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#d9f58c] transition hover:text-white"
+              >
+                Start a conversation <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="ei8-timeline-wrap relative lg:col-span-7" data-reveal="right">
+            {/* Vertical glowing spine */}
+            <div
+              className="ei8-timeline-spine absolute bottom-8 left-[11px] top-3 w-px bg-gradient-to-b from-[#72d6b8] via-[#22586d] to-[#72d6b8]/30"
+              aria-hidden="true"
+            />
+
+            <div className="space-y-10">
+              {growthStages.map((stage) => (
+                <div
+                  key={stage.num}
+                  className="group relative flex items-start justify-between gap-6 pl-10"
+                >
+                  {/* Milestone dot on spine */}
+                  <span
+                    className="absolute left-0 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border border-[#72d6b8]/50 bg-[#071821] transition group-hover:border-[#d9f58c] group-hover:scale-110"
+                    aria-hidden="true"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#72d6b8] group-hover:bg-[#d9f58c]" />
                   </span>
-                  <span>
-                    <span className="block font-semibold text-slate-900 text-sm">{t.name}</span>
-                    <span className="block text-sm text-slate-500">{t.detail}</span>
+
+                  <div className="flex items-start gap-6">
+                    <span className="hidden pt-0.5 font-mono text-xs font-bold text-[#6c8f9c] sm:inline">
+                      {stage.num}
+                    </span>
+                    <div>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#72d6b8]">
+                        {stage.when}
+                      </span>
+                      <h3 className="mt-1.5 font-display text-xl font-bold text-white group-hover:text-[#72d6b8] transition">
+                        {stage.title}
+                      </h3>
+                      <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#a9c4cd]">{stage.text}</p>
+                    </div>
+                  </div>
+
+                  <span className="hidden sm:flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#6c8f9c] transition group-hover:border-[#72d6b8]/50 group-hover:text-[#72d6b8]">
+                    <Check size={14} />
                   </span>
-                </figcaption>
-              </figure>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          04 / COME BUILD WITH US
+          ============================================================ */}
+      <section id="openings" className="scroll-mt-20 bg-white py-20 lg:py-28">
+        <div className="ei8-shell">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal="up">
+            <div>
+              <div className="mb-4 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+                <span>COME BUILD WITH US</span>
+                <span className="text-[#8aa2ac]">04</span>
+              </div>
+              <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
+                Open Doors, Open <span className="text-[#22586d]">Possibilities.</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-[#516873]">
+              Find a role that fits the work you want to do. Don&apos;t see your title? We&apos;re happy to hear from
+              you anyway.
+            </p>
+          </div>
+
+          <div className="mt-10 divide-y divide-[#e2eae8] border-y border-[#e2eae8]">
+            {openRoles.map((role) => (
+              <Link
+                key={role.title}
+                to={`/careers/apply?role=${encodeURIComponent(role.title)}`}
+                data-reveal="up"
+                className="group flex flex-col justify-between gap-6 py-8 transition hover:bg-[#f8fbfa] sm:flex-row sm:items-center sm:px-5 sm:-mx-5 sm:rounded-2xl"
+              >
+                <div className="flex items-start gap-5">
+                  <div className="hidden sm:flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-[#dce6e4] bg-[#f4f9f7] text-[#097c5c] transition group-hover:border-[#0e9f77] group-hover:bg-[#0b222d] group-hover:text-[#72d6b8]">
+                    <Briefcase size={16} />
+                    <span className="mt-1 font-mono text-[9px] font-bold">{role.num}</span>
+                  </div>
+
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full border border-[#72d6b8] bg-[#eef9f4] px-3 py-0.5 text-[11px] font-bold text-[#097c5c]">
+                        {role.type}
+                      </span>
+                      <span className="rounded-full border border-[#e2eae8] bg-white px-3 py-0.5 text-[11px] font-medium text-[#516873]">
+                        {role.team}
+                      </span>
+                      <span className="rounded-full border border-[#e2eae8] bg-white px-3 py-0.5 text-[11px] font-medium text-[#516873]">
+                        {role.location}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-2xl font-bold text-[#0b222d] transition group-hover:text-[#0e9f77]">
+                      {role.title}
+                    </h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#516873]">{role.text}</p>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {role.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-[#f2f6f5] px-2.5 py-1 font-mono text-[11px] font-medium text-[#516873]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#dce6e4] bg-white text-[#0b222d] transition-all duration-300 group-hover:border-[#0e9f77] group-hover:bg-[#0b222d] group-hover:text-[#72d6b8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={17} />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Open Application Callout */}
+          <div
+            data-reveal="up"
+            className="mt-7 flex flex-col justify-between gap-4 rounded-2xl border border-[#dce9e3] bg-[#eef6f3] px-6 py-5 sm:flex-row sm:items-center sm:px-7"
+          >
+            <div className="flex items-start gap-3.5">
+              <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0e9f77] shadow-[0_0_0_4px_rgba(14,159,119,0.16)]" />
+              <div>
+                <p className="text-sm font-bold text-[#0b222d]">
+                  Your role might be the one we haven&apos;t named yet.
+                </p>
+                <p className="mt-0.5 text-xs text-[#516873]">
+                  Send us an open application and tell us what you&apos;d love to work on.
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/careers/apply"
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#097c5c] transition hover:text-[#0b222d]"
+            >
+              Introduce yourself <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          05 / THE WAY IN
+          ============================================================ */}
+      <section className="border-t border-[#e2eae8] bg-[#f4f9f7] py-20 lg:py-28">
+        <div className="ei8-shell">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal="up">
+            <div>
+              <div className="mb-4 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+                <span>THE WAY IN</span>
+                <span className="text-[#8aa2ac]">05</span>
+              </div>
+              <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
+                A Thoughtful Process Without the <span className="text-[#22586d]">Guesswork.</span>
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/careers/apply" className="ei8-btn ei8-btn-dark text-sm">
+                Apply now <ArrowRight size={15} />
+              </Link>
+              <a
+                href="mailto:careers@ei8.in"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#22586d] transition hover:text-[#0e9f77]"
+              >
+                <Mail size={15} /> careers@ei8.in
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {hiringSteps.map((step, idx) => (
+              <div
+                key={step.num}
+                data-reveal="up"
+                data-delay={String(idx * 0.08)}
+                className="group rounded-2xl border border-[#dce6e4] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#0e9f77] hover:shadow-[0_16px_36px_rgba(11,34,45,0.07)]"
+              >
+                <span className="font-mono text-xs font-bold text-[#097c5c]">{step.num}</span>
+                <h3 className="mt-4 font-display text-lg font-bold text-[#0b222d] group-hover:text-[#0e9f77] transition">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#516873]">{step.text}</p>
+              </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* ---------- Apply ---------- */}
-    <section className="relative bg-brand-dark text-white overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
-      />
-      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
-        <div>
-          <h2 className="font-display text-4xl lg:text-5xl font-semibold tracking-tight mb-5">
-            Ready to build a career that compounds?
-          </h2>
-          <p className="text-lg text-blue-100 leading-relaxed max-w-lg mb-9">
-            We hire engineers, scientists, consultants, designers and storytellers who care about what data does once it leaves the dashboard.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
+      {/* ============================================================
+          06 / CLOSING JOIN EI8 CTA (RIGHT ABOVE FOOTER)
+          ============================================================ */}
+      <section className="relative overflow-hidden bg-[#071821] py-20 text-white lg:py-28">
+        {/* Concentric subtle background arcs */}
+        <div
+          className="pointer-events-none absolute -bottom-40 right-[-6%] h-[520px] w-[520px] rounded-full border-[36px] border-[#0e9f77]/[0.07]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -bottom-56 right-[-10%] h-[680px] w-[680px] rounded-full border-[28px] border-[#72d6b8]/[0.04]"
+          aria-hidden="true"
+        />
+
+        <div className="ei8-shell relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
+          <div className="max-w-2xl" data-reveal="left">
+            <div className="mb-5 flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#72d6b8]">
+              <span>YOUR NEXT CHAPTER STARTS SOMEWHERE</span>
+              <span className="text-[#6c8f9c]">06</span>
+            </div>
+            <h2 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+              Bring What You Are.{' '}
+              <span className="text-[#72d6b8]">Build What&apos;s Next.</span>
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[#a9c4cd]">
+              We&apos;d like to meet the person behind the experience, the curiosity and the questions.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start gap-4 lg:items-center" data-reveal="right">
             <Link
               to="/careers/apply"
-              className={`inline-flex items-center bg-brand-accent text-brand-dark hover:bg-brand-mint px-8 py-4 rounded-lg text-lg font-semibold transition ${focus}`}
+              className="inline-flex items-center gap-2.5 rounded-xl bg-[#d9f58c] px-7 py-3.5 text-sm font-bold text-[#071821] shadow-[0_12px_30px_rgba(217,245,140,0.2)] transition hover:-translate-y-0.5 hover:bg-white"
             >
-              Apply now
-              <ArrowRight className="w-5 h-5 ml-2" />
+              Join Ei8
+              <ArrowRight size={16} />
             </Link>
             <a
               href="mailto:careers@ei8.in"
-              className={`inline-flex items-center gap-2 text-blue-100 hover:text-white underline underline-offset-4 ${focus}`}
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#96b5bf] transition hover:text-white"
             >
-              <Mail className="w-4 h-4" />
+              <Mail size={14} />
               careers@ei8.in
             </a>
           </div>
         </div>
-
-        <div>
-          <h3 className="font-display text-xl font-semibold mb-6">What happens after you apply</h3>
-          <ol className="space-y-6">
-            {hiringSteps.map((s, i) => (
-              <li key={s.title} className="flex gap-5">
-                <span className="w-9 h-9 flex-shrink-0 rounded-full border-2 border-brand-accent flex items-center justify-center font-bold text-sm">
-                  {i + 1}
-                </span>
-                <div>
-                  <h4 className="font-semibold">{s.title}</h4>
-                  <p className="text-blue-100 leading-relaxed">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  </div>
-);
-
-export default Careers;
+      </section>
+    </div>
+  );
+}

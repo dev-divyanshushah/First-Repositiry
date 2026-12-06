@@ -14,7 +14,7 @@ const INSIGROW_MODULES = [
   {
     id: 'executive',
     name: 'Executive Telemetry',
-    headline: 'Real-time operational & financial visibility in one console',
+    headline: 'Real-Time Operational & Financial Visibility in One Console',
     description:
       'Consolidate ERP, finance, and store or plant metrics into a unified view without waiting for manual end-of-week spreadsheet reconciliations.',
     signals: [
@@ -27,7 +27,7 @@ const INSIGROW_MODULES = [
   {
     id: 'ops',
     name: 'Operational Signals',
-    headline: 'Spot bottlenecks across locations before they affect customers',
+    headline: 'Spot Bottlenecks Across Locations Before They Affect Customers',
     description:
       'Monitor inventory balance, delivery timelines, and service-level adherence across regions from a single governance layer.',
     signals: [
@@ -43,7 +43,7 @@ const SHIFTS_MODES = [
   {
     id: 'rosters',
     name: 'Multi-Zone Rosters',
-    headline: 'Coordinate domestic and offshore coverage without gaps',
+    headline: 'Coordinate Domestic and Offshore Coverage Without Gaps',
     description:
       'Visualize active shifts across APAC, EMEA, and Americas windows so team leads maintain seamless handovers and predictable service coverage.',
     tracks: [
@@ -55,7 +55,7 @@ const SHIFTS_MODES = [
   {
     id: 'handovers',
     name: 'Handover Cadence',
-    headline: 'Structured shift transitions with clear daily accountability',
+    headline: 'Structured Shift Transitions with Clear Daily Accountability',
     description:
       'Track attendance, overlap windows, and shift ownership in one operational view designed for distributed teams.',
     tracks: [
@@ -88,8 +88,8 @@ export default function ProductsPage() {
               <span>EI8 SOFTWARE PRODUCTS</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-              Focused software built for{' '}
-              <span className="text-[#72d6b8]">operational clarity.</span>
+              Focused Software Built for{' '}
+              <span className="text-[#72d6b8]">Operational Clarity.</span>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-[#b2cad2] lg:col-span-4">
@@ -109,10 +109,10 @@ export default function ProductsPage() {
                 <span>01 / INSIGROW · BUSINESS INTELLIGENCE</span>
               </div>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
-                See the signals in your business.
+                See the Signals in Your Business.
               </h2>
               <p className="mt-4 text-base leading-[1.75] text-[#516873]">
-                Insigrow brings financial, operational, and customer metrics into a single, intuitive web experience —
+                Insigrow brings financial, operational, and customer metrics into a single, intuitive web experience, 
                 helping teams explore live performance and make faster, evidence-based decisions.
               </p>
 
@@ -242,7 +242,7 @@ export default function ProductsPage() {
                 <span>02 / SHIFTS · WORKFORCE SCHEDULING</span>
               </div>
               <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-4xl">
-                Bring more clarity to shift work.
+                Bring More Clarity to Shift Work.
               </h2>
               <p className="mt-4 text-base leading-[1.75] text-[#b2cad2]">
                 Shifts helps distributed operations teams coordinate schedules, regional time-zone coverage, and
@@ -288,7 +288,7 @@ export default function ProductsPage() {
               <span>TAILORED PRODUCT WALKTHROUGH</span>
             </div>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#0b222d]">
-              See how Insigrow and Shifts fit your operating model.
+              See How Insigrow and Shifts Fit Your Operating Model.
             </h2>
             <p className="mt-2 text-sm text-[#516873]">
               Trial access, guided onboarding, and seamless integration alongside Ei8 managed teams.

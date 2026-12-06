@@ -7,37 +7,37 @@ import aboutArchitectureImg from '../assets/about-architecture.jpg';
 
 const offers = {
   'managed-operations': {
-    eyebrow: 'MANAGED OFFSHORE OPERATIONS',
-    serviceParam: 'Managed Offshore Operations',
-    title: 'Build the capacity',
-    highlight: 'your business needs.',
+    eyebrow: 'MANAGED GLOBAL OPERATIONS',
+    serviceParam: 'Managed Global Operations',
+    title: 'Build the Capacity',
+    highlight: 'Your Business Needs.',
     intro:
-      'EI8 helps you run essential business functions with a managed offshore team. Bring accounting, compliance, technology, customer support, HR and administration together under one operating partner.',
+      'EI8 helps you run essential business functions with a managed offshore team. Bring accounting, compliance, technology enablement, customer support, HR and administration together under one operating partner.',
     image: teamOperationsImg,
-    imageAlt: 'Managed offshore operations team collaborating',
+    imageAlt: 'Managed Global Operations team collaborating',
     points: [
       {
-        title: 'Accounting operations',
+        title: 'Accounting Operations',
         text: 'Bookkeeping, reconciliations, accounts payable and receivable, and regular reporting support.',
         image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80',
       },
       {
-        title: 'Compliance support',
-        text: 'Structured process administration, documentation and coordination aligned to your requirements.',
+        title: 'Compliance & Process Governance',
+        text: 'Structured compliance workflows, records, controls and coordination aligned to your requirements.',
         image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
       },
       {
-        title: 'Technology support',
-        text: 'Help desk, user support and routine technology operations that keep teams moving.',
+        title: 'Technology & Systems Enablement',
+        text: 'Help desk, user support, systems administration and routine technology operations that keep teams moving.',
         image: techEnvironmentImg,
       },
       {
-        title: 'Customer support',
+        title: 'Customer Support',
         text: 'Flexible customer care coverage across the channels and hours your customers need.',
         image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
       },
       {
-        title: 'HR & administration',
+        title: 'HR & Administration',
         text: 'Hiring coordination, onboarding administration and day-to-day people support.',
         image: aboutArchitectureImg,
       },
@@ -48,35 +48,35 @@ const offers = {
   recruitment: {
     eyebrow: 'DOMESTIC & OFFSHORE RECRUITMENT',
     serviceParam: 'Domestic & Offshore Recruitment',
-    title: 'From hiring to compliance,',
-    highlight: 'under one roof.',
+    title: 'From Hiring to Compliance,',
+    highlight: 'Under One Roof.',
     intro:
       'Find the right people and get them ready to contribute. EI8 supports domestic and offshore recruitment with a connected process for sourcing, selection, onboarding and workforce administration.',
     image: aboutArchitectureImg,
     imageAlt: 'Contemporary recruitment and consulting environment',
     points: [
       {
-        title: 'Define the role',
+        title: 'Define the Role',
         text: 'Align on outcomes, skills, location and the working model before sourcing begins.',
         image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80',
       },
       {
-        title: 'Source & select',
+        title: 'Source & Select',
         text: 'Build a relevant candidate pipeline and support screening and interview coordination.',
         image: teamOperationsImg,
       },
       {
-        title: 'Onboard with care',
+        title: 'Onboard with Care',
         text: 'Coordinate documentation, joining steps and role-specific orientation.',
         image: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?w=900&q=80',
       },
       {
-        title: 'Support compliance',
+        title: 'Support Compliance',
         text: 'Manage agreed employment and process documentation with clear ownership.',
         image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=80',
       },
       {
-        title: 'Develop capability',
+        title: 'Develop Capability',
         text: 'Connect recruitment to training, performance feedback and ongoing workforce needs.',
         image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
       },
@@ -87,35 +87,35 @@ const offers = {
   training: {
     eyebrow: 'TRAINING & DEVELOPMENT',
     serviceParam: 'Training & Development',
-    title: 'Skills that show up',
-    highlight: 'in the work.',
+    title: 'Skills That Show Up',
+    highlight: 'in the Work.',
     intro:
       'Give domestic and offshore teams the practical skills to perform with confidence. EI8 creates learning that connects role expectations, business processes and the tools people use every day.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=80',
     imageAlt: 'Workforce upskilling workshop',
     points: [
       {
-        title: 'Role-based learning',
+        title: 'Role-Based Learning',
         text: 'Training tailored to the work, systems and standards each team needs to follow.',
         image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80',
       },
       {
-        title: 'Workforce upskilling',
+        title: 'Workforce Upskilling',
         text: 'Build capability across customer service, operations, technology and business functions.',
         image: teamOperationsImg,
       },
       {
-        title: 'AI & digital enablement',
+        title: 'AI & Digital Enablement',
         text: 'Help teams apply new tools responsibly in real workflows.',
         image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
       },
       {
-        title: 'Onboarding programmes',
+        title: 'Onboarding Programmes',
         text: 'Give new starters a consistent, useful path into the role and the wider team.',
         image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
       },
       {
-        title: 'Measure and refine',
+        title: 'Measure and Refine',
         text: 'Use learner feedback and operating signals to improve learning over time.',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
       },
@@ -127,7 +127,9 @@ const offers = {
 
 export default function OfferingPage() {
   const { slug } = useParams();
-  const data = offers[slug] || offers['managed-operations'];
+  const activeSlug = offers[slug] ? slug : 'managed-operations';
+  const data = offers[activeSlug];
+  const isManagedOps = activeSlug === 'managed-operations';
 
   return (
     <div className="bg-white text-[#0b222d]">
@@ -179,7 +181,7 @@ export default function OfferingPage() {
                 DELIVERY SCOPE
               </span>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0b222d] sm:text-4xl">
-                A connected way to get work done.
+                A Connected Way to Get Work Done.
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#516873]">
@@ -217,12 +219,14 @@ export default function OfferingPage() {
                     <CheckCircle2 size={18} className="mt-1 shrink-0 text-[#0e9f77]" />
                   </div>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#516873] flex-1">{item.text}</p>
-                  <Link
-                    to={`/contact?service=${encodeURIComponent(data.serviceParam)}`}
-                    className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]"
-                  >
-                    Scope {item.title} <ArrowRight size={13} />
-                  </Link>
+                  {!isManagedOps && (
+                    <Link
+                      to={`/contact?service=${encodeURIComponent(data.serviceParam)}`}
+                      className="mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]"
+                    >
+                      Scope {item.title} <ArrowRight size={13} />
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
@@ -238,7 +242,7 @@ export default function OfferingPage() {
               TAILORED DELIVERY MODEL
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#0b222d]">
-              A model built around your needs.
+              A Model Built Around Your Needs.
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#516873]">{data.close}</p>
           </div>

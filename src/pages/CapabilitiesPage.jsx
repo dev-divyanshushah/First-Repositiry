@@ -33,8 +33,8 @@ export default function CapabilitiesPage() {
               <span>DATA, ANALYTICS &amp; TECHNOLOGY</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-              Six engineering and intelligence practices built for{' '}
-              <span className="text-[#72d6b8]">measurable execution.</span>
+              Six Engineering and Intelligence Practices Built for{' '}
+              <span className="text-[#72d6b8]">Measurable Execution.</span>
             </h1>
           </div>
           <div className="lg:col-span-4">
@@ -74,7 +74,7 @@ export default function CapabilitiesPage() {
         </div>
       </div>
 
-      {/* Alternating Editorial Split Rows — Zero Repetitive Card Grid */}
+      {/* Alternating Editorial Split Rows, Zero Repetitive Card Grid */}
       <section className="bg-white py-12 lg:py-20">
         <div className="ei8-shell divide-y divide-[#e2eae8]">
           {services.map((s, idx) => {

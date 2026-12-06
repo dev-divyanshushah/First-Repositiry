@@ -22,8 +22,8 @@ export default function UseCasesPage() {
               <span>EI8 · USE CASE LIBRARY</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-              Practical business scenarios across{' '}
-              <span className="text-[#72d6b8]">{useCases.length} industries.</span>
+              Practical Business Scenarios Across{' '}
+              <span className="text-[#72d6b8]">{useCases.length} Industries.</span>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-[#b2cad2] lg:col-span-4">

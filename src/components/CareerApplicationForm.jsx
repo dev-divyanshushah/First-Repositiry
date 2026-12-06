@@ -5,7 +5,7 @@ import { Mail, Send, Loader2, CheckCircle2 } from 'lucide-react';
 
 // This form always sends to careers@ei8.in.
 // The "to" address is configured on the EmailJS TEMPLATE itself
-// (Template > Settings > "To email": careers@ei8.in) — see README-CAREERS-EMAIL.md
+// (Template > Settings > "To email": careers@ei8.in), see README-CAREERS-EMAIL.md
 const CareerApplicationForm = () => {
   const formRef = useRef(null);
   const [searchParams] = useSearchParams();
@@ -39,7 +39,7 @@ const CareerApplicationForm = () => {
       <div className="max-w-3xl mx-auto px-6">
         <div className="text-center mb-10">
           <h2 className="text-4xl font-bold text-slate-900 mb-4">
-            {roleFromUrl ? `Apply: ${roleFromUrl}` : 'Get in touch about a role'}
+            {roleFromUrl ? `Apply: ${roleFromUrl}` : 'Get in Touch About a Role'}
           </h2>
           <p className="text-slate-600 text-lg">
             Fill this out and our team will get back to you. Your message goes straight to{' '}

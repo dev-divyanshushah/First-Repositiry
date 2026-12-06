@@ -19,7 +19,7 @@ const Footer = () => {
               <img src={logo} alt="Ei8" className="h-7 w-auto" />
             </Link>
             <p className="text-sm leading-relaxed text-[#a6c0c8] max-w-sm">
-              Managed offshore operations, data engineering, AI systems, recruitment, and workforce enablement — aligned
+              Managed Global Operations, Data Processes, AI systems, recruitment, and workforce enablement, aligned
               under one accountable enterprise partner.
             </p>
             <div className="flex gap-2.5 mt-7">
@@ -91,7 +91,7 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3 text-sm">
               <li><Link to="/capabilities" className="text-[#c5d7dd] hover:text-white transition">Data, Analytics &amp; Technology</Link></li>
-              <li><Link to="/services/managed-operations" className="text-[#c5d7dd] hover:text-white transition">Managed Offshore Operations</Link></li>
+              <li><Link to="/services/managed-operations" className="text-[#c5d7dd] hover:text-white transition">Managed Global Operations</Link></li>
               <li><Link to="/services/recruitment" className="text-[#c5d7dd] hover:text-white transition">Domestic &amp; Offshore Recruitment</Link></li>
               <li><Link to="/services/training" className="text-[#c5d7dd] hover:text-white transition">Training &amp; Development</Link></li>
               <li><Link to="/industries" className="text-[#c5d7dd] hover:text-white transition">Industries</Link></li>

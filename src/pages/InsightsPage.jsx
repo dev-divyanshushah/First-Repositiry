@@ -12,8 +12,8 @@ const Insights = () => (
           <span>EI8 · INSIGHTS</span>
         </div>
         <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] sm:text-6xl">
-          Reports, playbooks, and{' '}
-          <span className="text-[#72d6b8]">field perspectives.</span>
+          Reports, Playbooks, and{' '}
+          <span className="text-[#72d6b8]">Field Perspectives.</span>
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#b2cad2] sm:text-lg">
           Practical ideas on data quality, decision intelligence, AI adoption, and modern operations.

@@ -99,8 +99,8 @@ export default function HeroSection() {
           </h1>
 
           <p className="ei8-hero-stagger mt-7 max-w-2xl text-lg leading-[1.7] text-[#bdd2d9] sm:text-xl">
-            Ei8 connects managed offshore operations, data engineering, executive BI, AI automation, recruitment, and
-            purpose-built software under one accountable partner — turning operational complexity into measurable speed.
+            Ei8 connects managed global operations, data engineering, executive BI, AI automation, recruitment, and
+            purpose-built software under one accountable partner, turning operational complexity into measurable speed.
           </p>
 
           <div className="ei8-hero-stagger mt-10 flex flex-wrap items-center gap-4">

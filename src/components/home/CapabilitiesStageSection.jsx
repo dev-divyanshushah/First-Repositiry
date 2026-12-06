@@ -17,11 +17,11 @@ const CAPABILITY_CHAPTERS = [
   {
     id: 'managed-ops',
     index: '01',
-    tab: 'Managed Offshore Operations',
+    tab: 'Managed Global Operations',
     eyebrow: 'OPERATIONAL SCALE',
-    headline: 'A dependable offshore extension under clear ownership',
+    headline: 'A Dependable Offshore Extension Under Clear Ownership',
     description:
-      'Build right-sized capacity across accounting, compliance, technology support, customer care, HR, and administration — managed day-to-day by Ei8 without carrying full in-house overhead.',
+      'Build right-sized capacity across accounting, compliance, systems enablement, customer care, HR, and administration, managed day-to-day by Ei8 without carrying full in-house overhead.',
     image: teamOperationsImg,
     imageAlt: 'International operations team collaborating around a minimalist conference table',
     captionTitle: 'Managed Delivery Functions',
@@ -54,7 +54,7 @@ const CAPABILITY_CHAPTERS = [
     ],
     ctaLabel: 'Explore offshore operations',
     ctaTo: '/services/managed-operations',
-    contactParam: 'Managed Offshore Operations',
+    contactParam: 'Managed Global Operations',
     icon: Workflow,
   },
   {
@@ -62,7 +62,7 @@ const CAPABILITY_CHAPTERS = [
     index: '02',
     tab: 'Data, Analytics & AI',
     eyebrow: 'INTELLIGENT SYSTEMS',
-    headline: 'Turn fragmented business data into live executive decisions',
+    headline: 'Turn Fragmented Business Data into Live Executive Decisions',
     description:
       'Connect siloed ERP, CRM, and operational databases into governed data platforms, real-time Power BI and Tableau dashboards, predictive forecasting models, and practical workflow automation.',
     image: techEnvironmentImg,
@@ -105,7 +105,7 @@ const CAPABILITY_CHAPTERS = [
     index: '03',
     tab: 'Recruitment, End to End',
     eyebrow: 'TALENT ENGINE',
-    headline: 'Domestic and offshore hiring, from sourcing to compliance',
+    headline: 'Domestic and Offshore Hiring, from Sourcing to Compliance',
     description:
       'Find, evaluate, and onboard specialist talent locally or offshore through one connected process covering role scoping, structured screening, joining coordination, and workforce compliance.',
     image: aboutArchitectureImg,
@@ -148,7 +148,7 @@ const CAPABILITY_CHAPTERS = [
     index: '04',
     tab: 'Training & Development',
     eyebrow: 'CAPABILITY BUILDING',
-    headline: 'Role-specific upskilling that shows up in daily work',
+    headline: 'Role-Specific Upskilling That Shows Up in Daily Work',
     description:
       'Equip domestic and offshore teams with the practical operational, technical, and Generative AI skills needed to execute consistently across your real tools and workflows.',
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=80',
@@ -204,8 +204,8 @@ export default function CapabilitiesStageSection() {
               <span>02 / CAPABILITIES &amp; SERVICES</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
-              Four integrated pillars.{' '}
-              <span className="text-[#22586d]">One operating rhythm.</span>
+              Four Integrated Pillars.{' '}
+              <span className="text-[#22586d]">One Operating Rhythm.</span>
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-[#516873]">
@@ -323,9 +323,11 @@ export default function CapabilitiesStageSection() {
                     <Check size={16} className="mt-1 shrink-0 text-[#0e9f77]" />
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-[#516873] flex-1">{card.detail}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]">
-                    Explore <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                  </span>
+                  {current.id !== 'training' && (
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]">
+                      Explore <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  )}
                 </div>
               </Link>
             ))}

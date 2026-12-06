@@ -32,8 +32,8 @@ export default function IndustriesPage() {
               <span>EI8 · INDUSTRY SOLUTIONS</span>
             </div>
             <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-              Domain intelligence across{' '}
-              <span className="text-[#72d6b8]">{industries.length} core sectors.</span>
+              Domain Intelligence Across{' '}
+              <span className="text-[#72d6b8]">{industries.length} Core Sectors.</span>
             </h1>
           </div>
           <p className="text-base leading-relaxed text-[#b2cad2] lg:col-span-4">
@@ -158,7 +158,7 @@ export default function IndustriesPage() {
               CUSTOM SECTOR ALIGNMENT
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold text-white">
-              Your industry context, our operating methodology.
+              Your Industry Context, Our Operating Methodology.
             </h2>
           </div>
           <Link to="/contact" className="ei8-btn ei8-btn-mint shrink-0 text-sm">

@@ -52,7 +52,7 @@ export default function Home() {
               <span>BEGIN WITH EI8</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-              Tell us what your operation is ready to solve next.
+              Tell Us What Your Operation Is Ready to Solve Next.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#b2cad2] sm:text-lg">
               Whether scoping a dedicated offshore function, unifying fragmented enterprise data, or piloting Insigrow

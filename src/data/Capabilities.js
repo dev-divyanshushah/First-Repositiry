@@ -3,7 +3,7 @@ export const services = [
     slug: 'data-engineering',
     title: 'Data Engineering',
     icon: 'Database',
-    // Illuminated server rack — clearly represents data infrastructure & engineered systems
+    // Illuminated server rack, clearly represents data infrastructure & engineered systems
     image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&w=1200',
     short: 'Build a Reliable Foundation for Data-Driven Growth',
     cardDescription:
@@ -37,7 +37,7 @@ export const services = [
     problem:
       'Data scattered across spreadsheets and disconnected applications forces leaders to spend valuable time searching for answers instead of making decisions.',
     approach:
-      'Bring disconnected data sources together into interactive dashboards and real-time reporting including executive dashboards, KPI monitoring, Power BI & Tableau, and self-service reporting — for a single, reliable view of performance.',
+      'Bring disconnected data sources together into interactive dashboards and real-time reporting, including executive dashboards, KPI monitoring, Power BI & Tableau, and self-service reporting, creating a single, reliable view of performance.',
     outcome:
       'Real-time visibility, faster decisions, and performance transparency across every level of the business.',
     hero: 'Transforming Information into Executive Insight',
@@ -57,15 +57,15 @@ export const services = [
     slug: 'advanced-analytics',
     title: 'Advanced Analytics',
     icon: 'TrendingUp',
-    // Business analytics dashboard — charts, KPIs, reports
+    // Business analytics dashboard, charts, KPIs, reports
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80',
     short: 'Transform Data into Strategic Foresight',
     cardDescription:
       'Go beyond historical reporting with advanced analytical models that help organizations predict trends, optimize decisions, reduce uncertainty, and uncover new opportunities for sustainable business growth.',
     problem:
-      'Relying solely on historical reports explains what already happened, not what is likely to happen next — limiting forecasting, investment planning, and risk management.',
+      'Relying solely on historical reports explains what already happened, not what is likely to happen next. This limits forecasting, investment planning, and risk management.',
     approach:
-      'Combine statistical modelling, machine learning, financial engineering, and optimization techniques — spanning predictive analytics, financial engineering, risk analytics, and logistics optimization — to anticipate trends and uncover opportunities.',
+      'Combine statistical modelling, machine learning, financial engineering, and optimization techniques to anticipate trends and uncover opportunities across predictive analytics, risk management, and logistics.',
     outcome: 'Better forecasting, smarter decisions, and higher profitability.',
     hero: 'Turning Data into Strategic Decisions',
     description:

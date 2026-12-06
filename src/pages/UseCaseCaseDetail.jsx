@@ -120,7 +120,7 @@ const UseCaseCaseDetail = () => {
           {/* CTA */}
           <div className="py-12 border-b border-[#e2eae8] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div>
-              <h3 className="font-display text-2xl font-bold text-[#0b222d]">Solving a similar bottleneck?</h3>
+              <h3 className="font-display text-2xl font-bold text-[#0b222d]">Solving a Similar Bottleneck?</h3>
               <p className="mt-1 text-sm text-[#516873]">Discuss your environment with our engineering and ops team.</p>
             </div>
             <Link

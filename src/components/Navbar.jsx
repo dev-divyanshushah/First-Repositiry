@@ -15,13 +15,13 @@ import logo from '../assets/logo.png';
 const serviceLinks = [
   {
     to: '/capabilities',
-    label: 'Data, analytics & technology',
+    label: 'Data, Analytics & Technology',
     note: 'Data engineering, BI, AI & automation',
     icon: BarChart3,
   },
   {
     to: '/services/managed-operations',
-    label: 'Managed offshore operations',
+    label: 'Managed Global Operations',
     note: 'Accounting, compliance, tech & care',
     icon: Workflow,
   },
@@ -33,7 +33,7 @@ const serviceLinks = [
   },
   {
     to: '/services/training',
-    label: 'Training & development',
+    label: 'Training & Development',
     note: 'Workforce upskilling & AI enablement',
     icon: GraduationCap,
   },
@@ -42,7 +42,8 @@ const serviceLinks = [
 const navLinks = [
   { to: '/products', label: 'Products' },
   { to: '/industries', label: 'Industries' },
-  { to: '/use-cases', label: 'Use cases' },
+  { to: '/use-cases', label: 'Use Cases' },
+  { to: '/careers', label: 'Careers' },
   { to: '/about', label: 'About' },
 ];
 
@@ -84,9 +85,9 @@ export default function Navbar() {
                 <div className="ei8-dropdown-intro">
                   <span>WHAT WE DO</span>
                   <strong>
-                    People, process
+                    People, Process
                     <br />
-                    and technology.
+                    and Technology.
                   </strong>
                   <p>Integrated capabilities built to run and scale modern operations.</p>
                   <Link
@@ -123,7 +124,7 @@ export default function Navbar() {
           </div>
 
           <Link to="/contact" className="ei8-nav-cta">
-            Let’s talk
+            Let’s Talk
             <ArrowRight size={14} />
           </Link>
 
@@ -165,9 +166,6 @@ export default function Navbar() {
               ))}
               <NavLink to="/insights" onClick={() => setOpen(false)} className={activeLink}>
                 Insights
-              </NavLink>
-              <NavLink to="/careers" onClick={() => setOpen(false)} className={activeLink}>
-                Careers
               </NavLink>
               <Link to="/contact" onClick={() => setOpen(false)} className="ei8-mobile-cta">
                 Start a conversation

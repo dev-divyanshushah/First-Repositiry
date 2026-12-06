@@ -86,7 +86,7 @@ test('Contact page validates required fields, email format, and handles failure 
 
   // Clicking an enquiry channel pre-selects the service dropdown
   fireEvent.click(screen.getByRole('button', { name: /Service-related enquiries/i }));
-  expect(screen.getByLabelText(/Service Interested In/i)).toHaveValue('Managed Offshore Operations');
+  expect(screen.getByLabelText(/Service Interested In/i)).toHaveValue('Managed Global Operations');
 
   // Submit without required fields -> displays inline validation errors
   fireEvent.click(screen.getByRole('button', { name: /Submit enquiry/i }));
@@ -118,7 +118,7 @@ test('Contact page validates required fields, email format, and handles failure 
 
   fireEvent.click(screen.getByRole('button', { name: /Submit enquiry/i }));
   expect(await screen.findByText(/Unable to submit enquiry/i)).toBeInTheDocument();
-  expect(screen.queryByText(/Thank you — your enquiry has been sent\./i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Thank you\. Your enquiry has been sent\./i)).not.toBeInTheDocument();
   expect(submitSpy).toHaveBeenCalledTimes(1);
 
   // Simulate successful submission -> shows confirmation and resets form
@@ -126,7 +126,7 @@ test('Contact page validates required fields, email format, and handles failure 
   fireEvent.click(screen.getByRole('button', { name: /Submit enquiry/i }));
 
   await waitFor(() => {
-    expect(screen.getByText(/Thank you — your enquiry has been sent\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Thank you\. Your enquiry has been sent\./i)).toBeInTheDocument();
   });
   expect(screen.getByLabelText(/Full Name/i)).toHaveValue('');
 });

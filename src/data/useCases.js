@@ -6,7 +6,7 @@ export const useCases = [
     tagline: 'Data-Driven Manufacturing Starts with Better Decisions',
     image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80',
     description:
-      "Modern manufacturing is no longer driven solely by machines it's driven by data. From procurement and production planning to quality assurance and supply chain management, every stage of manufacturing generates valuable information. Organizations that effectively harness this data gain the ability to optimize operations, reduce costs, improve quality, and respond more quickly to changing market demands. Ei8 helps manufacturers transform operational data into intelligent business decisions through analytics, automation, business intelligence, and AI-powered solutions.",
+      "Modern manufacturing is no longer driven solely by machines. It's driven by data. From procurement and production planning to quality assurance and supply chain management, every stage of manufacturing generates valuable information. Organizations that effectively harness this data gain the ability to optimize operations, reduce costs, improve quality, and respond more quickly to changing market demands. Ei8 helps manufacturers transform operational data into intelligent business decisions through analytics, automation, business intelligence, and AI-powered solutions.",
     challengesTitle: 'Business Challenges Manufacturers Face',
     challenges:
       'Production schedules often rely on assumptions rather than predictive insights, leading to excess inventory, delayed deliveries, and inefficient capacity utilization. At the same time, fragmented operational data limits visibility across procurement, production, warehousing, and distribution, making timely decision-making increasingly difficult. Manufacturers also face growing pressure to improve quality, reduce operational costs, optimize supply chains, and respond quickly to changing customer demand all while maintaining profitability.',
@@ -19,7 +19,7 @@ export const useCases = [
       { title: 'Process Automation', description: 'Automate reporting, approvals, inventory workflows, and repetitive operational processes.' },
     ],
     casesIntro:
-      'Here are five engagements that show how we work with manufacturers on the ground — from the shop floor to the boardroom.',
+      'Here are five engagements that show how we work with manufacturers on the ground, from the shop floor to the boardroom.',
     cases: [
       {
         slug: 'demand-production-planning',
@@ -36,8 +36,8 @@ export const useCases = [
           'Set up automated weekly variance alerts so planners catch drift early instead of at month-end',
         ],
         outcome:
-          "Within two planning cycles, the client cut finished-goods overstock by roughly 18% and reduced stockout-driven rush orders by about a third. Just as importantly, the planning team got their two weeks back — the monthly cycle that used to open with reconciliation now opens with a decision.",
-        results: ['~18% reduction in overstock', '~30% fewer rush orders', 'Planning cycle time cut from days to hours'],
+          "Within two planning cycles, the client cut finished-goods overstock by roughly 21% and reduced stockout-driven rush orders by about a third. Just as importantly, the planning team got their two weeks back. A monthly cycle that used to open with reconciliation now opens with a decision.",
+        results: ['~21% reduction in overstock', '~33% fewer rush orders', 'Planning cycle time cut from days to hours'],
         tools: ['Power BI', 'Python', 'SQL Server', 'Azure Data Factory'],
       },
       {
@@ -47,7 +47,7 @@ export const useCases = [
         summary:
           'We connected machine sensor data to a maintenance model so a precision-parts manufacturer could see failures coming.',
         challenge:
-          'A precision-components manufacturer we worked with was losing production hours to unplanned equipment stoppages, and their maintenance schedule was purely calendar-based — machines got serviced on a fixed interval whether they needed it or not, and sometimes failed well before that interval was up.',
+          'A precision-components manufacturer we worked with was losing production hours to unplanned equipment stoppages. Their maintenance schedule was purely calendar-based, so machines were serviced on fixed intervals whether they needed it or not, and sometimes failed before their next service.',
         whatWeDid: [
           'Pulled vibration, temperature, and runtime data from existing PLC and IoT sensors on critical machines',
           'Built failure-pattern models for the equipment types responsible for the most downtime',
@@ -55,7 +55,7 @@ export const useCases = [
           'Trained the maintenance team on reading the alerts and feeding outcomes back into the model',
         ],
         outcome:
-          'Unplanned downtime on the machines we modeled dropped noticeably in the first two quarters, and the maintenance team shifted from a fixed servicing calendar to a risk-ranked one — fewer unnecessary services, and fewer surprises on the line.',
+          'Unplanned downtime on the machines we modeled dropped noticeably in the first two quarters. The maintenance team shifted from a fixed servicing calendar to a risk-ranked one, reducing unnecessary services and surprises on the line.',
         results: ['Meaningful drop in unplanned downtime', 'Maintenance visits ranked by actual risk, not the calendar', 'Faster root-cause diagnosis on repeat failures'],
         tools: ['Python', 'IoT sensor integration', 'Power BI', 'Azure ML'],
       },
@@ -66,7 +66,7 @@ export const useCases = [
         summary:
           'We helped a manufacturer trace recurring quality issues back to specific process steps instead of guessing at causes.',
         challenge:
-          "Quality inspection data existed — batch records, inspector logs, rework tickets — but it lived in disconnected sheets and was reviewed only after a customer complaint came in. Nobody could say with confidence which shift, machine, or process step was driving the defect rate; the team just knew it was up.",
+          'Quality inspection data existed in batch records, inspector logs, and rework tickets, but it lived in disconnected sheets and was reviewed only after a customer complaint came in. Nobody could say with confidence which shift, machine, or process step was driving the defect rate; the team just knew it was up.',
         whatWeDid: [
           'Brought inspection logs, batch data, and rework records into a single structured dataset',
           'Built defect-pattern analysis to correlate rejection rates against shift, machine, operator, and raw-material batch',
@@ -74,7 +74,7 @@ export const useCases = [
           'Worked with the quality team to define the thresholds that actually mattered to them, not generic defaults',
         ],
         outcome:
-          'The client traced a persistent defect cluster to a single machine and a specific raw-material supplier within the first month of using the dashboard — something that had gone unresolved for over a year. Overall rejection rates came down, and the quality team now reviews trends weekly instead of investigating after the fact.',
+          'The client traced a persistent defect cluster to a single machine and a specific raw-material supplier within the first month of using the dashboard, something that had gone unresolved for over a year. Overall rejection rates came down, and the quality team now reviews trends weekly instead of investigating after the fact.',
         results: ['Root cause identified for a year-long defect issue', 'Lower overall rejection rate', 'Weekly proactive review replacing after-the-fact investigation'],
         tools: ['Power BI', 'SQL', 'Python', 'Statistical process control models'],
       },
@@ -104,7 +104,7 @@ export const useCases = [
         summary:
           "We built a cost-tracking model that let a manufacturer see margin erosion by product line as it happened, not a quarter later.",
         challenge:
-          "Raw material costs were volatile, but the finance team only saw the impact on margins at quarter-close — by which point pricing decisions had already been made on outdated cost assumptions. Nobody had a live view of which product lines were actually still profitable.",
+          "Raw material costs were volatile, but the finance team only saw the impact on margins at quarter-close, by which point pricing decisions had already been made on outdated cost assumptions. Nobody had a live view of which product lines were actually still profitable.",
         whatWeDid: [
           'Linked procurement cost data, production volumes, and pricing into a single cost-to-serve model',
           'Built product-line and SKU-level margin dashboards refreshed weekly instead of quarterly',
@@ -125,7 +125,7 @@ export const useCases = [
     tagline: 'Driving Smarter Financial Decisions Through Data & Intelligence',
     image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&w=1600',
     description:
-      'The financial services industry is built on trust, precision, and timely decision-making. From managing risk and regulatory compliance to improving customer experience and profitability, financial institutions generate enormous volumes of data every day. The challenge lies not in collecting data—but in transforming it into actionable intelligence. Ei8 helps banks, NBFCs, insurance providers, fintech companies, and investment firms leverage advanced analytics, business intelligence, automation, and AI to strengthen decision-making, improve operational efficiency, and deliver exceptional customer experiences.',
+      'The financial services industry is built on trust, precision, and timely decision-making. From managing risk and regulatory compliance to improving customer experience and profitability, financial institutions generate enormous volumes of data every day. The challenge lies not in collecting data, but in transforming it into actionable intelligence. Ei8 helps banks, NBFCs, insurance providers, fintech companies, and investment firms leverage advanced analytics, business intelligence, automation, and AI to strengthen decision-making, improve operational efficiency, and deliver exceptional customer experiences.',
     challengesTitle: 'Industry Challenges',
     challenges:
       "Today's financial institutions operate in an increasingly complex environment where balancing profitability, compliance, and customer expectations has become more challenging than ever. Disconnected systems, evolving regulations, rising fraud risks, and rapidly changing market conditions demand faster, more informed decisions backed by reliable data. Whether it's improving credit assessment, optimizing lending operations, forecasting cash flows, or identifying customer opportunities, organizations need intelligent solutions that convert data into strategic business value.",
@@ -147,7 +147,7 @@ export const useCases = [
         summary:
           'We unified loan data scattered across CRM, LMS, and finance systems into one live portfolio view for an NBFC.',
         challenge:
-          'An NBFC we partnered with was processing thousands of loan applications a month, but the data behind them lived across a CRM, a loan management system, and a separate finance platform. Portfolio reviews meant someone manually pulling exports from all three and reconciling them in Excel — usually a week after the numbers were already stale.',
+          'An NBFC we partnered with was processing thousands of loan applications a month, but the data behind them lived across a CRM, a loan management system, and a separate finance platform. Portfolio reviews meant someone manually pulling exports from all three and reconciling them in Excel, usually a week after the numbers were already stale.',
         whatWeDid: [
           'Built data pipelines connecting the CRM, LMS, and finance systems into one consolidated model',
           'Designed portfolio dashboards covering disbursements, repayment trends, and delinquency buckets by branch and product',
@@ -204,7 +204,7 @@ export const useCases = [
         summary:
           "We segmented a financial institution's customer base and built a model to prioritize cross-sell outreach that actually converts.",
         challenge:
-          'The client had a wide product shelf — savings, loans, insurance, investment products — but cross-sell campaigns were sent to the entire customer base with the same generic message, and conversion rates showed it.',
+          'The client had a wide product shelf, savings, loans, insurance, investment products, but cross-sell campaigns were sent to the entire customer base with the same generic message, and conversion rates showed it.',
         whatWeDid: [
           'Segmented customers by product usage, life stage, transaction behaviour, and engagement history',
           'Built propensity models to predict which customers were most likely to respond to specific product offers',
@@ -307,7 +307,7 @@ export const useCases = [
         summary:
           "We unified a retailer's customer data across channels so marketing could finally target individuals instead of segments guessed from partial data.",
         challenge:
-          "The client had customer data in three different systems — POS, e-commerce, and a loyalty app — that didn't talk to each other. A shopper who bought in-store and browsed online looked like two different people to the marketing team.",
+          "The client had customer data in three different systems, POS, e-commerce, and a loyalty app, that didn't talk to each other. A shopper who bought in-store and browsed online looked like two different people to the marketing team.",
         whatWeDid: [
           'Built an identity-resolution layer to match customer records across POS, e-commerce, and loyalty systems',
           'Created a unified customer profile combining purchase history, browsing behaviour, and loyalty activity',
@@ -345,7 +345,7 @@ export const useCases = [
         summary:
           'We deployed a generative AI assistant that resolves routine customer queries and hands off complex ones to human agents.',
         challenge:
-          'Support volume was dominated by repetitive questions — order status, return policy, delivery timelines — that tied up agents who could otherwise be handling escalations and genuinely difficult cases.',
+          'Support volume was dominated by repetitive questions, order status, return policy, delivery timelines, that tied up agents who could otherwise be handling escalations and genuinely difficult cases.',
         whatWeDid: [
           'Reviewed historical support tickets to identify the highest-volume, most repetitive query types',
           "Built a generative AI assistant grounded in the client's order data and policy documentation, with guardrails against making up answers",
@@ -428,7 +428,7 @@ export const useCases = [
         summary:
           'We built a model that aligned nurse and staff scheduling with historical and forecasted patient volume.',
         challenge:
-          "Staffing schedules were built on fixed rosters that didn't flex with actual patient volume, leading to overstaffed quiet periods and understaffed peak periods — both expensive in different ways.",
+          "Staffing schedules were built on fixed rosters that didn't flex with actual patient volume, leading to overstaffed quiet periods and understaffed peak periods, both expensive in different ways.",
         whatWeDid: [
           'Analysed historical admission and patient volume patterns by department, day of week, and season',
           'Built a forecasting model to predict staffing needs several weeks ahead',
@@ -436,7 +436,7 @@ export const useCases = [
           "Worked with department heads to validate the model against their own operational knowledge",
         ],
         outcome:
-          'The client reduced reliance on last-minute agency staffing during peak periods, while trimming unnecessary overstaffing during predictable quiet stretches — improving both cost and care consistency.',
+          'The client reduced reliance on last-minute agency staffing during peak periods, while trimming unnecessary overstaffing during predictable quiet stretches, improving both cost and care consistency.',
         results: ['Less reliance on last-minute agency staffing', 'Reduced overstaffing during predictable low-volume periods', 'Schedules built from forecasted demand, not fixed rosters'],
         tools: ['Python', 'Power BI', 'Forecasting models'],
       },
@@ -447,7 +447,7 @@ export const useCases = [
         summary:
           'We brought data from five separate clinical and operational systems into one dashboard leadership could actually use.',
         challenge:
-          'Getting a full picture of how a facility was performing meant logging into five different systems — EHR, lab, pharmacy, scheduling, and billing — and mentally stitching them together. Leadership reviews were slow and often relied on whoever remembered to pull which report.',
+          'Getting a full picture of how a facility was performing meant logging into five different systems, EHR, lab, pharmacy, scheduling, and billing, and mentally stitching them together. Leadership reviews were slow and often relied on whoever remembered to pull which report.',
         whatWeDid: [
           'Built secure data integrations across EHR, lab, pharmacy, scheduling, and billing systems',
           'Designed a unified operational dashboard tailored to what leadership actually needed to see day to day',
@@ -455,7 +455,7 @@ export const useCases = [
           'Ran the dashboard in parallel with existing reports for a full cycle before fully switching over',
         ],
         outcome:
-          'Leadership meetings now open with one shared dashboard instead of five separate reports, and issues that used to surface a week later — like a lab turnaround slipping — get caught in the same week they happen.',
+          'Leadership meetings now open with one shared dashboard instead of five separate reports, and issues that used to surface a week later, like a lab turnaround slipping, get caught in the same week they happen.',
         results: ['Five reporting systems consolidated into one view', 'Operational issues caught within days, not weeks', 'Leadership reviews shortened and more focused'],
         tools: ['Power BI', 'SQL Server', 'Secure data integration'],
       },
@@ -466,7 +466,7 @@ export const useCases = [
         summary:
           'We automated recurring administrative and billing tasks that were consuming hours of staff time every week.',
         challenge:
-          'Administrative staff spent a significant part of every week on repetitive tasks — re-entering the same data across systems, manually generating routine reports, and chasing down missing billing information.',
+          'Administrative staff spent a significant part of every week on repetitive tasks, re-entering the same data across systems, manually generating routine reports, and chasing down missing billing information.',
         whatWeDid: [
           'Identified the highest-volume, most repetitive administrative and billing workflows',
           'Built automation for recurring data entry, report generation, and document routing tasks',
@@ -530,7 +530,7 @@ export const useCases = [
         summary:
           "We analyzed a distribution center's picking data to identify and fix the bottlenecks slowing throughput.",
         challenge:
-          "Order volume was growing but warehouse throughput wasn't keeping pace, and nobody had a clear, data-backed answer for why — was it layout, staffing, or the picking process itself?",
+          "Order volume was growing but warehouse throughput wasn't keeping pace. Nobody had a clear, data-backed answer: was it layout, staffing, or the picking process itself?",
         whatWeDid: [
           'Analysed picking, packing, and putaway data to map where time was actually being lost',
           'Identified layout inefficiencies sending pickers on unnecessarily long routes for high-frequency items',
@@ -549,7 +549,7 @@ export const useCases = [
         summary:
           'We built a fleet dashboard that surfaced cost-per-km and utilization issues that had been invisible across scattered logs.',
         challenge:
-          'Fuel logs, maintenance records, and trip data lived in separate systems — some of it still on paper — making it nearly impossible to know which vehicles were actually cost-efficient and which were quietly dragging down the fleet average.',
+          'Fuel logs, maintenance records, and trip data lived in separate systems, with some records still on paper. It was nearly impossible to know which vehicles were cost-efficient and which were quietly dragging down the fleet average.',
         whatWeDid: [
           'Digitized and consolidated fuel, maintenance, and trip data into a single fleet database',
           'Built a fleet performance dashboard tracking cost per km, utilization rate, and maintenance frequency by vehicle',
@@ -587,7 +587,7 @@ export const useCases = [
         summary:
           "We automated a distributor's purchase order, invoice, and vendor reconciliation process.",
         challenge:
-          "The procurement team manually matched purchase orders, delivery receipts, and vendor invoices — a process prone to errors and delayed payments, and one that consumed a meaningful chunk of the team's week every cycle.",
+          "The procurement team manually matched purchase orders, delivery receipts, and vendor invoices, a process prone to errors and delayed payments, and one that consumed a meaningful chunk of the team's week every cycle.",
         whatWeDid: [
           'Mapped the end-to-end procure-to-pay process to find where manual matching was creating delays',
           'Built automated three-way matching between purchase orders, receipts, and invoices',
@@ -632,7 +632,7 @@ export const useCases = [
         summary:
           'We built a churn model that let a telecom provider act on at-risk customers before they left, not after.',
         challenge:
-          'The client only knew a customer had churned once the cancellation request came in — by which point there was nothing left to do. Retention efforts were entirely reactive, offered to anyone who called to cancel rather than targeted at the customers most likely to leave.',
+          'The client only knew a customer had churned once the cancellation request came in, by which point there was nothing left to do. Retention efforts were entirely reactive, offered to anyone who called to cancel rather than targeted at the customers most likely to leave.',
         whatWeDid: [
           'Analysed usage patterns, complaint history, billing behaviour, and service issues tied to past churn cases',
           'Built a predictive churn model that scores active subscribers on likelihood to cancel in the coming weeks',
@@ -708,7 +708,7 @@ export const useCases = [
         summary:
           'We automated recurring back-office reporting and reconciliation tasks that were consuming significant operations team time.',
         challenge:
-          'The operations team spent a large part of every week generating recurring reports and reconciling data between billing, service, and operational systems by hand — necessary work, but repetitive and error-prone.',
+          'The operations team spent a large part of every week generating recurring reports and reconciling data between billing, service, and operational systems by hand. The work was necessary, but repetitive and error-prone.',
         whatWeDid: [
           'Identified the highest-volume recurring reporting and reconciliation tasks across the operations team',
           'Built automated workflows to replace manual data pulls and reconciliation steps',
@@ -791,7 +791,7 @@ export const useCases = [
         summary:
           'We automated the timesheet-to-invoice workflow that used to take the finance team days to assemble each month.',
         challenge:
-          'Turning consultant timesheets into client invoices was a heavily manual process — chasing late timesheet submissions, manually applying billing rates, and cross-checking against contract terms before an invoice could go out.',
+          'Turning consultant timesheets into client invoices was a heavily manual process: the team chased late submissions, applied billing rates, and cross-checked contract terms before an invoice could go out.',
         whatWeDid: [
           'Mapped the full timesheet-to-invoice workflow to find where delays and errors were concentrated',
           'Built automated reminders for outstanding timesheets and automated rate application based on contract terms',
@@ -814,7 +814,7 @@ export const useCases = [
         whatWeDid: [
           'Consolidated historical and current engagement data by client into a single relationship view',
           'Built a client portfolio dashboard covering engagement history, profitability trends, and service-line penetration',
-          'Flagged clients with untapped potential — engaged on one service line but not others where the firm had relevant expertise',
+          'Flagged clients with untapped potential, engaged on one service line but not others where the firm had relevant expertise',
           'Delivered the dashboard directly to partners ahead of client relationship reviews',
         ],
         outcome:

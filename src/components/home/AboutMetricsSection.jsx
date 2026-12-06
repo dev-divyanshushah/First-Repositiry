@@ -7,8 +7,8 @@ import aboutArchitectureImg from '../../assets/about-architecture.jpg';
 import { prefersReducedMotion } from '../../lib/motion';
 
 const marqueeItems = [
-  'EI8 — PEOPLE × PROCESS × TECHNOLOGY',
-  'MANAGED OFFSHORE OPERATIONS',
+  'EI8 · PEOPLE × PROCESS × TECHNOLOGY',
+  'MANAGED GLOBAL OPERATIONS',
   'DATA ENGINEERING & EXECUTIVE BI',
   'PREDICTIVE ANALYTICS & AI',
   'PROCESS AUTOMATION & RPA',
@@ -21,7 +21,7 @@ const differentiatingPillars = [
   {
     num: '01',
     title: 'Single-Thread Accountability',
-    detail: 'Operations, talent acquisition, data engineering, and automation governed by one cohesive team.',
+    detail: 'Operations, talent acquisition, data, and automation governed by one cohesive team.',
   },
   {
     num: '02',
@@ -112,7 +112,7 @@ export default function AboutMetricsSection() {
         </div>
       </div>
 
-      {/* Trust & Scale Architectural Strip (Open Swiss Grid with Hairlines — Zero Cards) */}
+      {/* Trust & Scale Architectural Strip (Open Swiss Grid with Hairlines, Zero Cards) */}
       <section className="border-b border-[#e2eae8] bg-white">
         <div className="ei8-shell">
           <div className="grid divide-y divide-[#e2eae8] sm:grid-cols-2 sm:divide-y-0 sm:gap-x-8 lg:grid-cols-4 lg:gap-0 lg:divide-x">
@@ -120,7 +120,7 @@ export default function AboutMetricsSection() {
               target={4}
               padZero
               label="Integrated Service Pillars"
-              detail="Managed offshore operations, data & AI, end-to-end recruitment, and workforce training."
+              detail="Managed Global Operations, data & AI, end-to-end recruitment, and workforce training."
             />
             <HairlineStat
               target={capabilityPractices.length}
@@ -129,14 +129,14 @@ export default function AboutMetricsSection() {
               detail="Data engineering, BI dashboards, predictive analytics, RPA, custom software, and GenAI."
             />
             <HairlineStat
-              target={industries.length}
-              padZero
+              target={8}
+              suffix="+"
               label="Industry Verticals"
               detail="Domain-aligned execution across manufacturing, finance, healthcare, retail, logistics & public sector."
             />
             <HairlineStat
               target={24}
-              suffix="h"
+              suffix=" X 7"
               label="Consultation Response"
               detail="Direct access to our advisory and delivery leadership for scoping and operating models."
             />
@@ -154,18 +154,18 @@ export default function AboutMetricsSection() {
             </div>
 
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl lg:text-[3.35rem]">
-              Make complexity useful.{' '}
-              <span className="text-[#22586d]">Where talent, operations, and intelligence converge.</span>
+              Make Complexity Useful.{' '}
+              <span className="text-[#22586d]">Where Talent, Operations, and Intelligence Converge.</span>
             </h2>
 
             <div className="mt-7 space-y-5 text-base leading-[1.78] text-[#516873] sm:text-lg">
               <p>
-                Ambitious businesses rarely stall from a lack of tools or ambition — they stall in the friction between
+                Ambitious businesses rarely stall from a lack of tools or ambition. They stall in the friction between
                 disconnected vendors, manual spreadsheet handoffs, and stretched internal teams.
               </p>
               <p>
-                Ei8 closes that execution gap. We unite managed offshore operations, specialist recruitment, workforce
-                training, data engineering, and practical AI under one accountable operating model — giving leadership
+                Ei8 closes that execution gap. We unite managed global operations, specialist recruitment, workforce
+                training, data engineering, and practical AI under one accountable operating model, giving leadership
                 both the capacity to execute and the intelligence to steer with confidence.
               </p>
             </div>
@@ -184,8 +184,8 @@ export default function AboutMetricsSection() {
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to="/about" className="ei8-btn ei8-btn-dark">
-                Inside Ei8
+              <Link to="/philosophy" className="ei8-btn ei8-btn-dark">
+                Our Philosophy
                 <ArrowRight size={16} />
               </Link>
               <Link to="/use-cases" className="ei8-btn ei8-btn-outline-dark">
@@ -202,21 +202,13 @@ export default function AboutMetricsSection() {
                 className="aspect-[16/11] w-full object-cover"
                 data-parallax="-22"
               />
-              <div className="border-t border-[#e2eae8] bg-white px-6 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
-                <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#097c5c]">
-                    INDIA · GLOBAL DELIVERY
-                  </span>
-                  <p className="mt-1 text-sm font-semibold text-[#0b222d]">
-                    Cross-border execution engineered for operational continuity and visibility.
-                  </p>
-                </div>
-                <Link
-                  to="/about"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#22586d] hover:text-[#0e9f77] sm:mt-0 shrink-0"
-                >
-                  Our philosophy <ArrowRight size={14} />
-                </Link>
+              <div className="border-t border-[#e2eae8] bg-white px-6 py-5">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#097c5c]">
+                  INDIA · GLOBAL DELIVERY
+                </span>
+                <p className="mt-1 text-sm font-semibold text-[#0b222d]">
+                  Cross-border execution engineered for operational continuity and visibility.
+                </p>
               </div>
             </div>
           </div>

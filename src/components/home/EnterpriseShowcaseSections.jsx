@@ -87,8 +87,8 @@ export function TechnologyIntelligenceSection() {
               <span>03 / TECHNOLOGY &amp; INTELLIGENCE</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
-              From raw enterprise data to{' '}
-              <span className="text-[#72d6b8]">autonomous execution.</span>
+              From Raw Enterprise Data to{' '}
+              <span className="text-[#72d6b8]">Autonomous Execution.</span>
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[#a9c4cd] lg:col-span-5">
@@ -200,7 +200,7 @@ export function TechnologyIntelligenceSection() {
 }
 
 /* =====================================================================
-   2. PRODUCTS SHOWCASE — INSIGROW & SHIFTS (Pure White Full-Width Splits)
+   2. PRODUCTS SHOWCASE, INSIGROW & SHIFTS (Pure White Full-Width Splits)
    ===================================================================== */
 const INSIGROW_VIEWS = {
   margin: {
@@ -256,7 +256,13 @@ const SHIFT_ZONES = {
   },
 };
 
+const PRODUCT_TABS = [
+  { id: 'insigrow', index: '01', label: 'Insigrow', sub: 'Business Intelligence', icon: BarChart3 },
+  { id: 'shifts', index: '02', label: 'Shifts', sub: 'Workforce Scheduling', icon: Clock3 },
+];
+
 export function ProductsShowcaseSection() {
+  const [activeProduct, setActiveProduct] = useState('insigrow');
   const [insigrowTab, setInsigrowTab] = useState('margin');
   const [shiftZone, setShiftZone] = useState('all');
 
@@ -274,8 +280,8 @@ export function ProductsShowcaseSection() {
               <span>04 / EI8 SOFTWARE</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
-              Purpose-built software for{' '}
-              <span className="text-[#22586d]">clearer operations.</span>
+              Purpose-Built Software for{' '}
+              <span className="text-[#22586d]">Clearer Operations.</span>
             </h2>
           </div>
           <Link
@@ -286,177 +292,236 @@ export function ProductsShowcaseSection() {
           </Link>
         </div>
 
-        {/* Showcase 1: INSIGROW */}
-        <div className="grid items-center gap-12 border-b border-[#e2eae8] py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
-          <div className="lg:col-span-5" data-reveal="left">
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#097c5c]">
-              <BarChart3 size={16} />
-              <span>INSIGROW · BUSINESS INTELLIGENCE</span>
-            </div>
-            <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
-              See the signals in your business.
-            </h3>
-            <p className="mt-4 text-base leading-[1.75] text-[#516873]">
-              Insigrow brings operational, inventory, and financial data into a single executive surface — eliminating
-              delayed spreadsheet reporting so leadership spots variances and margin trends as they happen.
-            </p>
-            <ul className="mt-6 space-y-2.5">
-              {activeInsigrow.points.map((pt) => (
-                <li key={pt} className="flex items-center gap-2.5 text-sm font-semibold text-[#0b222d]">
-                  <CheckCircle2 size={16} className="text-[#0e9f77] shrink-0" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contact?service=Insigrow%20%2F%20Shifts%20Products"
-                className="ei8-btn ei8-btn-dark !py-3 !px-6 text-sm"
+        {/* Product Tabs: Insigrow & Shifts */}
+        <div
+          className="grid grid-cols-1 border-b border-[#e2eae8] sm:grid-cols-2"
+          role="tablist"
+          aria-label="EI8 Software Products"
+        >
+          {PRODUCT_TABS.map((prod) => {
+            const Icon = prod.icon;
+            const isActive = activeProduct === prod.id;
+            return (
+              <button
+                key={prod.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveProduct(prod.id)}
+                className={`group relative flex items-center justify-between gap-4 border-b border-[#e2eae8] px-5 py-5 text-left transition-colors sm:border-b-0 sm:border-r last:border-r-0 lg:px-7 ${
+                  isActive ? 'bg-[#0b222d] text-white' : 'bg-white text-[#0b222d] hover:bg-[#f5f9f8]'
+                }`}
               >
-                Request a trial <ArrowRight size={15} />
-              </Link>
-              <Link to="/products" className="ei8-btn ei8-btn-outline-dark !py-3 !px-6 text-sm">
-                Explore Insigrow <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          </div>
-
-          {/* Interactive Insigrow Telemetry Console */}
-          <div className="lg:col-span-7" data-reveal="right">
-            <div className="overflow-hidden rounded-2xl border border-[#dce6e4] bg-[#f8fbfa] p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,34,45,0.06)]">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2eae8] pb-5">
-                <div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#22586d]">
-                    INSIGROW TELEMETRY WORKSPACE
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className={`font-mono text-xs font-bold tracking-wider ${
+                      isActive ? 'text-[#72d6b8]' : 'text-[#22586d]'
+                    }`}
+                  >
+                    {prod.index}
                   </span>
-                  <h4 className="mt-1 font-display text-lg font-bold text-[#0b222d]">{activeInsigrow.metric}</h4>
+                  <Icon
+                    size={18}
+                    className={isActive ? 'text-[#72d6b8] shrink-0' : 'text-[#516873] shrink-0'}
+                  />
+                  <span className="font-display text-lg font-bold">{prod.label}</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5 rounded-full border border-[#dce6e4] bg-white p-1">
-                  {Object.entries(INSIGROW_VIEWS).map(([key, item]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setInsigrowTab(key)}
-                      className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                        insigrowTab === key
-                          ? 'bg-[#0b222d] text-[#72d6b8]'
-                          : 'text-[#516873] hover:text-[#0b222d]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Animated Bar & Signal Horizon */}
-              <div className="mt-7 grid gap-6 sm:grid-cols-[1.4fr_0.6fr] sm:items-end">
-                <div className="flex h-44 items-end gap-2.5 rounded-xl border border-[#e2eae8] bg-white p-5">
-                  {activeInsigrow.bars.map((val, idx) => (
-                    <div key={idx} className="flex flex-1 flex-col items-center gap-2 h-full justify-end">
-                      <div
-                        className="w-full rounded-t-md bg-gradient-to-t from-[#22586d] via-[#0e9f77] to-[#72d6b8] transition-all duration-500"
-                        style={{ height: `${val}%` }}
-                      />
-                      <span className="font-mono text-[10px] text-[#6d8590]">W{idx + 1}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="space-y-3 rounded-xl border border-[#e2eae8] bg-white p-5">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#097c5c]">
-                    <Activity size={14} />
-                    <span>Live Feed</span>
-                  </div>
-                  <p className="font-display text-lg font-bold text-[#0b222d]">{activeInsigrow.status}</p>
-                  <p className="text-xs leading-relaxed text-[#516873]">
-                    Unified schema connecting operational databases into executive-ready reporting.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+                <span
+                  className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${
+                    isActive ? 'text-[#9be7cf]' : 'text-[#516873]'
+                  }`}
+                >
+                  {prod.sub}
+                </span>
+                {isActive && (
+                  <span
+                    className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#72d6b8] to-[#0e9f77]"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Showcase 2: SHIFTS */}
-        <div className="grid items-center gap-12 pt-16 lg:grid-cols-12 lg:gap-16 lg:pt-20">
-          {/* Interactive Shifts Roster Visualizer */}
-          <div className="order-2 lg:order-1 lg:col-span-7" data-reveal="left">
-            <div className="overflow-hidden rounded-2xl bg-[#071821] p-6 text-white sm:p-8 shadow-[0_28px_70px_rgba(7,24,33,0.18)]">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-                <div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#72d6b8]">
-                    SHIFTS ROSTER MATRIX
-                  </span>
-                  <h4 className="mt-1 font-display text-lg font-bold text-white">{activeShift.coverage}</h4>
+        {/* Active Product Tab Panel */}
+        <div
+          key={activeProduct}
+          role="tabpanel"
+          className="pt-12 lg:pt-16 animate-[ei8-page-enter_0.35s_ease_both]"
+        >
+          {activeProduct === 'insigrow' ? (
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <div className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#097c5c]">
+                  <BarChart3 size={16} />
+                  <span>INSIGROW · BUSINESS INTELLIGENCE</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5 rounded-full border border-white/15 bg-white/[0.04] p-1">
-                  {Object.entries(SHIFT_ZONES).map(([key, item]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setShiftZone(key)}
-                      className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                        shiftZone === key
-                          ? 'bg-[#72d6b8] text-[#071821]'
-                          : 'text-[#a9c4cd] hover:text-white'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
+                <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
+                  See the Signals in Your Business.
+                </h3>
+                <p className="mt-4 text-base leading-[1.75] text-[#516873]">
+                  Insigrow brings operational, inventory, and financial data into a single executive surface, eliminating
+                  delayed spreadsheet reporting so leadership spots variances and margin trends as they happen.
+                </p>
+                <ul className="mt-6 space-y-2.5">
+                  {activeInsigrow.points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-2.5 text-sm font-semibold text-[#0b222d]">
+                      <CheckCircle2 size={16} className="text-[#0e9f77] shrink-0" />
+                      <span>{pt}</span>
+                    </li>
                   ))}
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    to="/contact?service=Insigrow%20%2F%20Shifts%20Products"
+                    className="ei8-btn ei8-btn-dark !py-3 !px-6 text-sm"
+                  >
+                    Request a trial <ArrowRight size={15} />
+                  </Link>
+                  <Link to="/products" className="ei8-btn ei8-btn-outline-dark !py-3 !px-6 text-sm">
+                    Explore Insigrow <ArrowUpRight size={15} />
+                  </Link>
                 </div>
               </div>
 
-              <div className="mt-7 space-y-5">
-                {activeShift.rows.map((row) => (
-                  <div key={row.team}>
-                    <div className="mb-2 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-white">{row.team}</span>
-                      <span className="font-mono text-[11px] text-[#8db2bd]">{row.shift}</span>
+              {/* Interactive Insigrow Telemetry Console */}
+              <div className="lg:col-span-7">
+                <div className="overflow-hidden rounded-2xl border border-[#dce6e4] bg-[#f8fbfa] p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,34,45,0.06)]">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2eae8] pb-5">
+                    <div>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#22586d]">
+                        INSIGROW TELEMETRY WORKSPACE
+                      </span>
+                      <h4 className="mt-1 font-display text-lg font-bold text-[#0b222d]">{activeInsigrow.metric}</h4>
                     </div>
-                    <div className="relative h-3.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                      <span
-                        className={`block h-full rounded-full ${row.color} transition-all duration-500`}
-                        style={{ marginLeft: row.left, width: row.width }}
-                      />
+                    <div className="flex flex-wrap gap-1.5 rounded-full border border-[#dce6e4] bg-white p-1">
+                      {Object.entries(INSIGROW_VIEWS).map(([key, item]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setInsigrowTab(key)}
+                          className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                            insigrowTab === key
+                              ? 'bg-[#0b222d] text-[#72d6b8]'
+                              : 'text-[#516873] hover:text-[#0b222d]'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
                     </div>
                   </div>
-                ))}
+
+                  {/* Animated Bar & Signal Horizon */}
+                  <div className="mt-7 grid gap-6 sm:grid-cols-[1.4fr_0.6fr] sm:items-end">
+                    <div className="flex h-44 items-end gap-2.5 rounded-xl border border-[#e2eae8] bg-white p-5">
+                      {activeInsigrow.bars.map((val, idx) => (
+                        <div key={idx} className="flex flex-1 flex-col items-center gap-2 h-full justify-end">
+                          <div
+                            className="w-full rounded-t-md bg-gradient-to-t from-[#22586d] via-[#0e9f77] to-[#72d6b8] transition-all duration-500"
+                            style={{ height: `${val}%` }}
+                          />
+                          <span className="font-mono text-[10px] text-[#6d8590]">W{idx + 1}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-3 rounded-xl border border-[#e2eae8] bg-white p-5">
+                      <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#097c5c]">
+                        <Activity size={14} />
+                        <span>Live Feed</span>
+                      </div>
+                      <p className="font-display text-lg font-bold text-[#0b222d]">{activeInsigrow.status}</p>
+                      <p className="text-xs leading-relaxed text-[#516873]">
+                        Unified schema connecting operational databases into executive-ready reporting.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              {/* Interactive Shifts Roster Visualizer */}
+              <div className="order-2 lg:order-1 lg:col-span-7">
+                <div className="overflow-hidden rounded-2xl bg-[#071821] p-6 text-white sm:p-8 shadow-[0_28px_70px_rgba(7,24,33,0.18)]">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#72d6b8]">
+                        SHIFTS ROSTER MATRIX
+                      </span>
+                      <h4 className="mt-1 font-display text-lg font-bold text-white">{activeShift.coverage}</h4>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 rounded-full border border-white/15 bg-white/[0.04] p-1">
+                      {Object.entries(SHIFT_ZONES).map(([key, item]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setShiftZone(key)}
+                          className={`rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                            shiftZone === key
+                              ? 'bg-[#72d6b8] text-[#071821]'
+                              : 'text-[#a9c4cd] hover:text-white'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-7 space-y-5">
+                    {activeShift.rows.map((row) => (
+                      <div key={row.team}>
+                        <div className="mb-2 flex items-center justify-between text-xs">
+                          <span className="font-semibold text-white">{row.team}</span>
+                          <span className="font-mono text-[11px] text-[#8db2bd]">{row.shift}</span>
+                        </div>
+                        <div className="relative h-3.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                          <span
+                            className={`block h-full rounded-full ${row.color} transition-all duration-500`}
+                            style={{ marginLeft: row.left, width: row.width }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] text-[#8db2bd]">
+                    <span>00:00 UTC</span>
+                    <span className="text-[#72d6b8]">COORDINATED HANDOVER WINDOWS</span>
+                    <span>24:00 UTC</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] text-[#8db2bd]">
-                <span>00:00 UTC</span>
-                <span className="text-[#72d6b8]">COORDINATED HANDOVER WINDOWS</span>
-                <span>24:00 UTC</span>
+              <div className="order-1 lg:order-2 lg:col-span-5">
+                <div className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#22586d]">
+                  <Clock3 size={16} />
+                  <span>SHIFTS · WORKFORCE SCHEDULING</span>
+                </div>
+                <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
+                  Bring More Clarity to Shift Work.
+                </h3>
+                <p className="mt-4 text-base leading-[1.75] text-[#516873]">
+                  Shifts helps operations leaders coordinate rosters, regional time-zone overlaps, coverage readiness, and
+                  daily shift handovers across domestic and offshore teams.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    to="/contact?service=Insigrow%20%2F%20Shifts%20Products"
+                    className="ei8-btn ei8-btn-dark !py-3 !px-6 text-sm"
+                  >
+                    Talk about Shifts <ArrowRight size={15} />
+                  </Link>
+                  <Link to="/products" className="ei8-btn ei8-btn-outline-dark !py-3 !px-6 text-sm">
+                    Product overview <ArrowUpRight size={15} />
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="order-1 lg:order-2 lg:col-span-5" data-reveal="right">
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#22586d]">
-              <Clock3 size={16} />
-              <span>SHIFTS · WORKFORCE SCHEDULING</span>
-            </div>
-            <h3 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
-              Bring more clarity to shift work.
-            </h3>
-            <p className="mt-4 text-base leading-[1.75] text-[#516873]">
-              Shifts helps operations leaders coordinate rosters, regional time-zone overlaps, coverage readiness, and
-              daily shift handovers across domestic and offshore teams.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contact?service=Insigrow%20%2F%20Shifts%20Products"
-                className="ei8-btn ei8-btn-dark !py-3 !px-6 text-sm"
-              >
-                Talk about Shifts <ArrowRight size={15} />
-              </Link>
-              <Link to="/products" className="ei8-btn ei8-btn-outline-dark !py-3 !px-6 text-sm">
-                Product overview <ArrowUpRight size={15} />
-              </Link>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
@@ -464,7 +529,7 @@ export function ProductsShowcaseSection() {
 }
 
 /* =====================================================================
-   3. INDUSTRIES INTERACTIVE SECTOR STAGE (Deep Navy Contrast — All 8)
+   3. INDUSTRIES INTERACTIVE SECTOR STAGE (Deep Navy Contrast, All 8)
    ===================================================================== */
 export function IndustriesInteractiveSection() {
   const [selectedSlug, setSelectedSlug] = useState(industries[0]?.slug || 'manufacturing');
@@ -480,8 +545,8 @@ export function IndustriesInteractiveSection() {
               <span>05 / INDUSTRIES</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
-              Domain context across{' '}
-              <span className="text-[#72d6b8]">{industries.length} core sectors.</span>
+              Domain Context Across{' '}
+              <span className="text-[#72d6b8]">{industries.length} Core Sectors.</span>
             </h2>
           </div>
           <Link
@@ -586,7 +651,7 @@ export function IndustriesInteractiveSection() {
 }
 
 /* =====================================================================
-   4. USE CASES — MAGAZINE FEATURE SPREAD (Pure White, No 3-Card Grid)
+   4. USE CASES, MAGAZINE FEATURE SPREAD (Pure White, No 3-Card Grid)
    ===================================================================== */
 const FEATURED_SECTORS = ['manufacturing', 'financial-services', 'professional-services'];
 
@@ -614,8 +679,8 @@ export function CaseStudiesShowcaseSection() {
               <span>06 / PROVEN USE CASES</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
-              Practical engagements.{' '}
-              <span className="text-[#22586d]">Measured outcomes.</span>
+              Practical Engagements.{' '}
+              <span className="text-[#22586d]">Measured Outcomes.</span>
             </h2>
           </div>
           <Link
@@ -755,13 +820,13 @@ export function CaseStudiesShowcaseSection() {
 }
 
 /* =====================================================================
-   5. HOW WE WORK — INTERACTIVE HORIZONTAL TIMELINE (Pure White)
+   5. HOW WE WORK, INTERACTIVE HORIZONTAL TIMELINE (Pure White)
    ===================================================================== */
 const ENGAGEMENT_STEPS = [
   {
     num: '01',
     title: 'Discover',
-    headline: 'Map workflows, data silos, and immediate leverage points.',
+    headline: 'Map Workflows, Data Silos, and Immediate Leverage Points.',
     description:
       'Every engagement starts with operational clarity. We audit existing processes, systems, and bottlenecks to pinpoint where capacity or intelligence creates the fastest return.',
     output: 'Prioritized transformation roadmap & scope alignment',
@@ -769,7 +834,7 @@ const ENGAGEMENT_STEPS = [
   {
     num: '02',
     title: 'Build Your Team',
-    headline: 'Assemble the exact mix of people, process, and technology.',
+    headline: 'Assemble the Exact Mix of People, Process, and Technology.',
     description:
       'Whether staffing a dedicated offshore team, standing up a data engineering pipeline, or pairing both, we configure talent and tooling around how your business actually operates.',
     output: 'Vetted specialists, architecture blueprint & SLA governance',
@@ -777,15 +842,15 @@ const ENGAGEMENT_STEPS = [
   {
     num: '03',
     title: 'Run With Clarity',
-    headline: 'Execute daily operations with live reporting and accountability.',
+    headline: 'Execute Daily Operations with Live Reporting and Accountability.',
     description:
-      'Clear ownership, structured handovers, and real-time KPI visibility from day one — so leadership always knows what is shipping and how performance is trending.',
+      'Clear ownership, structured handovers, and real-time KPI visibility from day one, so leadership always knows what is shipping and how performance is trending.',
     output: 'Live executive dashboards & predictable operational cadence',
   },
   {
     num: '04',
     title: 'Improve Continuously',
-    headline: 'Use operating data to automate, refine, and scale cleanly.',
+    headline: 'Use Operating Data to Automate, Refine, and Scale Cleanly.',
     description:
       'As workflows mature, we eliminate recurring friction with targeted automation, AI enablement, and predictive models that raise output without inflating headcount.',
     output: 'Compounding efficiency, quality, and margin gains',
@@ -806,8 +871,8 @@ export function WhyEi8Section() {
               <span>07 / HOW WE WORK</span>
             </div>
             <h2 className="font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#0b222d] sm:text-5xl">
-              Start focused.{' '}
-              <span className="text-[#22586d]">Scale with confidence.</span>
+              Start Focused.{' '}
+              <span className="text-[#22586d]">Scale with Confidence.</span>
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[#516873] lg:col-span-5">
