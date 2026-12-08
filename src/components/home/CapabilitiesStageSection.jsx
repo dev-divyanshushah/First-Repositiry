@@ -70,7 +70,7 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Data Engineering & ETL',
         detail: 'Unified cloud warehouses and governed pipelines across enterprise tools.',
-        image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&w=900',
+        image: '/assets/cap-data-engineering.jpg',
         link: '/capabilities/data-engineering',
       },
       {
@@ -88,7 +88,7 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Process Automation & GenAI',
         detail: 'RPA workflows, document processing, and responsible AI enablement.',
-        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
+        image: '/assets/cap-process-automation.jpg',
         link: '/capabilities/process-automation',
       },
     ],
@@ -125,7 +125,7 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Guided Onboarding',
         detail: 'Documentation, joining logistics, and day-one role orientation.',
-        image: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?w=900&q=80',
+        image: '/assets/recruit-onboarding.jpg',
         link: '/services/recruitment',
       },
       {
@@ -162,13 +162,13 @@ const CAPABILITY_CHAPTERS = [
       {
         title: 'Generative AI Enablement',
         detail: 'Practical prompt engineering, governance, and daily AI adoption.',
-        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
+        image: '/assets/cap-genai-learning.jpg',
         link: '/services/training',
       },
       {
         title: 'Consistent Onboarding Tracks',
         detail: 'Structured ramp-up pathways for newly hired domestic & offshore staff.',
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+        image: '/assets/recruit-onboarding.jpg',
         link: '/services/training',
       },
       {
@@ -320,7 +320,7 @@ export default function CapabilitiesStageSection() {
                     <Check size={16} className="mt-1 shrink-0 text-[#0e9f77]" />
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-[#516873] flex-1">{card.detail}</p>
-                  {current.id !== 'training' && (
+                  {current.id !== 'training' && current.id !== 'managed-ops' && (
                     <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#22586d] group-hover:text-[#0e9f77]">
                       Explore <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                     </span>

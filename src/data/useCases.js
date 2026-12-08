@@ -4,7 +4,7 @@ export const useCases = [
     number: '01',
     title: 'Manufacturing',
     tagline: 'Data-Driven Manufacturing Starts with Better Decisions',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80',
+    image: '/assets/ind-manufacturing.jpg',
     description:
       "Modern manufacturing is no longer driven solely by machines. It's driven by data. From procurement and production planning to quality assurance and supply chain management, every stage of manufacturing generates valuable information. Organizations that effectively harness this data gain the ability to optimize operations, reduce costs, improve quality, and respond more quickly to changing market demands. Ei8 helps manufacturers transform operational data into intelligent business decisions through analytics, automation, business intelligence, and AI-powered solutions.",
     challengesTitle: 'Business Challenges Manufacturers Face',
@@ -123,7 +123,7 @@ export const useCases = [
     number: '02',
     title: 'Financial Services',
     tagline: 'Driving Smarter Financial Decisions Through Data & Intelligence',
-    image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&w=1600',
+    image: '/assets/ind-financial-services.jpg',
     description:
       'The financial services industry is built on trust, precision, and timely decision-making. From managing risk and regulatory compliance to improving customer experience and profitability, financial institutions generate enormous volumes of data every day. The challenge lies not in collecting data, but in transforming it into actionable intelligence. Ei8 helps banks, NBFCs, insurance providers, fintech companies, and investment firms leverage advanced analytics, business intelligence, automation, and AI to strengthen decision-making, improve operational efficiency, and deliver exceptional customer experiences.',
     challengesTitle: 'Industry Challenges',
@@ -242,7 +242,7 @@ export const useCases = [
     number: '03',
     title: 'Retail & E-Commerce',
     tagline: 'Creating Smarter Customer Experiences Through Data',
-    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?w=1600&q=80',
+    image: '/assets/ind-retail-ecommerce.jpg',
     description:
       'Customer expectations are changing faster than ever. Retailers must anticipate demand, optimize inventory, personalize customer experiences, and protect margins in an increasingly competitive market. Ei8 enables retailers and e-commerce businesses to transform customer, sales, and operational data into actionable insights that drive growth, improve profitability, and strengthen customer loyalty.',
     challengesTitle: 'Industry Challenges',
@@ -727,7 +727,7 @@ export const useCases = [
     number: '07',
     title: 'Professional Services',
     tagline: 'Empowering Knowledge-Driven Organizations with Intelligent Decision-Making',
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80',
+    image: '/assets/recruit-scoping.jpg',
     description:
       'Professional services firms rely on expertise, people, and client relationships to create value. Success depends on efficient resource management, project profitability, and informed decision-making. Ei8 helps consulting firms, legal practices, accounting firms, engineering companies, and advisory organizations transform operational data into strategic business intelligence.',
     challengesTitle: 'Industry Challenges',

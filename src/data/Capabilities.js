@@ -4,7 +4,7 @@ export const services = [
     title: 'Data Engineering',
     icon: 'Database',
     // Illuminated server rack, clearly represents data infrastructure & engineered systems
-    image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&w=1200',
+    image: '/assets/cap-data-engineering.jpg',
     short: 'Build a Reliable Foundation for Data-Driven Growth',
     cardDescription:
       'Create secure, scalable, and integrated data ecosystems that ensure high-quality information flows seamlessly across your organization, powering analytics, AI, and enterprise decision-making.',
@@ -84,7 +84,7 @@ export const services = [
     slug: 'process-automation',
     title: 'Process Automation',
     icon: 'Workflow',
-    image: 'https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=1200&q=80',
+    image: '/assets/cap-process-automation.jpg',
     short: 'Automate Operations. Accelerate Productivity.',
     cardDescription:
       'Streamline repetitive workflows with intelligent automation solutions that improve operational efficiency, reduce manual effort, and enhance business agility without compromising accuracy.',
@@ -110,7 +110,7 @@ export const services = [
     slug: 'custom-data-products',
     title: 'Custom Data Solutions',
     icon: 'Boxes',
-    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80',
+    image: '/assets/cap-custom-software.jpg',
     short: 'Built Around Your Business, Not Generic Software',
     cardDescription:
       'Design bespoke data platforms and analytics solutions tailored to your unique operational needs, helping your organization solve complex challenges with technology that fits your business.',
@@ -136,7 +136,7 @@ export const services = [
     slug: 'ai-machine-learning',
     title: 'Generative AI Learning Solutions',
     icon: 'Brain',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80',
+    image: '/assets/cap-genai-learning.jpg',
     short: 'Empower Your Workforce for the AI Era',
     cardDescription:
       'Accelerate enterprise AI adoption through practical learning programs, implementation strategies, and responsible AI practices that help teams confidently integrate Generative AI into everyday business operations.',

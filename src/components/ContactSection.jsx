@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   AlertCircle, ArrowDownRight, ArrowRight, Briefcase, Building2, CalendarDays, CheckCircle2,
-  ChevronLeft, ChevronRight, Handshake, HeadphonesIcon, Loader2, Mail, MapPin, Phone, Send, Sparkles,
+  ChevronLeft, ChevronRight, Handshake, HeadphonesIcon, Loader2, Lock, Mail, MapPin, Phone, Send, Sparkles,
 } from 'lucide-react';
 import { submitContactEnquiry } from '../services/contactService';
 
@@ -21,6 +21,32 @@ const ENQUIRY_CHANNELS = [
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const initialForm = { fullName: '', email: '', company: '', phone: '', service: '', message: '' };
+const BOOKED_SLOTS_KEY = 'ei8_booked_slots_v1';
+const HALF_HOUR_SLOTS = [
+  '10:00–10:30', '10:30–11:00', '11:00–11:30', '11:30–12:00',
+  '12:00–12:30', '12:30–13:00', '13:00–13:30', '13:30–14:00',
+  '14:00–14:30', '14:30–15:00', '15:00–15:30', '15:30–16:00',
+  '16:00–16:30', '16:30–17:00', '17:00–17:30', '17:30–18:00',
+];
+
+function loadBookedSlots() {
+  try {
+    const raw = window.localStorage.getItem(BOOKED_SLOTS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveBookedSlots(slotsMap) {
+  try {
+    window.localStorage.setItem(BOOKED_SLOTS_KEY, JSON.stringify(slotsMap));
+  } catch {
+    // Ignore storage quota/privacy errors
+  }
+}
 
 function toLocalIsoDate(date) {
   const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
@@ -114,16 +140,67 @@ export default function ContactSection() {
   const [selectedChannel, setSelectedChannel] = useState('general');
   const [meetingDate, setMeetingDate] = useState('');
   const [meetingTime, setMeetingTime] = useState('');
+  const [reservedSlot, setReservedSlot] = useState(null);
+  const [bookedSlots, setBookedSlots] = useState(() => loadBookedSlots());
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
 
-  const handleCalendarDateSelect = (value) => {
-    if (value < todayIso) return;
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key === BOOKED_SLOTS_KEY) {
+        setBookedSlots(loadBookedSlots());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  const activeSlotDate = meetingDate || todayIso;
+  const lockedForSelectedDate = bookedSlots[activeSlotDate] || [];
+
+  const handleSelectDate = (value) => {
     if (meetingDate === value) {
       setMeetingDate('');
       return;
     }
     setMeetingDate(value);
+    const locked = bookedSlots[value] || [];
+    if (meetingTime && locked.includes(meetingTime)) {
+      setMeetingTime('');
+    }
+  };
+
+  const handleSelectTimeSlot = (slot) => {
+    if (lockedForSelectedDate.includes(slot)) return;
+    if (!meetingDate) {
+      setMeetingDate(todayIso);
+    }
+    setMeetingTime(meetingTime === slot ? '' : slot);
+  };
+
+  const lockTimeSlot = (slotDate, slotTime) => {
+    const latestBooked = loadBookedSlots();
+    const currentForDate = latestBooked[slotDate] || [];
+    const updatedBooked = {
+      ...latestBooked,
+      [slotDate]: Array.from(new Set([...currentForDate, slotTime])),
+    };
+    saveBookedSlots(updatedBooked);
+    setBookedSlots(updatedBooked);
+  };
+
+  const handleLockSelectedSlot = () => {
+    if (!meetingTime) return;
+    const slotDate = meetingDate || todayIso;
+    if (!meetingDate) setMeetingDate(slotDate);
+    lockTimeSlot(slotDate, meetingTime);
+    setReservedSlot({ date: slotDate, time: meetingTime });
+    setMeetingTime('');
+  };
+
+  const handleCalendarDateSelect = (value) => {
+    if (value < todayIso) return;
+    handleSelectDate(value);
     const chosen = new Date(`${value}T12:00:00`);
     const diffDays = Math.round((chosen.getTime() - todayBase.getTime()) / 86400000);
     if (diffDays >= 0) {
@@ -167,12 +244,32 @@ export default function ContactSection() {
       return;
     }
     setFieldErrors({});
+    const chosenSlot = meetingTime
+      ? { date: meetingDate || todayIso, time: meetingTime }
+      : reservedSlot;
+    const latestBooked = loadBookedSlots();
+    if (meetingTime && (latestBooked[chosenSlot.date] || []).includes(meetingTime)) {
+      setBookedSlots(latestBooked);
+      setMeetingTime('');
+      setStatus('error');
+      setSubmitError('That 30-minute time slot has already been selected. Please choose another available window.');
+      return;
+    }
     setStatus('sending');
     setSubmitError('');
     const channel = ENQUIRY_CHANNELS.find((item) => item.id === selectedChannel);
-    const scheduleNote = meetingDate ? `\n\nPreferred conversation: ${formatDate(meetingDate)}${meetingTime ? ` · ${meetingTime}` : ''} IST (please confirm availability)` : '';
+    const scheduleNote = chosenSlot
+      ? `\n\nPreferred conversation: ${formatDate(chosenSlot.date)} · ${chosenSlot.time} IST (slot locked)`
+      : meetingDate
+      ? `\n\nPreferred conversation: ${formatDate(meetingDate)} IST (please confirm availability)`
+      : '';
     try {
       await submitContactEnquiry({ ...form, message: `${form.message}${scheduleNote}`, enquiryType: channel?.title || 'General business enquiry' });
+      if (chosenSlot?.time) {
+        lockTimeSlot(chosenSlot.date, chosenSlot.time);
+        setMeetingTime('');
+        setReservedSlot(null);
+      }
       setStatus('success');
       setForm(initialForm);
     } catch (error) {
@@ -209,7 +306,7 @@ export default function ContactSection() {
 
               <div className="ei8-brief-heading ei8-brief-heading-calendar"><span>02 <i/> FIND A MOMENT</span><span className="ei8-optional">Times in IST</span></div>
               <div className="ei8-date-ribbon" role="group" aria-label="Choose a preferred date">
-                {dateChoices.map((date) => <button key={date.value} type="button" aria-pressed={meetingDate === date.value} onClick={() => setMeetingDate(meetingDate === date.value ? '' : date.value)} className={`ei8-date-tile${meetingDate === date.value ? ' is-selected' : ''}`}>
+                {dateChoices.map((date) => <button key={date.value} type="button" aria-pressed={meetingDate === date.value} onClick={() => handleSelectDate(date.value)} className={`ei8-date-tile${meetingDate === date.value ? ' is-selected' : ''}`}>
                   <span>{date.weekday.toUpperCase()}</span><strong>{date.day}</strong><small>{date.month}</small>
                 </button>)}
               </div>
@@ -291,13 +388,59 @@ export default function ContactSection() {
                 </div>
               )}
               <div className="ei8-time-row" role="group" aria-label="Choose a preferred 30-minute time window">
-                <span className="ei8-time-label">A window that works (30 min)</span>
-                <div>{[
-                  '10:00–10:30', '10:30–11:00', '11:00–11:30', '11:30–12:00',
-                  '12:00–12:30', '12:30–13:00', '13:00–13:30', '13:30–14:00',
-                  '14:00–14:30', '14:30–15:00', '15:00–15:30', '15:30–16:00',
-                  '16:00–16:30', '16:30–17:00', '17:00–17:30', '17:30–18:00',
-                ].map((slot) => <button key={slot} type="button" aria-pressed={meetingTime === slot} onClick={() => setMeetingTime(meetingTime === slot ? '' : slot)} className={`ei8-time-chip${meetingTime === slot ? ' is-selected' : ''}`}>{slot}</button>)}</div>
+                <div className="ei8-time-head">
+                  <span className="ei8-time-label">A window that works (30 min)</span>
+                  {lockedForSelectedDate.length > 0 && (
+                    <span className="ei8-time-locked-note">
+                      <Lock size={11} /> Grey slots are already selected
+                    </span>
+                  )}
+                </div>
+                <div className="ei8-time-grid">{HALF_HOUR_SLOTS.map((slot) => {
+                  const isLocked = lockedForSelectedDate.includes(slot);
+                  const isSelected = !isLocked && meetingTime === slot;
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      disabled={isLocked}
+                      aria-pressed={isSelected}
+                      title={isLocked ? 'Already selected — unavailable' : `Select ${slot}`}
+                      onClick={() => handleSelectTimeSlot(slot)}
+                      className={`ei8-time-chip${isSelected ? ' is-selected' : ''}${isLocked ? ' is-locked' : ''}`}
+                    >
+                      <span className="ei8-time-slot-main">
+                        {isLocked && <Lock size={10} />}
+                        <span>{slot}</span>
+                      </span>
+                      {isLocked && <small className="ei8-time-slot-status">Already selected</small>}
+                    </button>
+                  );
+                })}</div>
+                {(meetingTime || reservedSlot) && (
+                  <div className="ei8-slot-lock-bar">
+                    {meetingTime ? (
+                      <>
+                        <span>
+                          Selected: <strong>{meetingTime}</strong> on {formatDate(activeSlotDate)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleLockSelectedSlot}
+                          className="ei8-lock-slot-btn"
+                        >
+                          <Lock size={12} />
+                          Lock this slot
+                        </button>
+                      </>
+                    ) : (
+                      <span className="ei8-slot-locked-confirm">
+                        <Lock size={12} />
+                        Locked slot: <strong>{reservedSlot.time}</strong> ({formatDate(reservedSlot.date)}) — no one else can select it
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="ei8-brief-heading ei8-brief-heading-details"><span>03 <i/> GIVE US A THREAD TO PULL</span><span className="ei8-optional">* Required</span></div>
@@ -323,7 +466,7 @@ export default function ContactSection() {
               <span className="ei8-orbit-label orbit-label-one">THE WORK</span><span className="ei8-orbit-label orbit-label-two">THE PEOPLE</span><span className="ei8-orbit-label orbit-label-three">THE NEXT MOVE</span>
             </div>
             <div className="ei8-coordinate-summary"><span className="ei8-summary-eyebrow"><span className="ei8-live-dot"/> LIVE BRIEF</span><h3>{selectedChannelData?.caption || 'A question taking shape'}</h3><p>{form.service || 'Choose a conversation path to get us started.'}</p></div>
-            <div className="ei8-coordinate-details"><div><span>WHEN</span><strong>{formatDate(meetingDate)}</strong></div><div><span>WINDOW</span><strong>{meetingTime || 'Keep it open'}</strong></div></div>
+            <div className="ei8-coordinate-details"><div><span>WHEN</span><strong>{formatDate(meetingDate || reservedSlot?.date)}</strong></div><div><span>WINDOW</span><strong>{meetingTime || (reservedSlot ? `${reservedSlot.time} (Locked)` : 'Keep it open')}</strong></div></div>
             <div className="ei8-coordinate-footer"><div className="ei8-progress-track" aria-label={`Conversation path ${channelIndex + 1} of 4`}>{ENQUIRY_CHANNELS.map((channel, index) => <i key={channel.id} className={index <= channelIndex ? 'is-lit' : ''}/>)}</div><span>We’ll bring the right people into the room.</span></div>
             <div className="ei8-direct-contact"><a href="mailto:sales@ei8.in"><Mail size={14}/> sales@ei8.in</a><a href="tel:+918469571283"><Phone size={14}/> +91 8469571283</a><span><MapPin size={14}/> India · Global delivery</span></div>
             <ArrowRight className="ei8-coordinate-watermark" size={96} aria-hidden="true"/>

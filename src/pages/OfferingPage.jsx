@@ -65,7 +65,7 @@ const offers = {
       {
         title: 'Onboard with Care',
         text: 'Coordinate documentation, joining steps and role-specific orientation.',
-        image: 'https://images.unsplash.com/photo-1576267423048-15c0040fec78?w=900&q=80',
+        image: '/assets/recruit-onboarding.jpg',
       },
       {
         title: 'Support Compliance',
@@ -104,12 +104,12 @@ const offers = {
       {
         title: 'AI & Digital Enablement',
         text: 'Help teams apply new tools responsibly in real workflows.',
-        image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80',
+        image: '/assets/cap-genai-learning.jpg',
       },
       {
         title: 'Onboarding Programmes',
         text: 'Give new starters a consistent, useful path into the role and the wider team.',
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=900&q=80',
+        image: '/assets/recruit-onboarding.jpg',
       },
       {
         title: 'Measure and Refine',

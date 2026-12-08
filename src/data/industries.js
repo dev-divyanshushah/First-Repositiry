@@ -3,7 +3,7 @@ export const industries = [
     slug: 'manufacturing',
     title: 'Manufacturing',
     icon: 'Factory',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80',
+    image: '/assets/ind-manufacturing.jpg',
     short:
       'Increase operational efficiency through predictive analytics, production optimization, quality intelligence, and smart factory insights.',
     challenge:
@@ -38,7 +38,7 @@ export const industries = [
     slug: 'financial-services',
     title: 'Financial Services',
     icon: 'Landmark',
-    image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&w=1200',
+    image: '/assets/ind-financial-services.jpg',
     short:
       'Improve profitability, strengthen risk management, automate reporting, and enhance customer intelligence with advanced analytics and decision support.',
     challenge:
@@ -73,7 +73,7 @@ export const industries = [
     slug: 'retail-ecommerce',
     title: 'Retail & E-Commerce',
     icon: 'ShoppingCart',
-    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?w=1200&q=80',
+    image: '/assets/ind-retail-ecommerce.jpg',
     short:
       'Understand customer behaviour, optimize pricing strategies, improve inventory planning, and create personalized customer experiences.',
     challenge:
@@ -185,7 +185,7 @@ export const industries = [
     slug: 'professional-services',
     title: 'Professional Services',
     icon: 'Briefcase',
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80',
+    image: '/assets/recruit-scoping.jpg',
     short:
       'Improve resource utilization, project profitability, business intelligence, and operational performance.',
     challenge:
