@@ -1,180 +1,90 @@
-import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import {
-  ArrowRight,
-  BarChart3,
-  ChevronDown,
-  GraduationCap,
-  Menu,
-  Users,
-  Workflow,
-  X,
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 import logo from '../assets/logo.png';
 
-const serviceLinks = [
-  {
-    to: '/capabilities',
-    label: 'Data, Analytics & Technology',
-    note: 'Data engineering, BI, AI & automation',
-    icon: BarChart3,
-  },
-  {
-    to: '/services/managed-operations',
-    label: 'Managed Global Operations',
-    note: 'Accounting, compliance, tech & care',
-    icon: Workflow,
-  },
-  {
-    to: '/services/recruitment',
-    label: 'Recruitment',
-    note: 'Domestic & offshore hiring under one roof',
-    icon: Users,
-  },
-  {
-    to: '/services/training',
-    label: 'Training & Development',
-    note: 'Workforce upskilling & AI enablement',
-    icon: GraduationCap,
-  },
-];
-
-const navLinks = [
-  { to: '/products', label: 'Products' },
+const navItems = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/capabilities', label: 'Capabilities' },
   { to: '/industries', label: 'Industries' },
   { to: '/use-cases', label: 'Use Cases' },
+  { to: '/insights', label: 'Insights' },
   { to: '/careers', label: 'Careers' },
-  { to: '/about', label: 'About' },
 ];
 
-export default function Navbar() {
+const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
-  const location = useLocation();
-  const activeLink = ({ isActive }) => `ei8-nav-link${isActive ? ' is-active' : ''}`;
-  const isService =
-    location.pathname.startsWith('/capabilities') || location.pathname.startsWith('/services');
 
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const updateScrollState = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-    return () => window.removeEventListener('scroll', updateScrollState);
-  }, []);
+  const linkClass = ({ isActive }) =>
+    `relative z-10 text-base font-medium whitespace-nowrap transition-colors ${
+      isActive ? 'text-blue-600' : 'text-slate-700 hover:text-blue-600'
+    }`;
 
   return (
-    <header className={`ei8-header${scrolled ? ' is-scrolled' : ''}`}>
-      <nav className="ei8-nav" aria-label="Main navigation">
-        <div className="ei8-nav-inner">
-          <Link to="/" className="ei8-brand" onClick={() => setOpen(false)} aria-label="EI8 home">
-            <img src={logo} alt="EI8" />
+    <nav className="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+        <div className="flex items-center justify-between h-20 gap-8">
+          {/* Logo */}
+          <Link to="/" className="flex items-center flex-shrink-0" onClick={() => setOpen(false)}>
+            <img src={logo} alt="Ei8" className="h-10 w-auto" />
           </Link>
 
-          <div className="ei8-nav-desktop">
-            <NavLink to="/" end className={activeLink}>
-              Home
-            </NavLink>
-            <div className={`ei8-nav-dropdown${isService ? ' is-active' : ''}`}>
-              <button type="button" className="ei8-nav-link" aria-haspopup="true">
-                Services <ChevronDown size={14} />
-              </button>
-              <div className="ei8-dropdown-panel">
-                <div className="ei8-dropdown-intro">
-                  <span>WHAT WE DO</span>
-                  <strong>
-                    People, Process
-                    <br />
-                    and Technology.
-                  </strong>
-                  <p>Integrated capabilities built to run and scale modern operations.</p>
-                  <Link
-                    to="/contact"
-                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#72d6b8] hover:text-white transition"
-                  >
-                    Scope your needs <ArrowRight size={12} />
-                  </Link>
-                </div>
-                <div className="ei8-dropdown-links">
-                  {serviceLinks.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <NavLink key={item.to} to={item.to} className="ei8-dropdown-item">
-                        <span className="ei8-dropdown-item-icon">
-                          <Icon size={16} />
-                        </span>
-                        <div className="ei8-dropdown-item-copy">
-                          <span>{item.label}</span>
-                          <small>{item.note}</small>
-                        </div>
-                        <ArrowRight size={15} className="ei8-dropdown-arrow" />
-                      </NavLink>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-            {navLinks.map((item) => (
-              <NavLink key={item.to} to={item.to} className={activeLink}>
+          {/* Center nav */}
+          <div className="hidden lg:flex items-center justify-center gap-8 flex-1">
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkClass}>
                 {item.label}
               </NavLink>
             ))}
           </div>
 
-          <Link to="/contact" className="ei8-nav-cta">
-            Let’s Talk
-            <ArrowRight size={14} />
+          {/* CTA */}
+          <Link
+            to="/contact"
+            className="hidden lg:inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-base font-semibold transition shadow-md shadow-blue-600/20 flex-shrink-0"
+          >
+            Get in touch
           </Link>
 
+          {/* Mobile toggle */}
           <button
             type="button"
-            className="ei8-menu-toggle"
+            className="lg:hidden text-slate-700"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
+            aria-label="Toggle menu"
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
           </button>
         </div>
 
         {open && (
-          <div className="ei8-mobile-panel">
-            <p className="ei8-mobile-label">Explore EI8</p>
-            <div className="ei8-mobile-links">
-              <p className="ei8-mobile-group-label">Services</p>
-              {serviceLinks.map((item, i) => (
+          <div className="lg:hidden py-4 border-t border-slate-200">
+            <div className="flex flex-col gap-3">
+              {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
+                  end={item.to === '/'}
+                  className={linkClass}
                   onClick={() => setOpen(false)}
-                  className={({ isActive }) => `ei8-mobile-link${isActive ? ' is-active' : ''}`}
                 >
-                  <span className="ei8-mobile-number">0{i + 1}</span>
                   {item.label}
                 </NavLink>
               ))}
-              <div className="ei8-mobile-divider" />
-              <NavLink to="/" end onClick={() => setOpen(false)} className={activeLink}>
-                <span>Home</span>
-              </NavLink>
-              {navLinks.map((item) => (
-                <NavLink key={item.to} to={item.to} onClick={() => setOpen(false)} className={activeLink}>
-                  <span>{item.label}</span>
-                </NavLink>
-              ))}
-              <NavLink to="/insights" onClick={() => setOpen(false)} className={activeLink}>
-                Insights
-              </NavLink>
-              <Link to="/contact" onClick={() => setOpen(false)} className="ei8-mobile-cta">
-                Start a conversation
-                <ArrowRight size={15} />
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg text-base font-semibold"
+              >
+                Get in touch
               </Link>
             </div>
           </div>
         )}
-      </nav>
-    </header>
+      </div>
+    </nav>
   );
-}
+};
+
+export default Navbar;

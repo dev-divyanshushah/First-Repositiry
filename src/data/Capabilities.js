@@ -3,8 +3,8 @@ export const services = [
     slug: 'data-engineering',
     title: 'Data Engineering',
     icon: 'Database',
-    // Illuminated server rack, clearly represents data infrastructure & engineered systems
-    image: '/assets/cap-data-engineering.jpg',
+    // Illuminated server rack — clearly represents data infrastructure & engineered systems
+    image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&w=1200',
     short: 'Build a Reliable Foundation for Data-Driven Growth',
     cardDescription:
       'Create secure, scalable, and integrated data ecosystems that ensure high-quality information flows seamlessly across your organization, powering analytics, AI, and enterprise decision-making.',
@@ -30,14 +30,14 @@ export const services = [
     slug: 'business-intelligence',
     title: 'Business Intelligence & Dashboards',
     icon: 'BarChart3',
-    image: '/assets/cap-business-intelligence.jpg',
+    image: 'https://images.pexels.com/photos/669616/pexels-photo-669616.jpeg?auto=compress&w=1200',
     short: 'Turn Business Data into Actionable Intelligence',
     cardDescription:
       'Empower decision-makers with interactive dashboards and real-time reporting that transform complex business data into clear insights, enabling faster decisions and improved organizational performance.',
     problem:
       'Data scattered across spreadsheets and disconnected applications forces leaders to spend valuable time searching for answers instead of making decisions.',
     approach:
-      'Bring disconnected data sources together into interactive dashboards and real-time reporting, including executive dashboards, KPI monitoring, Power BI & Tableau, and self-service reporting, creating a single, reliable view of performance.',
+      'Bring disconnected data sources together into interactive dashboards and real-time reporting including executive dashboards, KPI monitoring, Power BI & Tableau, and self-service reporting — for a single, reliable view of performance.',
     outcome:
       'Real-time visibility, faster decisions, and performance transparency across every level of the business.',
     hero: 'Transforming Information into Executive Insight',
@@ -57,15 +57,15 @@ export const services = [
     slug: 'advanced-analytics',
     title: 'Advanced Analytics',
     icon: 'TrendingUp',
-    // Business analytics dashboard, charts, KPIs, reports
-    image: '/assets/cap-advanced-analytics.jpg',
+    // Business analytics dashboard — charts, KPIs, reports
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80',
     short: 'Transform Data into Strategic Foresight',
     cardDescription:
       'Go beyond historical reporting with advanced analytical models that help organizations predict trends, optimize decisions, reduce uncertainty, and uncover new opportunities for sustainable business growth.',
     problem:
-      'Relying solely on historical reports explains what already happened, not what is likely to happen next. This limits forecasting, investment planning, and risk management.',
+      'Relying solely on historical reports explains what already happened, not what is likely to happen next — limiting forecasting, investment planning, and risk management.',
     approach:
-      'Combine statistical modelling, machine learning, financial engineering, and optimization techniques to anticipate trends and uncover opportunities across predictive analytics, risk management, and logistics.',
+      'Combine statistical modelling, machine learning, financial engineering, and optimization techniques — spanning predictive analytics, financial engineering, risk analytics, and logistics optimization — to anticipate trends and uncover opportunities.',
     outcome: 'Better forecasting, smarter decisions, and higher profitability.',
     hero: 'Turning Data into Strategic Decisions',
     description:
@@ -84,7 +84,7 @@ export const services = [
     slug: 'process-automation',
     title: 'Process Automation',
     icon: 'Workflow',
-    image: '/assets/cap-process-automation.jpg',
+    image: 'https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=1200&q=80',
     short: 'Automate Operations. Accelerate Productivity.',
     cardDescription:
       'Streamline repetitive workflows with intelligent automation solutions that improve operational efficiency, reduce manual effort, and enhance business agility without compromising accuracy.',
@@ -110,7 +110,7 @@ export const services = [
     slug: 'custom-data-products',
     title: 'Custom Data Solutions',
     icon: 'Boxes',
-    image: '/assets/cap-custom-software.jpg',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80',
     short: 'Built Around Your Business, Not Generic Software',
     cardDescription:
       'Design bespoke data platforms and analytics solutions tailored to your unique operational needs, helping your organization solve complex challenges with technology that fits your business.',
@@ -136,7 +136,7 @@ export const services = [
     slug: 'ai-machine-learning',
     title: 'Generative AI Learning Solutions',
     icon: 'Brain',
-    image: '/assets/cap-genai-learning.jpg',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80',
     short: 'Empower Your Workforce for the AI Era',
     cardDescription:
       'Accelerate enterprise AI adoption through practical learning programs, implementation strategies, and responsible AI practices that help teams confidently integrate Generative AI into everyday business operations.',

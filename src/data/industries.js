@@ -3,7 +3,7 @@ export const industries = [
     slug: 'manufacturing',
     title: 'Manufacturing',
     icon: 'Factory',
-    image: '/assets/ind-manufacturing.jpg',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80',
     short:
       'Increase operational efficiency through predictive analytics, production optimization, quality intelligence, and smart factory insights.',
     challenge:
@@ -21,9 +21,9 @@ export const industries = [
     ],
     hero: 'Data-Driven Manufacturing Starts with Better Decisions',
     description:
-      "Modern manufacturing is no longer driven solely by machines. It's driven by data. From procurement and production planning to quality assurance and supply chain management, every stage of manufacturing generates valuable information. Organizations that effectively harness this data gain the ability to optimize operations, reduce costs, improve quality, and respond more quickly to changing market demands. Ei8 helps manufacturers transform operational data into intelligent business decisions through analytics, automation, business intelligence, and AI-powered solutions.",
+      "Modern manufacturing is no longer driven solely by machines—it's driven by data. From procurement and production planning to quality assurance and supply chain management, every stage of manufacturing generates valuable information. Organizations that effectively harness this data gain the ability to optimize operations, reduce costs, improve quality, and respond more quickly to changing market demands. Ei8 helps manufacturers transform operational data into intelligent business decisions through analytics, automation, business intelligence, and AI-powered solutions.",
     challengesNarrative:
-      'Production schedules often rely on assumptions rather than predictive insights, leading to excess inventory, delayed deliveries, and inefficient capacity utilization. At the same time, fragmented operational data limits visibility across procurement, production, warehousing, and distribution, making timely decision-making increasingly difficult. Manufacturers also face growing pressure to improve quality, reduce operational costs, optimize supply chains, and respond quickly to changing customer demand, all while maintaining profitability.',
+      'Production schedules often rely on assumptions rather than predictive insights, leading to excess inventory, delayed deliveries, and inefficient capacity utilization. At the same time, fragmented operational data limits visibility across procurement, production, warehousing, and distribution, making timely decision-making increasingly difficult. Manufacturers also face growing pressure to improve quality, reduce operational costs, optimize supply chains, and respond quickly to changing customer demand—all while maintaining profitability.',
     howWeHelp: [
       { title: 'Operational Intelligence', description: 'Improve production visibility through executive dashboards and real-time performance monitoring.' },
       { title: 'Predictive Manufacturing Analytics', description: 'Forecast production demand, optimize inventory, and improve capacity planning.' },
@@ -32,13 +32,13 @@ export const industries = [
       { title: 'Process Automation', description: 'Automate reporting, approvals, inventory workflows, and repetitive operational processes.' },
     ],
     businessScenario:
-      'Imagine a manufacturing organization preparing for seasonal demand while managing multiple production facilities. Historical reporting provides visibility into past performance but offers limited guidance for future planning. By integrating production data, procurement information, inventory levels, and sales forecasts into predictive analytical models, leadership gains the ability to anticipate demand fluctuations, optimize production schedules, reduce inventory carrying costs, and improve delivery performance, all while supporting informed strategic decision-making.',
+      'Imagine a manufacturing organization preparing for seasonal demand while managing multiple production facilities. Historical reporting provides visibility into past performance but offers limited guidance for future planning. By integrating production data, procurement information, inventory levels, and sales forecasts into predictive analytical models, leadership gains the ability to anticipate demand fluctuations, optimize production schedules, reduce inventory carrying costs, and improve delivery performance—all while supporting informed strategic decision-making.',
   },
   {
     slug: 'financial-services',
     title: 'Financial Services',
     icon: 'Landmark',
-    image: '/assets/ind-financial-services.jpg',
+    image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&w=1200',
     short:
       'Improve profitability, strengthen risk management, automate reporting, and enhance customer intelligence with advanced analytics and decision support.',
     challenge:
@@ -56,7 +56,7 @@ export const industries = [
     ],
     hero: 'Driving Smarter Financial Decisions Through Data & Intelligence',
     description:
-      "The financial services industry is built on trust, precision, and timely decision-making. From managing risk and regulatory compliance to improving customer experience and profitability, financial institutions generate enormous volumes of data every day. The challenge lies not in collecting data, but in transforming it into actionable intelligence. Ei8 helps banks, NBFCs, insurance providers, fintech companies, and investment firms leverage advanced analytics, business intelligence, automation, and AI to strengthen decision-making, improve operational efficiency, and deliver exceptional customer experiences.",
+      "The financial services industry is built on trust, precision, and timely decision-making. From managing risk and regulatory compliance to improving customer experience and profitability, financial institutions generate enormous volumes of data every day. The challenge lies not in collecting data—but in transforming it into actionable intelligence. Ei8 helps banks, NBFCs, insurance providers, fintech companies, and investment firms leverage advanced analytics, business intelligence, automation, and AI to strengthen decision-making, improve operational efficiency, and deliver exceptional customer experiences.",
     challengesNarrative:
       "Today's financial institutions operate in an increasingly complex environment where balancing profitability, compliance, and customer expectations has become more challenging than ever. Disconnected systems, evolving regulations, rising fraud risks, and rapidly changing market conditions demand faster, more informed decisions backed by reliable data. Whether it's improving credit assessment, optimizing lending operations, forecasting cash flows, or identifying customer opportunities, organizations need intelligent solutions that convert data into strategic business value.",
     howWeHelp: [
@@ -67,13 +67,13 @@ export const industries = [
       { title: 'AI Enablement', description: 'Empower teams to leverage Generative AI securely across customer service, operations, and internal knowledge management.' },
     ],
     businessScenario:
-      'Imagine an NBFC managing thousands of loan applications every month. Data is spread across CRM systems, loan management software, and financial platforms, making portfolio analysis slow and reporting inconsistent. By integrating these data sources into centralized dashboards and predictive models, management gains real-time visibility into portfolio health, repayment trends, customer behaviour, and operational performance, enabling faster lending decisions and better risk management.',
+      'Imagine an NBFC managing thousands of loan applications every month. Data is spread across CRM systems, loan management software, and financial platforms, making portfolio analysis slow and reporting inconsistent. By integrating these data sources into centralized dashboards and predictive models, management gains real-time visibility into portfolio health, repayment trends, customer behaviour, and operational performance—enabling faster lending decisions and better risk management.',
   },
   {
     slug: 'retail-ecommerce',
     title: 'Retail & E-Commerce',
     icon: 'ShoppingCart',
-    image: '/assets/ind-retail-ecommerce.jpg',
+    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735?w=1200&q=80',
     short:
       'Understand customer behaviour, optimize pricing strategies, improve inventory planning, and create personalized customer experiences.',
     challenge:
@@ -129,7 +129,7 @@ export const industries = [
     ],
     hero: 'Building Smarter, More Resilient Supply Chains',
     description:
-      'Modern supply chains are more interconnected and complex than ever before. Rising transportation costs, fluctuating demand, inventory pressures, and global disruptions require organizations to move beyond reactive planning. Ei8 helps logistics providers, manufacturers, distributors, and supply chain leaders use data, analytics, and optimization to improve operational efficiency and build resilient supply chains.',
+      'Modern supply chains are more interconnected—and more complex—than ever before. Rising transportation costs, fluctuating demand, inventory pressures, and global disruptions require organizations to move beyond reactive planning. Ei8 helps logistics providers, manufacturers, distributors, and supply chain leaders use data, analytics, and optimization to improve operational efficiency and build resilient supply chains.',
     challengesNarrative:
       'Managing warehouses, transportation networks, suppliers, and inventory across multiple locations requires timely information and intelligent decision-making. Limited visibility often leads to higher costs, delivery delays, and inefficient resource utilization.',
     howWeHelp: [
@@ -185,7 +185,7 @@ export const industries = [
     slug: 'professional-services',
     title: 'Professional Services',
     icon: 'Briefcase',
-    image: '/assets/recruit-scoping.jpg',
+    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80',
     short:
       'Improve resource utilization, project profitability, business intelligence, and operational performance.',
     challenge:
@@ -289,6 +289,6 @@ export const industries = [
       { title: 'Data Integration & Security', description: 'Unify data securely across systems and stakeholders.' },
     ],
     businessScenario:
-      'A public agency delivering citizen services across multiple departments struggles with siloed data and manual reporting. By integrating information into a secure analytics platform, leadership gains real-time visibility into service performance, program outcomes, and citizen satisfaction, enabling more responsive governance and better resource allocation.',
+      'A public agency delivering citizen services across multiple departments struggles with siloed data and manual reporting. By integrating information into a secure analytics platform, leadership gains real-time visibility into service performance, program outcomes, and citizen satisfaction—enabling more responsive governance and better resource allocation.',
   },
 ];

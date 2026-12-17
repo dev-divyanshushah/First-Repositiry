@@ -4,34 +4,37 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Manrope"', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', '"Outfit"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
+        // Override Tailwind's default "blue" with our brand steel-teal
+        // (matches the "E" in the Ei8 logo). All existing blue-* classes
+        // across the app will now use these brand-tinted shades.
         blue: {
-          50: '#eef5f7',
-          100: '#d7e7ec',
-          200: '#b3d2dc',
-          300: '#81b4c4',
-          400: '#4e8fa4',
-          500: '#2d6e84',
-          600: '#22586d',
-          700: '#1a4759',
-          800: '#153847',
-          900: '#0b222d',
+          50:  '#f0f7f9',
+          100: '#d9eaf0',
+          200: '#b3d5e1',
+          300: '#7eb3c7',
+          400: '#4a8da6',
+          500: '#2a7395',
+          600: '#23687F', // primary brand (buttons, links, accents)
+          700: '#1d5266',
+          800: '#1a4452',
+          900: '#163745',
         },
+        // Emerald accent (matches the "8" in the logo)
         brand: {
-          steel: '#22586d',
-          mint: '#72d6b8',
-          emerald: '#0e9f77',
-          accent: '#72d6b8',
-          'accent-2': '#0e9f77',
-          paper: '#ffffff',
-          dark: '#0b222d',
+          accent:      '#29CC83',
+          'accent-2':  '#10B981',
+          mint:        '#7CE0C0',
+          dark:        '#0F2A33',
         },
       },
     },
   },
   plugins: [],
 };
+
+
+
+

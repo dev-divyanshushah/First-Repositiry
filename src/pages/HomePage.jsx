@@ -1,75 +1,91 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import HeroSection from '../components/home/HeroSection';
-import AboutMetricsSection from '../components/home/AboutMetricsSection';
-import CapabilitiesStageSection from '../components/home/CapabilitiesStageSection';
-import {
-  CaseStudiesShowcaseSection,
-  IndustriesInteractiveSection,
-  ProductsShowcaseSection,
-  TechnologyIntelligenceSection,
-  WhyEi8Section,
-} from '../components/home/EnterpriseShowcaseSections';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export default function Home() {
-  return (
-    <div className="bg-white text-[#0b222d]">
-      {/* 1. Full-Viewport Cinematic Hero */}
-      <HeroSection />
+const Home = () => (
+  <div className="bg-white">
+    {/* Hero */}
+    <section className="relative bg-gradient-to-br from-slate-50 via-white to-blue-50/30 py-24 lg:py-32 overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 items-center">
+        {/* Left content */}
+        <div className="space-y-8">
+          <span
+            data-testid="hero-eyebrow"
+            className="inline-flex items-center px-5 py-2.5 bg-blue-50 border border-blue-100 rounded-full text-sm font-semibold text-blue-700"
+          >
+            <span className="w-2 h-2 bg-brand-accent rounded-full mr-2 animate-pulse" />
+            Empowering Businesses with Data, Intelligence & Innovation
+          </span>
 
-      {/* 2. Brand Marquee, Swiss Hairline Scale & Editorial Introduction */}
-      <AboutMetricsSection />
+          <h1
+            data-testid="hero-headline"
+            className="text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.08] tracking-tight text-slate-900"
+          >
+            Transforming Data into{' '}
+            <span className="text-blue-600">Decisions That Drive Business Growth.</span>
+          </h1>
 
-      {/* 3. Interactive Capabilities Stage (Operations, Data & AI, Recruitment, Training) */}
-      <CapabilitiesStageSection />
-
-      {/* 4. Connected Technology & Intelligence Architecture */}
-      <TechnologyIntelligenceSection />
-
-      {/* 5. Software Showcases: Insigrow & Shifts */}
-      <ProductsShowcaseSection />
-
-      {/* 6. Interactive 8-Sector Industries Stage */}
-      <IndustriesInteractiveSection />
-
-      {/* 7. Magazine-Spread Use Cases & Measured Outcomes */}
-      <CaseStudiesShowcaseSection />
-
-      {/* 8. Interactive Horizontal Engagement Timeline */}
-      <WhyEi8Section />
-
-      {/* 9. Confident Enterprise Conversion CTA */}
-      <section className="relative overflow-hidden bg-[#071821] py-20 text-white lg:py-28">
-        <div
-          className="pointer-events-none absolute -right-24 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full bg-[#0e9f77]/20 blur-[120px]"
-          aria-hidden="true"
-        />
-        <div className="ei8-shell relative z-10 grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8" data-reveal="up">
-            <div className="ei8-eyebrow ei8-eyebrow-light mb-5">
-              <span className="ei8-eyebrow-dot" />
-              <span>BEGIN WITH EI8</span>
-            </div>
-            <h2 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-              Tell Us What Your Operation Is Ready to Solve Next.
-            </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#b2cad2] sm:text-lg">
-              Whether scoping a dedicated offshore function, unifying fragmented enterprise data, or piloting Insigrow
-              and Shifts, our team responds within 24 hours.
+          <div className="space-y-5 max-w-xl">
+            <p className="text-lg lg:text-xl text-slate-600 leading-relaxed">
+              Every business creates data. The difference lies in how it's used.
+            </p>
+            <p className="text-lg lg:text-xl text-slate-600 leading-relaxed">
+              At <span className="font-semibold text-slate-900">Ei8</span>, we help organizations transform complex data into meaningful insights, intelligent systems, and strategic decisions. From analytics and automation to AI-driven innovation, we empower businesses to operate smarter, grow faster, and stay ahead in an increasingly data-driven world.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 lg:col-span-4 lg:justify-end">
-            <Link to="/contact" className="ei8-btn ei8-btn-mint">
-              Start a conversation
-              <ArrowRight size={17} />
+
+          <ul className="space-y-4">
+            {[
+              'Trusted Across Multiple Industries',
+              'End-to-End Analytics Expertise',
+              'Scalable Solutions for Growing Businesses',
+            ].map((t) => (
+              <li key={t} className="flex items-center gap-3 text-lg text-slate-700">
+                <CheckCircle2 className="w-6 h-6 text-brand-accent flex-shrink-0" />
+                {t}
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <Link
+              to="/contact"
+              data-testid="cta-build-strategy"
+              className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-lg text-lg font-semibold transition shadow-lg shadow-blue-600/20"
+            >
+              Let's Build Your Data Strategy
+              <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
-            <Link to="/use-cases" className="ei8-btn ei8-btn-outline-light">
-              View case studies
+            <Link
+              to="/services"
+              data-testid="cta-explore-solutions"
+              className="inline-flex items-center justify-center border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-10 py-5 rounded-lg text-lg font-semibold transition"
+            >
+              Explore Our Solutions
             </Link>
           </div>
         </div>
-      </section>
-    </div>
-  );
-}
+
+        {/* Right image */}
+        <div className="relative">
+          <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80"
+              alt="Data analytics dashboard"
+              className="w-full h-auto"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent" />
+          </div>
+
+          {/* Floating stat card */}
+          <div className="absolute -bottom-10 -left-10 bg-white p-8 rounded-2xl shadow-2xl border border-slate-100 hidden lg:block">
+            <div className="text-5xl font-bold text-blue-600 mb-1">35%</div>
+            <div className="text-sm text-slate-600 font-medium">Avg. Cost Reduction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+);
+
+export default Home;

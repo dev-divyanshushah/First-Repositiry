@@ -1,171 +1,153 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Briefcase,
-  Building2,
   Factory,
-  Heart,
   Landmark,
-  Radio,
   ShoppingCart,
   Truck,
+  Heart,
+  Briefcase,
+  Radio,
+  Building2,
+  ArrowRight,
 } from 'lucide-react';
 import { industries } from '../data/industries';
 
 const iconMap = { Factory, Landmark, ShoppingCart, Truck, Heart, Briefcase, Radio, Building2 };
 
-export default function IndustriesPage() {
-  return (
-    <div className="bg-white text-[#0b222d]">
-      {/* Architectural Header */}
-      <section className="relative overflow-hidden bg-[#071821] py-20 text-white lg:py-28">
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-[#0e9f77]/20 blur-[130px]"
-          aria-hidden="true"
-        />
-        <div className="ei8-shell relative z-10 grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <div className="ei8-eyebrow ei8-eyebrow-light mb-5">
-              <span className="ei8-eyebrow-dot" />
-              <span>EI8 · INDUSTRY SOLUTIONS</span>
-            </div>
-            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-              Domain Intelligence Across{' '}
-              <span className="text-[#72d6b8]">{industries.length} Core Sectors.</span>
-            </h1>
-          </div>
-          <p className="text-base leading-relaxed text-[#b2cad2] lg:col-span-4">
-            Every sector operates under distinct regulations, operational rhythms, and margin pressures. Explore how Ei8
-            adapts execution to your world.
+const Industries = () => (
+  <div className="bg-white">
+    {/* Hero */}
+    <section
+      className="relative bg-cover bg-center text-white py-28"
+      style={{
+        backgroundImage:
+          'url(https://images.pexels.com/photos/5466277/pexels-photo-5466277.jpeg?auto=compress&w=1920)',
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900/85 via-blue-900/75 to-slate-900/85" />
+      <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 drop-shadow-lg">
+          Industries We Empower
+        </h1>
+        <p className="text-xl text-blue-100 max-w-3xl mx-auto drop-shadow">
+          Every industry generates data. Every industry faces different challenges.
+        </p>
+      </div>
+    </section>
+
+    {/* Intro */}
+    <section className="py-16 bg-white">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 space-y-5">
+        <p className="text-lg text-slate-600 leading-relaxed max-w-4xl">
+          At Ei8, we understand that no two
+          industries operate alike. While technology forms the foundation of digital transformation,
+          the real value lies in applying analytics, automation, and AI to solve industry-specific
+          business challenges.
+        </p>
+        <p className="text-lg text-slate-600 leading-relaxed max-w-4xl">
+          Our solutions are designed around operational realities, regulatory requirements, customer
+          expectations, and market dynamics unique to each sector helping organizations transform
+          data into measurable business outcomes.
+        </p>
+      </div>
+    </section>
+
+    {/* Section header + rows */}
+    <section className="pb-24 bg-slate-50">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 pt-20">
+        {/* Left-aligned section header (matches Capabilities page) */}
+        <div className="mb-14">
+          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+            Industry-Specific Solutions
+          </h2>
+          <p className="text-xl text-slate-600 max-w-3xl">
+            Deep domain knowledge across key sectors we speak your language and understand your
+            challenges.
           </p>
         </div>
-      </section>
 
-      {/* Sector Anchor Strip */}
-      <div className="border-b border-[#e2eae8] bg-white">
-        <div className="ei8-shell flex flex-wrap items-center gap-2 py-4">
-          <span className="mr-2 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#516873]">
-            SECTORS:
-          </span>
-          {industries.map((item, idx) => (
-            <a
-              key={item.slug}
-              href={`#${item.slug}`}
-              className="rounded-full border border-[#dce6e4] bg-white px-3.5 py-1.5 text-xs font-bold text-[#0b222d] transition hover:border-[#0e9f77] hover:bg-[#f5fbf9]"
-            >
-              0{idx + 1} · {item.title}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Alternating Full-Width Editorial Sector Rows (Zero 8-Card Grid) */}
-      <section id="industry-directory" className="bg-white py-12 lg:py-20">
-        <div className="ei8-shell divide-y divide-[#e2eae8]">
-          {industries.map((item, idx) => {
+        <div className="space-y-8">
+          {industries.map((item) => {
             const Icon = iconMap[item.icon] || Building2;
-            const isReversed = idx % 2 === 1;
             return (
-              <article
-                id={item.slug}
+              <div
                 key={item.slug}
                 data-testid={`industry-card-${item.slug}`}
-                className="scroll-mt-24 grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20 first:pt-6"
+                className="group block bg-white rounded-3xl p-8 lg:p-10 shadow-sm hover:shadow-2xl border border-slate-200 hover:border-blue-600 transition-all duration-300"
               >
-                <div className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`} data-reveal="up">
-                  <Link
-                    to={`/industries/${item.slug}`}
-                    className="group relative block overflow-hidden rounded-2xl bg-[#0b222d]"
-                  >
-                    <img
-                      src={item.image}
-                      alt={`${item.title} industry`}
-                      loading="lazy"
-                      className="aspect-[16/11] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-[#071821]/80 via-transparent to-transparent"
-                      aria-hidden="true"
-                    />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
-                      <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#72d6b8]">
-                        <Icon size={16} /> SECTOR {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 backdrop-blur transition group-hover:bg-[#72d6b8] group-hover:text-[#071821]">
-                        <ArrowUpRight size={16} />
-                      </span>
-                    </div>
-                  </Link>
-                </div>
-
-                <div className={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`} data-reveal="up">
-                  <h2 className="font-display text-3xl font-bold tracking-[-0.025em] text-[#0b222d] sm:text-4xl">
-                    {item.title}
-                  </h2>
-                  <p className="mt-3 text-base leading-relaxed text-[#516873]">{item.short}</p>
-
-                  {/* Challenge / Approach / Impact Hairline Breakdown */}
-                  <div className="mt-7 grid gap-5 border-y border-[#e2eae8] py-5 sm:grid-cols-3">
-                    <div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#516873]">
-                        CHALLENGE
-                      </span>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#516873]">{item.challenge}</p>
-                    </div>
-                    <div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#22586d]">
-                        EI8 APPROACH
-                      </span>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#0b222d]">{item.solution}</p>
-                    </div>
-                    <div>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#097c5c]">
-                        IMPACT
-                      </span>
-                      <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#0b222d]">{item.impact}</p>
+                <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                  {/* Image */}
+                  <div className="lg:col-span-4">
+                    <div className="relative h-72 lg:h-[380px] rounded-2xl overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-blue-900/20 to-transparent" />
                     </div>
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-5">
-                    <Link
-                      to={`/industries/${item.slug}`}
-                      data-testid={`industry-learn-more-${item.slug}`}
-                      className="ei8-btn ei8-btn-dark !py-2.5 !px-6 text-sm"
-                    >
-                      Explore {item.title} <ArrowRight size={15} />
-                    </Link>
-                    <Link
-                      to={`/use-cases/${item.slug}`}
-                      className="text-sm font-bold text-[#22586d] hover:text-[#0e9f77] transition"
-                    >
-                      View {item.title} case studies →
-                    </Link>
+                  {/* Right content */}
+                  <div className="lg:col-span-8 space-y-8 lg:pt-4">
+                    {/* Title */}
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-8 h-8 text-blue-600" />
+                      </div>
+                      <h3 className="text-3xl lg:text-4xl font-bold text-slate-900 group-hover:text-blue-600 transition">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    {/* 3 columns */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                      <div>
+                        <div className="text-xs font-semibold text-slate-500 uppercase mb-3 tracking-widest">
+                          Challenge
+                        </div>
+                        <p className="text-base text-slate-700 leading-relaxed">
+                          {item.challenge}
+                        </p>
+                      </div>
+                      <div>
+                        <div className="text-xs font-semibold text-slate-500 uppercase mb-3 tracking-widest">
+                          Solution
+                        </div>
+                        <p className="text-base text-slate-700 leading-relaxed">{item.solution}</p>
+                      </div>
+                      <div>
+                        <div className="text-xs font-semibold text-emerald-600 uppercase mb-3 tracking-widest">
+                          Impact
+                        </div>
+                        <p className="text-base font-semibold text-slate-900 leading-relaxed">
+                          {item.impact}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-2">
+                      {/* Learn More opens the Industry detail page (overview, challenges,
+                          how Ei8 helps, business scenario) — separate from Use Cases. */}
+                      <Link
+                        to={`/industries/${item.slug}`}
+                        data-testid={`industry-learn-more-${item.slug}`}
+                        className="inline-flex items-center text-blue-600 font-semibold text-base"
+                      >
+                        Learn More
+                        <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>
-      </section>
+      </div>
+    </section>
+  </div>
+);
 
-      {/* Bottom Sector Inquiry Band */}
-      <section className="bg-[#071821] py-16 text-white lg:py-20">
-        <div className="ei8-shell flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#72d6b8]">
-              CUSTOM SECTOR ALIGNMENT
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold text-white">
-              Your Industry Context, Our Operating Methodology.
-            </h2>
-          </div>
-          <Link to="/contact" className="ei8-btn ei8-btn-mint shrink-0 text-sm">
-            Talk to Ei8 <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
-    </div>
-  );
-}
+export default Industries;
